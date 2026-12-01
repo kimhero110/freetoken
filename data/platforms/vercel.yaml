@@ -3,36 +3,34 @@ slug: vercel
 name: Vercel AI Gateway
 name_en: Vercel AI Gateway
 category: 海外探索
-intro: Vercel AI Gateway：统一多模型网关，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Vercel AI Gateway: multi-model gateway; see free_quota (radar intake).'
+intro: Vercel AI Gateway：多模型统一路由网关，免费用户免付费每 30 天赠送 $5 Credits。
+intro_en: 'Vercel AI Gateway: unified multi-provider model gateway; free users receive
+  $5 in credits every 30 days.'
 website: https://vercel.com/ai-gateway
 doc_url: https://vercel.com/docs/ai-gateway
 api_base_url: https://ai-gateway.vercel.sh/v1
 free_models: []
 free_quota:
   type: 月度额度
-  amount: $5 / 30 天
-  unit: USD
-  reset_period: 每月
-  details: 官方 AI Gateway：团队账户约每 30 天 $5 free credits（首次请求后起算）；购买 credits 后通常不再享免费档。以
-    vercel.com/docs/ai-gateway/pricing 为准。
-  details_en: 'Vercel AI Gateway: about $5 free credits every 30 days until you purchase
-    credits.'
+  amount: $5
+  unit: USD / 30 天
+  reset_period: 每 30 天
+  details: 官方文档核实：Vercel AI Gateway 免费用户（未付费账号）每 30 天自动获赠 $5 Credits，支持多模型统一调用与零加价路由。
+  details_en: 'Verified on vercel.com/docs/ai-gateway/pricing: free users (who haven''t
+    made a payment) receive $5 of credits every 30 days.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 免费 $5/30 天额度仅适用于未绑卡/未付费的免费账号，升级付费后按零加价按量计费。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- The $5/30-day free credit applies to free users who have not made a payment.
 registration:
   url: https://vercel.com
 requirements:
   phone: unknown
-  card: unknown
+  card: not_required
   region: unknown
   regions: []
   rpm: null
@@ -51,3 +49,12 @@ evidence:
   checked_at: '2026-09-25'
 - url: https://vercel.com/pricing
   checked_at: '2026-09-25'
+- url: https://vercel.com/docs/ai-gateway/pricing
+  checked_at: '2026-12-01'
+- url: https://vercel.com/ai-gateway
+  checked_at: '2026-12-01'
+review_interval_days: 4
+next_review_at: '2026-12-05'
+source_urls:
+- https://vercel.com/docs/ai-gateway/pricing
+- https://vercel.com/ai-gateway

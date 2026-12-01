@@ -2,9 +2,8 @@ name: 自动核验未核实平台免费额度
 
 on:
   schedule:
-    # 每周一 UTC 18:30 = 北京时间周二 02:30，贴近既有费用窗口
-    # （update.yml 的 UTC 17:30 / 20:30 / 23:30）；延迟执行仍需重新检查费用策略
-    - cron: "30 18 * * 1"
+    # 每 2 天 UTC 18:30 = 北京时间 02:30（低峰费用窗口），支持 2 天 / 4 天 / 7 天周期复核
+    - cron: "30 18 */2 * *"
   workflow_dispatch:
 
 permissions:
@@ -43,7 +42,7 @@ jobs:
         run: pip install --require-hashes -r scripts/requirements.lock
 
       - name: 列出本轮自动核验目标
-        run: python scripts/verify_unverified.py --list-only
+        run: python scripts/verify_unverified.py --list-only --stale-days 7
 
       - name: 抓取授权来源并分类（不改动正式数据）
         id: verify
@@ -57,7 +56,7 @@ jobs:
             --input-dir "$VERIFY_DIR" \
             --output-dir "$VERIFY_DIR" \
             --limit 20 \
-            --stale-days 45
+            --stale-days 7
 
       - name: 调用大模型提取结构化信息 (持久化保护)
         id: extract
@@ -88,7 +87,7 @@ jobs:
             --input-dir "$VERIFY_DIR" \
             --output-dir "$VERIFY_DIR" \
             --limit 20 \
-            --stale-days 45
+            --stale-days 7
 
       - name: 发布新生成的候选
         id: publish
@@ -110,14 +109,18 @@ jobs:
           python - <<'PY'
           import json
           import os
+          import sys
           from pathlib import Path
 
           work = Path(os.environ["VERIFY_DIR"])
           lines = ["## Auto-verify unverified platforms", ""]
           lines.append("| step | outcome |")
           lines.append("| --- | --- |")
+          outcomes = {}
           for step in ("verify", "extract", "finalize", "publish"):
-              lines.append(f"| {step} | {os.environ.get(step.upper() + '_OUTCOME', 'missing')} |")
+              outcome = os.environ.get(step.upper() + "_OUTCOME", "missing")
+              outcomes[step] = outcome
+              lines.append(f"| {step} | {outcome} |")
           summary_path = work / "verify-summary.json"
           if summary_path.exists():
               summary = json.loads(summary_path.read_text(encoding="utf-8"))
@@ -142,4 +145,6 @@ jobs:
               with open(output, "a", encoding="utf-8") as handle:
                   handle.write("\n".join(lines) + "\n")
           print("\n".join(lines))
+          if any(outcomes[step] == "failure" for step in ("verify", "extract", "finalize", "publish")):
+              sys.exit(1)
           PY

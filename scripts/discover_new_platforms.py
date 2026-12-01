@@ -620,6 +620,11 @@ def draft(url, slug, host, data, api):
         evidence.append({"url": data["page"], "checked_at": str(date.today())})
     if api:
         evidence.append({"url": api["endpoint"], "checked_at": str(date.today())})
+    source_urls = []
+    if data and data.get("page") and isinstance(data["page"], str) and data["page"].startswith("https://"):
+        source_urls.append(data["page"])
+    if isinstance(url, str) and url.startswith("https://") and url not in source_urls:
+        source_urls.append(url)
     platform = {
         "schema_version": 2,
         "slug": slug,
@@ -632,6 +637,7 @@ def draft(url, slug, host, data, api):
         "intro_en": f"{slug.title()}: discovered by radar; free tier and models unverified.",
         "website": url,
         "doc_url": f"{url.rstrip('/')}/docs",
+        "source_urls": source_urls,
         "api_base_url": api_base,
         "free_models": [],
         "free_quota": {
@@ -644,6 +650,8 @@ def draft(url, slug, host, data, api):
         "verification": "邮箱/GitHub",
         "status": "unverified",
         "last_verified": None,
+        "review_interval_days": 7,
+        "next_review_at": None,
         "tags": tags,
         "gotchas": ["由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。"],
         "gotchas_en": ["Discovered by radar. Manual verification required."],

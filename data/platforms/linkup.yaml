@@ -3,30 +3,29 @@ slug: linkup
 name: Linkup
 name_en: Linkup
 category: 海外探索
-intro: Linkup：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Linkup: developer API platform; see free_quota (radar intake, details to
-  verify).'
+intro: Linkup：面向 AI 应用的联网搜索 API，新账号注册免费赠送 4,000 次查询额度。
+intro_en: 'Linkup: web search API for AI applications; new accounts get 4,000 free
+  queries.'
 website: https://linkup.so
 doc_url: https://linkup.so/docs
 api_base_url: https://linkup.so/v1
 free_models: []
 free_quota:
   type: 一次性额度
-  amount: 4000 queries
-  unit: Requests
+  amount: 4,000
+  unit: Queries
   reset_period: 一次性
-  details: 官方定价文案：Run 4,000 queries for free。以 linkup.so/pricing 为准。
-  details_en: 'Linkup pricing copy: run 4,000 queries for free.'
+  details: 官网定价页核实：新用户注册即可免费运行 4,000 次 Web Search API 查询，支持 REST 与 MCP 接入。
+  details_en: 'Verified on linkup.so/pricing: sign up to run 4,000 free web search
+    queries via REST API or MCP.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 4,000 次为新账号入门免费查询额度，超出后按实际查询深度计费。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- 4,000 free queries is an introductory allowance; paid usage scales by query depth.
 registration:
   url: https://linkup.so
 requirements:
@@ -50,3 +49,12 @@ evidence:
   checked_at: '2026-09-27'
 - url: https://linkup.so/pricing
   checked_at: '2026-09-27'
+- url: https://www.linkup.so/pricing
+  checked_at: '2026-12-01'
+- url: https://docs.linkup.so/pages/documentation/platform/pricing
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://www.linkup.so/pricing
+- https://docs.linkup.so/pages/documentation/platform/pricing

@@ -3,31 +3,30 @@ slug: modal
 name: Modal
 name_en: Modal
 category: 海外探索
-intro: Modal：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Modal: developer API platform; see free_quota (radar intake, details to
-  verify).'
+intro: Modal：Serverless GPU 与容器推理云平台，Starter 免费档每月赠送 $30 算力额度。
+intro_en: 'Modal: serverless GPU and container cloud; Starter free tier includes $30/month
+  in free compute credits.'
 website: https://modal.com
 doc_url: https://modal.com/docs
 api_base_url: https://modal.com/v1
 free_models: []
 free_quota:
   type: 月度额度
-  amount: $30/月
-  unit: USD
+  amount: $30
+  unit: USD/月
   reset_period: 每月
-  details: 官方称 Starter 工作区每月有免费算力配额（约 $30/月量级）；以 Modal Pricing / docs 为准，待人工复核精确条款。
-  details_en: Modal documents a free monthly compute allotment for workspaces (~$30/mo
-    class); confirm exact terms on Modal pricing.
+  details: 官网定价页核实：Starter 免费档每月赠送 $30 算力额度，含 3 个工作区席位、250 容器与 10 GPU 并发。
+  details_en: 'Verified on modal.com/pricing: Starter plan includes $30/month in free
+    compute credits, 3 workspace seats, 250 containers, and 10 GPU concurrency.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 按秒计费扣除月度 $30 额度，长时间开启高配 GPU 容器会较快耗尽免费额。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Compute is billed per second against the $30/month credit; idle high-end GPUs consume
+  credits quickly.
 registration:
   url: https://modal.com
 requirements:
@@ -50,4 +49,8 @@ evidence:
 - url: https://modal.com
   checked_at: '2026-10-01'
 - url: https://modal.com/pricing
-  checked_at: '2026-10-01'
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://modal.com/pricing

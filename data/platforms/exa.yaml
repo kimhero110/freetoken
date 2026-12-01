@@ -3,8 +3,9 @@ slug: exa
 name: Exa
 name_en: Exa
 category: 海外探索
-intro: Exa：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Exa: developer API platform; see free_quota (radar intake, details to verify).'
+intro: Exa：专为 AI Agent 打造的神经搜索与网页内容提取 API，Starter 免费档免绑卡每月 $10 额度外加 $10 赠金。
+intro_en: 'Exa: neural web search and content API for AI agents; Starter free tier
+  grants $10/mo + $10 bonus without a card.'
 website: https://exa.ai
 doc_url: https://exa.ai/docs
 api_base_url: https://exa.ai/v1
@@ -14,24 +15,25 @@ free_quota:
   amount: $10/月 + $10 入门
   unit: USD
   reset_period: 每月
-  details: 官方 Starter：每月 $10 credits 另加 onboarding bonus；无需支付方式。以 exa.ai/pricing 为准。
-  details_en: 'Exa Starter: $10 credits every month plus onboarding bonus; no payment
-    method required.'
+  details: 官网定价页核实：Starter 免费档每月赠送 $10 额度外加 $10 注册赠金（约合 2,500 次 Lite Search/月），无需绑卡，支持
+    10 Search QPS 与 50 Agent 并发。
+  details_en: 'Verified on exa.ai/pricing: Starter (Free) gives $10 credits/month
+    plus a $10 bonus (~2,500 Lite searches/mo), no payment method required, 10 Search
+    QPS, 50 Agent concurrency.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 免费档速率限制为 10 Search QPS、50 Agent 并发；深度搜索与内容摘要单价高于 Lite Search。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Starter tier is capped at 10 Search QPS and 50 Agent concurrency; Deep Search costs
+  more per 1k requests than Lite Search.
 registration:
   url: https://exa.ai
 requirements:
   phone: unknown
-  card: unknown
+  card: not_required
   region: unknown
   regions: []
   rpm: null
@@ -49,4 +51,11 @@ evidence:
 - url: https://exa.ai
   checked_at: '2026-09-25'
 - url: https://exa.ai/pricing
-  checked_at: '2026-09-25'
+  checked_at: '2026-12-01'
+- url: https://exa.ai/docs/admin/pricing
+  checked_at: '2026-12-01'
+review_interval_days: 4
+next_review_at: '2026-12-05'
+source_urls:
+- https://exa.ai/pricing
+- https://exa.ai/docs/admin/pricing

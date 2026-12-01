@@ -3,33 +3,32 @@ slug: infron
 name: Infron
 name_en: Infron
 category: 海外探索
-intro: Infron：多模型推理网关，含 :free 免费模型；免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Infron: multi-model inference gateway with :free models; see free_quota
-  (radar intake).'
+intro: Infron AI：多模型路由网关，标准 :free 模型每日共享 1,000 次免费请求（需账号余额 >= $5 防滥用，不扣费）。
+intro_en: 'Infron AI: multi-model gateway offering 1,000 req/day on :free models ($0/token,
+  requires >= $5 non-deducted balance).'
 website: https://infron.ai
 doc_url: https://infron.ai/docs
 api_base_url: https://api.infron.ai/v1
 free_models: []
 free_quota:
   type: 日额度
-  amount: :free 模型约 1000 req/日
-  unit: Requests
-  reset_period: 每日
-  details: 官方 Free Models 文档：带 :free 后缀模型按 $0 计费；标准免费档约需账户余额 ≥$5，合计约 1000 req/日（UTC
-    重置）。以 infron.ai/docs 为准。
-  details_en: Infron :free models are $0; standard free tier ~1000 req/day and may
-    require ≥$5 balance.
+  amount: 1,000
+  unit: Requests/日
+  reset_period: 每日（UTC 00:00 重置）
+  details: 官方文档核实：所有标准 :free 模型共享 1,000 次/日免费请求，按 $0.00 计费不扣余额；但账号须保持 >= $5 余额作为防滥用门槛（免费调用不消耗余额）。
+  details_en: 'Verified on infron.ai/docs/overview/free-models: 1,000 requests/day
+    shared across standard :free models at $0.00 (UTC 00:00 reset). Requires >= $5
+    account balance as an anti-abuse gate (balance is not deducted).'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
+status: active
+last_verified: '2026-12-01'
 tags:
-- 雷达新源
-- 待人工复核
 - OpenAI 兼容
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 调用标准 :free 模型需账号余额 >= $5（防滥用门槛，不会扣除该余额）；免费模型走公共共享池，无 SLA 保证。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Requires >= $5 account balance to unlock standard :free models (not deducted by
+  free calls); served on a shared pool with no SLA.
 registration:
   url: https://infron.ai
 requirements:
@@ -55,3 +54,9 @@ evidence:
   checked_at: '2026-10-26'
 - url: https://api.infron.ai/v1/models
   checked_at: '2026-10-26'
+- url: https://infron.ai/docs/overview/free-models
+  checked_at: '2026-12-01'
+review_interval_days: 4
+next_review_at: '2026-12-05'
+source_urls:
+- https://infron.ai/docs/overview/free-models

@@ -3,33 +3,33 @@ slug: scaleway
 name: Scaleway Generative APIs
 name_en: Scaleway Generative APIs
 category: 海外探索
-intro: Scaleway Generative APIs：欧洲云托管 LLM / 语音 API，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Scaleway Generative APIs: EU-hosted LLM/audio APIs; see free_quota (radar
-  intake).'
+intro: Scaleway Generative APIs：欧洲云厂商提供的开源模型 Serverless API，免费层含 100 万 Tokens 与 60
+  分钟语音转写。
+intro_en: 'Scaleway Generative APIs: EU-hosted serverless open-model APIs with 1M
+  free tokens and 60 minutes of transcription.'
 website: https://www.scaleway.com/en/generative-apis/
 doc_url: https://www.scaleway.com/en/docs/generative-apis/
 api_base_url: https://api.scaleway.com/v1
 free_models: []
 free_quota:
   type: 一次性额度
-  amount: 100万 tokens + 60 分钟转写
+  amount: 100 万 Tokens + 60 分钟转写
   unit: Tokens
   reset_period: 一次性
-  details: 官方 Generative APIs FAQ：Serverless 免费层约 1,000,000 tokens 与 60 分钟音频转写，无过期日（限额可能调整）。以
-    scaleway.com docs 为准。
-  details_en: 'Scaleway Generative APIs free tier: ~1M tokens + 60 min transcription
-    (no expiry; limits may change).'
+  details: 官网定价页核实：Scaleway Generative APIs Serverless 免费层提供 1,000,000 免费 Tokens 及
+    60 分钟语音转写额度。
+  details_en: 'Verified on scaleway.com/en/pricing/model-as-a-service/: Generative
+    APIs Serverless free tier includes 1,000,000 tokens and 60 minutes of transcription.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
+status: active
+last_verified: '2026-12-01'
 tags:
-- 雷达新源
-- 待人工复核
 - OpenAI 兼容
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 欧洲主体云账号注册可能要求验证付款方式或身份信息，免费额度用完后按千 Token 计费。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Scaleway account onboarding may require billing/identity verification; usage beyond
+  the free tier is billed per 1k tokens.
 registration:
   url: https://scaleway.com
 requirements:
@@ -55,3 +55,12 @@ evidence:
   checked_at: '2026-10-26'
 - url: https://api.scaleway.com/v1/models
   checked_at: '2026-10-26'
+- url: https://www.scaleway.com/en/pricing/model-as-a-service/
+  checked_at: '2026-12-01'
+- url: https://www.scaleway.com/en/docs/generative-apis/faq/
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://www.scaleway.com/en/pricing/model-as-a-service/
+- https://www.scaleway.com/en/docs/generative-apis/faq/

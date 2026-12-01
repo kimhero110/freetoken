@@ -3,9 +3,9 @@ slug: deepgram
 name: Deepgram
 name_en: Deepgram
 category: 海外探索
-intro: Deepgram：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Deepgram: developer API platform; see free_quota (radar intake, details
-  to verify).'
+intro: Deepgram：企业级语音识别（STT）、语音合成（TTS）与 Voice Agent API，注册免绑卡赠送 $200 额度。
+intro_en: 'Deepgram: enterprise STT, TTS, and Voice Agent APIs with $200 free credit
+  on signup (no card required).'
 website: https://deepgram.com
 doc_url: https://deepgram.com/docs
 api_base_url: https://deepgram.com/v1
@@ -15,23 +15,23 @@ free_quota:
   amount: $200
   unit: USD
   reset_period: 一次性
-  details: 官方定价：Free 档含 $200 Credit 后按量付费；以 deepgram.com/pricing 为准。
-  details_en: Deepgram Free plan includes $200 credit then pay-as-you-go.
+  details: 官网定价页核实：新用户注册即送 $200 免费额度，无最低消费、无过期时间、无需绑卡，适用于 STT / TTS / Voice Agent
+    API。
+  details_en: 'Verified on deepgram.com/pricing: $200 free credit on signup with no
+    minimums, no expiration, and no credit card required.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- $200 为一次性注册额度，用完后可切换 Pay-as-you-go 按量计费。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- $200 is a one-time starter credit; pay-as-you-go applies once exhausted.
 registration:
   url: https://deepgram.com
 requirements:
   phone: unknown
-  card: unknown
+  card: not_required
   region: unknown
   regions: []
   rpm: null
@@ -49,4 +49,8 @@ evidence:
 - url: https://deepgram.com
   checked_at: '2026-09-27'
 - url: https://deepgram.com/pricing
-  checked_at: '2026-09-27'
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://deepgram.com/pricing

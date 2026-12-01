@@ -3,36 +3,37 @@ slug: thesmartoken
 name: SmarToken
 name_en: SmarToken
 category: 海外探索
-intro: SmarToken：面向海外开发者的中国模型 OpenAI 兼容网关，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'SmarToken: OpenAI-compatible gateway for Chinese frontier models; see free_quota
-  (radar intake).'
+intro: SmarToken：面向海外开发者的国产模型 OpenAI 兼容网关，免中国大陆手机号，新账号享 $1 试用额度。
+intro_en: 'SmarToken: OpenAI-compatible gateway for Chinese models (DeepSeek, Kimi,
+  GLM); $1 trial credit for eligible accounts, no China phone required.'
 website: https://thesmartoken.com
 doc_url: https://thesmartoken.com/docs
 api_base_url: https://thesmartoken.com/v1
 free_models: []
 free_quota:
   type: 一次性额度
-  amount: $5 trial credit
+  amount: $1
   unit: USD
   reset_period: 一次性
-  details: 官网：Google 登录后符合条件的新账户可获约 $5 试用 credit，再预付费充值。以 thesmartoken.com 为准。
-  details_en: 'SmarToken: eligible new accounts get about $5 trial credit after Google
-    login.'
+  details: 官网首页核实：符合条件的新账号赠送 $1 试用额度（另有全线模型 8 折活动至 2026-12-31），支持 Google 登录、无需中国大陆手机号，OpenAI
+    兼容 /v1 接口。
+  details_en: 'Verified on thesmartoken.com: $1 trial credit for eligible new accounts
+    (plus 20% off live models through Dec 31, 2026), Google sign-in, no Chinese phone
+    number required.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
+status: active
+last_verified: '2026-12-01'
 tags:
-- 雷达新源
-- 待人工复核
 - OpenAI 兼容
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 试用额度已从早期宣传调整为 $1（仅限符合条件的新账号），具体规则以官网活动页为准。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Trial credit is $1 for eligible new accounts; check the campaign page for current
+  eligibility and expiry rules.
 registration:
   url: https://thesmartoken.com
 requirements:
-  phone: unknown
+  phone: not_required
   card: unknown
   region: unknown
   regions: []
@@ -49,6 +50,10 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://thesmartoken.com
-  checked_at: '2026-10-26'
+  checked_at: '2026-12-01'
 - url: https://thesmartoken.com/api/v1/models
   checked_at: '2026-10-26'
+review_interval_days: 4
+next_review_at: '2026-12-05'
+source_urls:
+- https://thesmartoken.com

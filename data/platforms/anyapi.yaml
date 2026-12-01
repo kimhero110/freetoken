@@ -3,37 +3,42 @@ slug: anyapi
 name: AnyAPI.ai
 name_en: AnyAPI.ai
 category: 海外探索
-intro: AnyAPI.ai：统一 OpenAI 兼容网关，覆盖 400+ 模型；免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'AnyAPI.ai: OpenAI-compatible gateway to 400+ models; see free_quota (radar
-  intake).'
+intro: AnyAPI.ai：统一 OpenAI 兼容网关，覆盖 400+ 模型；Free 档免绑卡每日赠送 100K ANY Tokens。
+intro_en: 'AnyAPI.ai: OpenAI-compatible gateway to 400+ models; Free tier gives 100K
+  ANY Tokens/day with no credit card.'
 website: https://anyapi.ai
 doc_url: https://anyapi.ai/docs
 api_base_url: https://api.anyapi.ai/v1
 free_models: []
 free_quota:
-  type: 待核实
-  amount: Free plan 试用额度
-  unit: Credits
-  reset_period: 待核实
-  details: 官网 FAQ：Free plan 可无绑卡试用关键功能与多模型；具体 credits/RPM 以 anyapi.ai 定价为准，待复核。
-  details_en: 'AnyAPI FAQ: Free plan lets you try key features without a card; exact
-    credits TBD on anyapi.ai.'
+  type: 每日
+  amount: 100K
+  unit: ANY Tokens/日
+  reset_period: 每日（UTC 00:00 重置）
+  details: 官网定价页核实：Free 档 $0/月，每日赠送 100K ANY Tokens（内部计费单位，非直接等同模型 Token，当日清零不结转），无需绑卡，支持全部
+    free 模型（如 Gemma 3n 4B (free)、Qwen3.8 27B (free) 等）；具体 RPM 官网仅标注 Limited API calls，未公开具体数值。
+  details_en: 'Verified on anyapi.ai/pricing: Free plan ($0/mo) grants 100K ANY Tokens
+    per day (internal billing unit, resets daily UTC 00:00, non-rollover), no credit
+    card required, includes free-tier models. Exact RPM is not published (listed as
+    Limited API calls).'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
+status: active
+last_verified: '2026-12-01'
 tags:
-- 雷达新源
-- 待人工复核
 - OpenAI 兼容
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- ANY Tokens 是 AnyAPI 内部计费单位，不直接等同于标准模型 Token；当日未用完不结转。
+- 官网未公布 Free 档精确 RPM（仅标注 Limited API calls），高并发场景请做好退避重试。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- ANY Tokens are AnyAPI internal billing units, not 1:1 model tokens; unused daily
+  tokens do not roll over.
+- Exact Free-tier RPM is unpublished (listed as Limited API calls); use backoff for
+  burst traffic.
 registration:
   url: https://anyapi.ai
 requirements:
   phone: unknown
-  card: unknown
+  card: not_required
   region: unknown
   regions: []
   rpm: null
@@ -52,3 +57,12 @@ evidence:
   checked_at: '2026-10-26'
 - url: https://api.anyapi.ai/v1/models
   checked_at: '2026-10-26'
+- url: https://anyapi.ai/pricing
+  checked_at: '2026-12-01'
+- url: https://docs.anyapi.ai/get-started/faq
+  checked_at: '2026-12-01'
+review_interval_days: 4
+next_review_at: '2026-12-05'
+source_urls:
+- https://anyapi.ai/pricing
+- https://docs.anyapi.ai/get-started/faq

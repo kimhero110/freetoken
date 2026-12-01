@@ -111,6 +111,25 @@ class PlatformSchemaTests(unittest.TestCase):
         self.assertIn("free_quota.amount must be finite", errors)
         self.assertIn("free_quota contains unsupported fields: unexpected", errors)
 
+    def test_periodic_review_fields_validation(self):
+        from scripts.platform_schema import compute_next_review_at
+
+        self.assertEqual(compute_next_review_at("2026-12-01", 2), "2026-12-03")
+        self.assertEqual(compute_next_review_at("2026-12-01", 4), "2026-12-05")
+        self.assertEqual(compute_next_review_at("2026-12-01", 7), "2026-12-08")
+        self.assertIsNone(compute_next_review_at(None, 7))
+
+        platform = yaml.safe_load(
+            (ROOT / "data" / "platforms" / "deepseek.yaml").read_text(encoding="utf-8")
+        )
+        platform["review_interval_days"] = 0
+        platform["next_review_at"] = "2026-02-30"
+        platform["source_urls"] = ["http://insecure.example.com"]
+        errors = validate_platform(platform, "deepseek")
+        self.assertTrue(any("review_interval_days" in e for e in errors))
+        self.assertIn("next_review_at must be a valid date", errors)
+        self.assertIn("source_urls must be a list of HTTPS URLs", errors)
+
 
 if __name__ == "__main__":
     unittest.main()

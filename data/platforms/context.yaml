@@ -3,36 +3,34 @@ slug: context
 name: Context.dev
 name_en: Context.dev
 category: 海外探索
-intro: Context.dev：面向 AI Agent 的网页抓取 / Web Data API，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Context.dev: web data / scrape API for AI agents; see free_quota (radar
-  intake).'
+intro: Context.dev：面向 AI Agent 的网页抓取与实时搜索 API，Free 档免绑卡每月 1,000 Credits。
+intro_en: 'Context.dev: web scraping and live search API for AI agents; Free tier
+  includes 1,000 monthly credits without a card.'
 website: https://context.dev
 doc_url: https://docs.context.dev
 api_base_url: https://api.context.dev/v1
 free_models: []
 free_quota:
   type: 月度额度
-  amount: 1000 credits/月
-  unit: Credits
+  amount: 1,000
+  unit: Credits/月
   reset_period: 每月
-  details: 官网定价 Free：$0、约 1000 API credits/月、无需绑卡；标准 scrape 约 1 credit。以 context.dev/pricing
-    为准。
-  details_en: 'Context.dev Free: ~1000 API credits/month, no card required.'
+  details: 官网定价页核实：Free 档 $0/月，每月提供 1,000 Credits（可用于网页抓取、实时搜索等接口），无需绑卡。
+  details_en: 'Verified on context.dev/pricing: Free plan ($0/mo) includes 1,000 credits
+    per month across scraping and search APIs, no credit card required.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 不同接口（抓取、搜索、渲染）消耗 Credits 权重不同，请留意控制台用量统计。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Credit consumption varies across scrape, search, and crawl endpoints.
 registration:
   url: https://context.dev
 requirements:
   phone: unknown
-  card: unknown
+  card: not_required
   region: unknown
   regions: []
   rpm: null
@@ -49,3 +47,12 @@ capabilities:
 evidence:
 - url: https://context.dev
   checked_at: '2026-10-26'
+- url: https://www.context.dev/pricing
+  checked_at: '2026-12-01'
+- url: https://docs.context.dev/account/credits
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://www.context.dev/pricing
+- https://docs.context.dev/account/credits

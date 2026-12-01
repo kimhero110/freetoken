@@ -83,6 +83,28 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(needs_verification(platform_entry(last_verified=""), today=today))
         self.assertTrue(needs_verification(platform_entry(last_verified="2026-09-02"), today=today, stale_days=45))
 
+    def test_honors_per_platform_periodic_review_schedule(self):
+        today = date(2026, 12, 5)
+        # Explicit next_review_at due today (4-day cadence from 2026-12-01)
+        self.assertTrue(needs_verification(
+            platform_entry(last_verified="2026-12-01", review_interval_days=4, next_review_at="2026-12-05"),
+            today=today, stale_days=45,
+        ))
+        # Explicit next_review_at in the future (7-day cadence from 2026-12-01 -> 2026-12-08)
+        self.assertFalse(needs_verification(
+            platform_entry(last_verified="2026-12-01", review_interval_days=7, next_review_at="2026-12-08"),
+            today=today, stale_days=45,
+        ))
+        # review_interval_days=2 without explicit next_review_at
+        self.assertTrue(needs_verification(
+            platform_entry(last_verified="2026-12-03", review_interval_days=2),
+            today=today, stale_days=45,
+        ))
+        self.assertFalse(needs_verification(
+            platform_entry(last_verified="2026-12-04", review_interval_days=2),
+            today=today, stale_days=45,
+        ))
+
 
 class ClassifyTests(unittest.TestCase):
     def test_positive_finite_quota_with_known_type_is_free_tier(self):

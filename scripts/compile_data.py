@@ -1,13 +1,17 @@
 # -*- coding: utf-8 -*-
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 import yaml
 
-from platform_schema import validate_platform
+from platform_schema import (
+    DEFAULT_REVIEW_INTERVAL_DAYS,
+    compute_next_review_at,
+    validate_platform,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -77,6 +81,12 @@ def compile_platforms():
             if errors:
                 raise ValueError(f"{yf.name}: {'; '.join(errors)}")
             seen_slugs.add(slug)
+            interval = data.get("review_interval_days")
+            if not isinstance(interval, int) or isinstance(interval, bool):
+                interval = DEFAULT_REVIEW_INTERVAL_DAYS
+            data["review_interval_days"] = interval
+            if not data.get("next_review_at"):
+                data["next_review_at"] = compute_next_review_at(data.get("last_verified"), interval)
             platforms.append(data)
                 
     p_json = json.dumps(platforms, ensure_ascii=False, indent=2) + "\n"
@@ -391,7 +401,7 @@ def generate_llms_txt(platforms, articles):
             f"## {name} ({p['slug']})",
             f"- URL (EN): {SITE_ORIGIN}/en/platform/{p['slug']}/",
             f"- URL (ZH): {SITE_ORIGIN}/platform/{p['slug']}/",
-            f"- Status: {p.get('status', 'unknown')} | Category: {p.get('category', '')} | Last verified: {p.get('last_verified') or 'unverified'}",
+            f"- Status: {p.get('status', 'unknown')} | Category: {p.get('category', '')} | Last verified: {p.get('last_verified') or 'unverified'} | Next review: {p.get('next_review_at') or 'unscheduled'} (every {p.get('review_interval_days', DEFAULT_REVIEW_INTERVAL_DAYS)}d)",
             f"- Free Quota: {q.get('amount', '')} {q.get('unit', '')} ({q.get('reset_period') or q.get('type') or 'see docs'})",
             f"- Requirements: card={req.get('card', 'unknown')}, phone={req.get('phone', 'unknown')}, rpm={req.get('rpm', 'unknown')}, tpm={req.get('tpm', 'unknown')}",
             f"- Protocols: {', '.join(protocols) if protocols else 'see official docs'}",
@@ -444,6 +454,16 @@ def compile_meta(platforms, articles):
             if isinstance(reviewed_at, str) and len(reviewed_at) >= 10:
                 review_dates.append(reviewed_at[:10])
 
+    today_iso = date.today().isoformat()
+    next_review_dates = [
+        d for d in (_valid_iso_date(p.get("next_review_at")) for p in platforms) if d
+    ]
+    review_overdue_count = sum(
+        1 for p in platforms
+        if not _valid_iso_date(p.get("next_review_at"))
+        or _valid_iso_date(p.get("next_review_at")) <= today_iso
+    )
+
     meta = {
         "schema_version": 1,
         "platforms_count": len(platforms),
@@ -451,6 +471,8 @@ def compile_meta(platforms, articles):
         "unverified_count": sum(1 for p in platforms if p.get("status") == "unverified"),
         "latest_verified": _max_date(p.get("last_verified") for p in platforms),
         "latest_reviewed": _max_date(review_dates),
+        "next_review_due": min(next_review_dates) if next_review_dates else None,
+        "review_overdue_count": review_overdue_count,
         "articles_count": len(articles),
         "review_supports_batch": review_supports_batch,
         "pricebook": pricebook_meta,
