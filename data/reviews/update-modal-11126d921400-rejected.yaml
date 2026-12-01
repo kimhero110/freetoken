@@ -30,3 +30,8 @@ proposed:
     - 可用于 GPU/CPU 计算和模型 API 用量
     - 需注册 Modal 账户
   intro: Modal 按秒计费提供 GPU/CPU 算力与模型 API，Starter 套餐每月赠送 30 美元免费额度，适合个人开发者。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T09:50:51.222340+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
