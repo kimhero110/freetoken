@@ -6,7 +6,7 @@
 [![GitHub Stars](https://img.shields.io/github/stars/kimhero110/freetoken?style=flat-square&color=18181b)](https://github.com/kimhero110/freetoken)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-FreeToken 收录全球大模型和开发者平台的免费额度、官方入口、核验来源与接入方式。当前收录 49 个平台（`data/platforms/*.yaml`，与 `data/platforms.json` 一致）。自动抓取与 LLM 提取只生成候选变更，正式数据必须经过人工批准。
+FreeToken 收录全球大模型和开发者平台的免费额度、官方入口、核验来源与接入方式。当前收录 71 个平台（`data/platforms/*.yaml`，与 `data/platforms.json` 一致）。本仓库作为数据平面与公开展示层（主站 + WitKit Studio 4），与运营控制面仓库 [freetoken-wechat-publisher](https://github.com/kimhero110/freetoken-wechat-publisher) 协同完成队列分诊、远程审批与内容分发。
 
 ## 核心原则
 

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "description": "Shared cross-language golden test cases for site/src/lib/cost-engine.mjs and studio/cost_core/__init__.py",
+  "cases": [
+    {
+      "name": "deepseek_monthly_no_cache",
+      "usage": { "input": "1000000", "cached": "0", "output": "1000000" },
+      "rates": { "input": "0.44", "cached": "0.014", "output": "1.32" },
+      "credit": "0",
+      "expected_gross": "1.76",
+      "expected_net": "1.76"
+    },
+    {
+      "name": "deepseek_half_cached",
+      "usage": { "input": "1000000", "cached": "500000", "output": "1000000" },
+      "rates": { "input": "0.44", "cached": "0.014", "output": "1.32" },
+      "credit": "0",
+      "expected_gross": "1.547",
+      "expected_net": "1.547"
+    },
+    {
+      "name": "credit_partial_and_cap",
+      "usage": { "input": "1000000", "cached": "500000", "output": "1000000" },
+      "rates": { "input": "1", "cached": "0.1", "output": "8" },
+      "credit": "2",
+      "expected_gross": "8.55",
+      "expected_net": "6.55"
+    },
+    {
+      "name": "credit_exceeds_cost_clamps_to_zero",
+      "usage": { "input": "1000000", "cached": "0", "output": "1000000" },
+      "rates": { "input": "0.44", "cached": "0.014", "output": "1.32" },
+      "credit": "100",
+      "expected_gross": "1.76",
+      "expected_net": "0"
+    },
+    {
+      "name": "unknown_cached_rate_with_usage_yields_null",
+      "usage": { "input": "1000000", "cached": "1", "output": "1000000" },
+      "rates": { "input": "0.44", "cached": null, "output": "1.32" },
+      "credit": "0",
+      "expected_gross": null,
+      "expected_net": null
+    },
+    {
+      "name": "unknown_cached_rate_without_usage_succeeds",
+      "usage": { "input": "1000000", "cached": "0", "output": "1000000" },
+      "rates": { "input": "0.44", "cached": null, "output": "1.32" },
+      "credit": "0",
+      "expected_gross": "1.76",
+      "expected_net": "1.76"
+    },
+    {
+      "name": "output_heavy_weighted_counterexample",
+      "usage": { "input": "1000000", "cached": "0", "output": "10000000" },
+      "rates": { "input": "6", "cached": "0", "output": "4" },
+      "credit": "0",
+      "expected_gross": "46",
+      "expected_net": "46"
+    }
+  ]
+}

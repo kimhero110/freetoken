@@ -9,7 +9,7 @@ name: 独立检查监控心跳
 # intake daemon was removed and is not the probe target.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       exercise:

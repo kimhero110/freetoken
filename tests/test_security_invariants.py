@@ -35,11 +35,17 @@ class SecurityInvariantTests(unittest.TestCase):
         self.assertIn('python scripts/extract.py "${ARGS[@]}"', run_blocks)
 
     def test_repository_writers_serialize_duplicate_runs_and_rebase_before_push(self):
-        for name in ("update.yml", "discover.yml", "probe-capabilities.yml", "review-candidate.yml"):
+        expected_groups = {
+            "update.yml": "freetoken-main-writer",
+            "discover.yml": "freetoken-main-writer",
+            "probe-capabilities.yml": "freetoken-main-writer",
+            "review-candidate.yml": "freetoken-review-writer",
+        }
+        for name, group in expected_groups.items():
             workflow = (ROOT / ".github" / "workflows" / name).read_text(
                 encoding="utf-8"
             )
-            self.assertIn("group: freetoken-main-writer", workflow)
+            self.assertIn(f"group: {group}", workflow)
             self.assertIn("cancel-in-progress: false", workflow)
             if name in {"update.yml", "discover.yml"}:
                 self.assertIn("python -m scripts.publish_candidates", workflow)
@@ -53,7 +59,7 @@ class SecurityInvariantTests(unittest.TestCase):
         self.assertIn("environment: production", workflow)
 
     def test_secret_bearing_manual_workflows_only_run_main(self):
-        for name in ("update.yml", "discover.yml", "push_wechat.yml", "feishu-test.yml", "probe-capabilities.yml"):
+        for name in ("update.yml", "discover.yml", "probe-capabilities.yml"):
             workflow = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
             self.assertIn("if: github.ref == 'refs/heads/main'", workflow, name)
 
