@@ -314,5 +314,185 @@ class RepeatRejectionTests(unittest.TestCase):
         self.assertTrue((self.reviews / "portkey-rejected.yaml").exists())
 
 
+class VerificationRefreshOnReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.platforms = root / "platforms"
+        self.candidates = root / "candidates"
+        self.reviews = root / "reviews"
+        self.cache = root / "cache"
+        for d in (self.platforms, self.candidates, self.reviews, self.cache):
+            d.mkdir()
+        self.patches = [
+            patch.object(review_candidates, "PLATFORMS_DIR", self.platforms),
+            patch.object(review_candidates, "CANDIDATES_DIR", self.candidates),
+            patch.object(review_candidates, "REVIEWS_DIR", self.reviews),
+            patch.object(review_candidates, "LOCK_FILE", self.cache / "review.lock"),
+            patch.object(review_candidates, "HASHES_FILE", self.cache / "hashes.json"),
+            patch.object(review_candidates, "GENERATED_FILES", ()),
+        ]
+        for item in self.patches:
+            item.start()
+
+    def tearDown(self):
+        for item in reversed(self.patches):
+            item.stop()
+        self.tmp.cleanup()
+
+    def _platform(self, slug="demo", status="active", last_verified="2026-10-26"):
+        return {
+            "schema_version": 2,
+            "slug": slug,
+            "name": "Demo",
+            "category": "海外主流",
+            "intro": "Demo API",
+            "website": "https://example.com",
+            "free_models": ["demo-1"],
+            "free_quota": {
+                "type": "永久免费",
+                "amount": 1000,
+                "unit": "次/天",
+                "reset_period": "每日",
+                "details": "每日 1000 次免费调用",
+                "conditions": [],
+            },
+            "status": status,
+            "last_verified": last_verified,
+            "source_urls": ["https://example.com/pricing", "https://example.com/docs"],
+            "evidence": [
+                {"url": "https://example.com/pricing", "checked_at": "2026-10-26"},
+            ],
+            "registration": {"url": "https://example.com/signup"},
+            "requirements": {
+                "phone": "unknown",
+                "card": "unknown",
+                "region": "unknown",
+                "regions": [],
+                "rpm": None,
+                "tpm": None,
+            },
+            "capabilities": {
+                "operations": [],
+                "tools": {
+                    "curl": "unknown",
+                    "openai_python": "unknown",
+                    "openai_node": "unknown",
+                    "cursor": "unknown",
+                    "openclaw": "unknown",
+                    "cherry_studio": "unknown",
+                },
+            },
+        }
+
+    def test_rejecting_update_on_verified_platform_refreshes_last_verified_and_rebases_sibling(self):
+        from datetime import date
+        today = date.today().isoformat()
+        plat = self._platform("demo", status="active", last_verified="2026-10-26")
+        (self.platforms / "demo.yaml").write_text(
+            yaml.safe_dump(plat, allow_unicode=True, sort_keys=False), encoding="utf-8"
+        )
+        old_hash = review_candidates._platform_hash(plat)
+        cand1 = {
+            "candidate_type": "platform_update",
+            "platform_slug": "demo",
+            "source_url": "https://example.com/pricing",
+            "source_hash": "a" * 64,
+            "platform_hash": old_hash,
+            "captured_at": f"{today}T01:00:00+00:00",
+            "current": {"intro": "Demo API"},
+            "proposed": {"intro": "Changed"},
+        }
+        cand2 = {
+            "candidate_type": "platform_update",
+            "platform_slug": "demo",
+            "source_url": "https://example.com/docs",
+            "source_hash": "b" * 64,
+            "platform_hash": old_hash,
+            "captured_at": f"{today}T02:00:00+00:00",
+            "current": {"intro": "Demo API"},
+            "proposed": {"intro": "Changed 2"},
+        }
+        (self.candidates / "update-demo-aaaa.yaml").write_text(
+            yaml.safe_dump(cand1, allow_unicode=True, sort_keys=False), encoding="utf-8"
+        )
+        (self.candidates / "update-demo-bbbb.yaml").write_text(
+            yaml.safe_dump(cand2, allow_unicode=True, sort_keys=False), encoding="utf-8"
+        )
+
+        with patch.object(review_candidates.subprocess, "run") as run_mock:
+            self.assertTrue(review_candidates.reject_many("update-demo-aaaa"))
+
+        run_mock.assert_called_once()
+        updated = yaml.safe_load((self.platforms / "demo.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(updated["last_verified"], today)
+        self.assertEqual(updated["last_checked"], today)
+        self.assertEqual(updated["evidence"][0]["checked_at"], today)
+
+        sibling = yaml.safe_load((self.candidates / "update-demo-bbbb.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(sibling["platform_hash"], review_candidates._platform_hash(updated))
+
+    def test_rejecting_update_on_unverified_platform_does_not_stamp_last_verified(self):
+        plat = self._platform("unv", status="unverified", last_verified=None)
+        (self.platforms / "unv.yaml").write_text(
+            yaml.safe_dump(plat, allow_unicode=True, sort_keys=False), encoding="utf-8"
+        )
+        cand = {
+            "candidate_type": "platform_update",
+            "platform_slug": "unv",
+            "source_url": "https://example.com/pricing",
+            "source_hash": "c" * 64,
+            "platform_hash": review_candidates._platform_hash(plat),
+            "current": {"intro": "Demo API"},
+            "proposed": {"intro": "Changed"},
+        }
+        (self.candidates / "update-unv-cccc.yaml").write_text(
+            yaml.safe_dump(cand, allow_unicode=True, sort_keys=False), encoding="utf-8"
+        )
+
+        with patch.object(review_candidates.subprocess, "run") as run_mock:
+            self.assertTrue(review_candidates.reject_candidate("update-unv-cccc"))
+
+        run_mock.assert_not_called()
+        after = yaml.safe_load((self.platforms / "unv.yaml").read_text(encoding="utf-8"))
+        self.assertIsNone(after["last_verified"])
+        self.assertEqual(after["status"], "unverified")
+
+    def test_approving_new_active_platform_stamps_last_verified(self):
+        from datetime import date
+        today = date.today().isoformat()
+        proposed = self._platform("fresh", status="active", last_verified=None)
+        (self.candidates / "fresh.yaml").write_text(
+            yaml.safe_dump(
+                {"candidate_type": "new_platform", "platform_slug": "fresh", "proposed": proposed},
+                allow_unicode=True,
+                sort_keys=False,
+            ),
+            encoding="utf-8",
+        )
+        with patch.object(review_candidates.subprocess, "run"):
+            self.assertTrue(review_candidates.approve_candidate("fresh"))
+
+        saved = yaml.safe_load((self.platforms / "fresh.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(saved["last_verified"], today)
+        self.assertEqual(saved["last_checked"], today)
+
+    def test_approving_new_unverified_platform_keeps_last_verified_null(self):
+        proposed = self._platform("stub", status="unverified", last_verified=None)
+        (self.candidates / "stub.yaml").write_text(
+            yaml.safe_dump(
+                {"candidate_type": "new_platform", "platform_slug": "stub", "proposed": proposed},
+                allow_unicode=True,
+                sort_keys=False,
+            ),
+            encoding="utf-8",
+        )
+        with patch.object(review_candidates.subprocess, "run"):
+            self.assertTrue(review_candidates.approve_candidate("stub"))
+
+        saved = yaml.safe_load((self.platforms / "stub.yaml").read_text(encoding="utf-8"))
+        self.assertIsNone(saved["last_verified"])
+
+
 if __name__ == "__main__":
     unittest.main()

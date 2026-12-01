@@ -4,7 +4,8 @@ name: 百度千帆大模型平台
 name_en: Baidu Qianfan Platform
 category: 大厂云服务
 intro: 百度智能云大模型服务平台，ERNIE-Speed 与 ERNIE-Lite 两款主力轻量模型全面永久免费！
-intro_en: Baidu AI Cloud platform. ERNIE-Speed and ERNIE-Lite models are permanently free for all developers.
+intro_en: Baidu AI Cloud platform. ERNIE-Speed and ERNIE-Lite models are permanently
+  free for all developers.
 website: https://console.bce.baidu.com/qianfan/
 doc_url: https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html
 api_base_url: https://qianfan.baidubce.com/v2
@@ -18,10 +19,11 @@ free_quota:
   unit: ERNIE-Speed/Lite 系列不限量
   reset_period: 永久
   details: ERNIE-Speed 与 ERNIE-Lite 模型全面永久免费调用，新认证用户还送 2000 万旗舰模型额度券。
-  details_en: ERNIE Speed and ERNIE Lite are permanently free; new accounts receive 20M tokens.
+  details_en: ERNIE Speed and ERNIE Lite are permanently free; new accounts receive
+    20M tokens.
 verification: 百度账号
 status: active
-last_verified: '2026-10-26'
+last_verified: '2026-12-01'
 tags:
 - 永久
 - 大厂基座
@@ -67,4 +69,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html
-  checked_at: '2026-10-26'
+  checked_at: '2026-12-01'
+  source_hash: 0f80b3320e40aa6f5f321397dc409705fa091aab81109ebfca9fa81d65fa6ab5
+  captured_at: '2026-11-24T03:26:36.710521+00:00'
+last_checked: '2026-12-01'

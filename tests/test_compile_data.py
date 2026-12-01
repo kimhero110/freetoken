@@ -141,6 +141,21 @@ class CompileArticlesTests(unittest.TestCase):
         llms_full = (compile_data.PUBLIC_DIR / "llms-full.txt").read_text(encoding="utf-8")
         self.assertIn("## Groq (groq)", llms_full)
 
+    def test_compile_meta_exports_latest_verified_and_reviewed(self):
+        reviews_dir = compile_data.DATA_DIR / "reviews"
+        reviews_dir.mkdir()
+        (reviews_dir / "update-demo-rejected.yaml").write_text(
+            "review:\n  decision: rejected\n  reviewed_at: '2026-12-01T08:50:24+00:00'\n",
+            encoding="utf-8",
+        )
+        platforms = [
+            {"slug": "deepseek", "status": "active", "last_verified": "2026-10-26"},
+            {"slug": "groq", "status": "active", "last_verified": "2026-12-01"},
+        ]
+        meta = compile_data.compile_meta(platforms, [])
+        self.assertEqual(meta["latest_verified"], "2026-12-01")
+        self.assertEqual(meta["latest_reviewed"], "2026-12-01")
+
 
 if __name__ == "__main__":
     unittest.main()

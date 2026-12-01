@@ -431,11 +431,26 @@ def compile_meta(platforms, articles):
             "records_count": len(pb.get("records") or []),
         }
 
+    reviews_dir = DATA_DIR / "reviews"
+    review_dates = []
+    if reviews_dir.exists():
+        for rf in reviews_dir.glob("*.yaml"):
+            try:
+                rec = yaml.safe_load(rf.read_text(encoding="utf-8")) or {}
+            except (OSError, yaml.YAMLError):
+                continue
+            review_meta = rec.get("review") if isinstance(rec, dict) else None
+            reviewed_at = review_meta.get("reviewed_at") if isinstance(review_meta, dict) else None
+            if isinstance(reviewed_at, str) and len(reviewed_at) >= 10:
+                review_dates.append(reviewed_at[:10])
+
     meta = {
         "schema_version": 1,
         "platforms_count": len(platforms),
         "active_count": sum(1 for p in platforms if p.get("status") == "active"),
         "unverified_count": sum(1 for p in platforms if p.get("status") == "unverified"),
+        "latest_verified": _max_date(p.get("last_verified") for p in platforms),
+        "latest_reviewed": _max_date(review_dates),
         "articles_count": len(articles),
         "review_supports_batch": review_supports_batch,
         "pricebook": pricebook_meta,
