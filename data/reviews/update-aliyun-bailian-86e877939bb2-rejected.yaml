@@ -33,3 +33,8 @@ proposed:
     - 每个模型独立享有额度，通常为100万Token
     - 仅抵扣实时推理调用产生的费用，Batch调用、模型调优、模型部署等不支持
   intro: 阿里云百炼为新用户提供每模型100万Token免费额度，有效期90天，需实名认证，仅限华北2地域实时推理。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.402940+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

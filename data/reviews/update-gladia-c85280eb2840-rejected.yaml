@@ -29,3 +29,8 @@ proposed:
     - 注册后可获得
     - 无过期时间
   intro: Gladia 提供统一语音转文字 API，支持 100+ 语言，新用户可获 50 欧元永久转录额度。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.448779+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

@@ -15,12 +15,19 @@
   "https://atlascloud.ai/docs": "937643f4c30587e393d163b7733263899ea3a24fc4412d32853cc2f648f13f87",
   "https://cloud.tencent.com/product/tclm": "f695e5f55e8df224a93a2401ad061ec9fc8669a76575df35fc0b4edeb3bebc48",
   "https://you.com": "7bdf17d6c27a17bd8275591fd8c26330a76ea70c77c85bff373acbe199c9d6a5",
-  "https://www.atlascloud.ai/docs": "937643f4c30587e393d163b7733263899ea3a24fc4412d32853cc2f648f13f87",
-  "https://help.aliyun.com/zh/model-studio/new-free-quota": "bb21c293041f86d95cf892f159f13269d000426f6f07fd20df980f63495694dc",
+  "https://www.atlascloud.ai/docs": "97a3f3d948a138c6fae0e8189bb263af131e4890166c9537cc1e309c8a6e49d2",
+  "https://help.aliyun.com/zh/model-studio/new-free-quota": "86e877939bb25aaf8efbb54eae96d9d4d88a1341268ad3251768643e1d0c75db",
   "https://assemblyai.com/pricing": "9d84a9863b2ec0e53c23cb164cfd3ffaa06e34d8c3df7c2e47121c75f6599fe8",
   "https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html": "0f80b3320e40aa6f5f321397dc409705fa091aab81109ebfca9fa81d65fa6ab5",
   "https://deepgram.com/pricing": "83b3e56345de67406413dd8a812b0484535f2bfb389d5f6317412ad1ee1671a8",
   "https://exa.ai": "020499cf796034afcb23f369e1fb3807716c2d9f708823254f3839f50db07fa0",
   "https://gladia.io/pricing": "a76a037dd355cccbe5b98af416b0aba5424ab55a7db1e3bacfd9c211bb27655f",
-  "https://lightning.ai/pricing": "486d1060816d16f1d6fb3651d460ef8a9ba031711c0d1962b5fd9481b20dee66"
+  "https://lightning.ai/pricing": "486d1060816d16f1d6fb3651d460ef8a9ba031711c0d1962b5fd9481b20dee66",
+  "https://assemblyai.com": "b7afd04e76315d03d4fc70246a4fe1b0a2d99f37366f99987242e4b5f7aff08e",
+  "https://context.dev": "2be841380ce91ad36fbeaba3c3c0719a1b8ff338e697fc268fdc9699e1719a2d",
+  "https://deepgram.com": "f37a90c87d1bc3f1a52e7f35834ee639be94afe5aa574b2de8c58f13574f0378",
+  "https://exa.ai/pricing": "40b0efa9b3896415923546bff9c6f4e4cca2ab90725cc221dc78e81a944001cd",
+  "https://gladia.io": "c85280eb284023cb6b2a873b7fe326abf18b1283db4953683607f88478acf65d",
+  "https://lightning.ai": "c1e0f80ab69ee98d8a7d2fcae1c25b041b823304870655b9de5c4d795752d1b5",
+  "https://linkup.so/pricing": "4562e6461a1db05e039130025a61af1ff7188b1163fe402f78855b651560b9cd"
 }

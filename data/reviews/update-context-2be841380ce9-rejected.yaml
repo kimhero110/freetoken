@@ -28,3 +28,8 @@ proposed:
     conditions:
     - No card required.
   intro: Context.dev 提供网页抓取、搜索、爬取等 API，新用户免费获得 1000 credits，无需信用卡即可开始。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.433414+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

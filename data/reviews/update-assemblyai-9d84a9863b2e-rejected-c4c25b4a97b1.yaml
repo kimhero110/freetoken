@@ -31,3 +31,8 @@ verification_conclusion: unclear
 verification_reasons:
 - candidate:update-assemblyai-9d84a9863b2e
 - extraction_inconclusive
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.411866+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

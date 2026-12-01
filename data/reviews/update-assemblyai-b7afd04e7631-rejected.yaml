@@ -27,3 +27,8 @@ proposed:
     conditions:
     - 面向 Startups 初创企业
   intro: AssemblyAI语音AI平台为初创企业提供50美元免费API额度，支持语音转写与文本转语音等多种模型。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.421359+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

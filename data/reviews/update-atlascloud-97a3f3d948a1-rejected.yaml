@@ -27,3 +27,8 @@ proposed:
     type: null
     conditions: []
   intro: Atlas Cloud聚合400+AI模型，统一API接入LLM、图像与视频生成，兼容OpenAI，按量计费，助您快速构建AI应用。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.427350+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
