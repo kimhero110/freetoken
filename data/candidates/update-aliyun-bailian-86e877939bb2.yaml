@@ -1,0 +1,35 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: aliyun-bailian
+name: 阿里云百炼 (DashScope)
+source_url: https://help.aliyun.com/zh/model-studio/new-free-quota
+source_hash: 86e877939bb25aaf8efbb54eae96d9d4d88a1341268ad3251768643e1d0c75db
+platform_hash: 9904ca708382daf09e9183afd1c6c93197ac572b86234eb95c9440407f3111e5
+captured_at: '2026-12-01T08:15:52.916012+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 限时赠送
+    amount: 100 万
+    unit: Tokens (90天有效)
+    reset_period: 一次性
+    details: 每个模型均有独立的免费额度（通常为 100 万 Token），有效期为 90 天。
+    details_en: Independent free quota for each model (typically 1,000,000 tokens),
+      valid for 90 days.
+  intro: 阿里云官方大模型服务平台，聚合通义千问全系列开源与商业化模型，每个模型均提供独立的百万免费额度包。
+proposed:
+  free_quota:
+    amount: 1000000
+    unit: Token
+    type: 限时
+    conditions:
+    - 首次开通阿里云百炼后自动发放
+    - 需完成实名认证
+    - 仅华北2（北京）地域模型享有免费额度
+    - 有效期90天，从开通、模型发布或申请通过之日起计算
+    - 每个模型独立享有额度，通常为100万Token
+    - 仅抵扣实时推理调用产生的费用，Batch调用、模型调优、模型部署等不支持
+  intro: 阿里云百炼为新用户提供每模型100万Token免费额度，有效期90天，需实名认证，仅限华北2地域实时推理。
