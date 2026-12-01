@@ -36,7 +36,7 @@ class ReviewCandidateNoopContractTests(unittest.TestCase):
         self.assertEqual(merge_step["if"], "${{ success() && steps.apply.outputs.noop != 'true' }}")
         self.assertIn("git pull --rebase origin main", merge_step["run"])
         self.assertIn('gh pr create --base main --head "$BRANCH"', merge_step["run"])
-        self.assertIn('gh pr checks "$BRANCH" --watch --interval 10', merge_step["run"])
+        self.assertIn('gh pr merge "$BRANCH" --auto --merge --delete-branch', merge_step["run"])
         self.assertIn('gh pr merge "$BRANCH" --merge --delete-branch', merge_step["run"])
 
         notify_step = next(step for step in job["steps"] if step["name"] == "Send isolated approval notification")

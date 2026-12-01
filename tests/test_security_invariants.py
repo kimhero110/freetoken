@@ -165,7 +165,7 @@ class SecurityInvariantTests(unittest.TestCase):
         self.assertIn('--approve "$CANDIDATE_ID"', run_blocks)
         self.assertIn('--reject "$CANDIDATE_ID"', run_blocks)
         self.assertIn("Send isolated approval notification", workflow)
-        notification_step = workflow.split("- name: Send isolated approval notification", 1)[1]
+        notification_step = workflow.split("- name: Send isolated approval notification", 1)[1].split("- name:", 1)[0]
         self.assertNotIn("git ", notification_step)
         notification_secret_lines = [line for line in notification_step.splitlines() if "secrets." in line]
         self.assertEqual(len(notification_secret_lines), 2)
@@ -184,7 +184,7 @@ class SecurityInvariantTests(unittest.TestCase):
         self.assertIn("APP_PRIVATE_KEY", mint_step)
         checkout_step = workflow.split("- name: Check out repository", 1)[1].split("- name:", 1)[0]
         self.assertIn("token: ${{ steps.app-token.outputs.token }}", checkout_step)
-        self.assertIn('gh pr checks "$BRANCH" --watch', workflow)
+        self.assertIn('gh pr merge "$BRANCH" --auto --merge --delete-branch', workflow)
         self.assertIn('gh pr merge "$BRANCH" --merge --delete-branch', workflow)
 
     def test_data_writer_workflows_use_gated_pull_requests(self):

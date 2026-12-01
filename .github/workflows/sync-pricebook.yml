@@ -16,6 +16,7 @@ jobs:
   sync-pricebook:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Mint GitHub App token
         id: app-token
@@ -73,3 +74,11 @@ jobs:
             --title "chore(pricing): Tier 0 自动同步模型价格库" \
             --body "Tier 0 确定性报价同步（OpenRouter 公开目录 + 数值与异常护栏校验通过）。"
           gh pr merge "$BRANCH" --auto --merge --delete-branch
+
+      - name: 失败或超时发送飞书告警
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}

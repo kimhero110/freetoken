@@ -19,6 +19,7 @@ jobs:
       startsWith(github.head_ref, 'auto/article-') &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Mint GitHub App token
         id: app-token
@@ -84,3 +85,11 @@ jobs:
             git push origin HEAD
           fi
           gh pr merge "$PR_NUMBER" --auto --merge --delete-branch
+
+      - name: 失败或超时发送飞书告警
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}

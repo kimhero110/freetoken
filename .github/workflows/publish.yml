@@ -23,6 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -112,10 +113,19 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: 主干构建失败或超时发送飞书告警
+        if: (failure() || cancelled()) && github.event_name != 'pull_request'
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}
+
   deploy:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     environment: production
     permissions:
       contents: write
@@ -220,3 +230,11 @@ jobs:
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
         run: python scripts/notify_indexnow.py --sitemap site/dist/sitemap.xml
+
+      - name: 发布失败或超时发送飞书告警
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}

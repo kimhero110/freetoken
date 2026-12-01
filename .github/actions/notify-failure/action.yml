@@ -1,0 +1,35 @@
+name: Notify Workflow Failure
+description: Send a standardized Feishu P0 alert card when a workflow job fails or is cancelled/timed out.
+inputs:
+  feishu-webhook-url:
+    description: Feishu robot webhook URL
+    required: false
+    default: ""
+  feishu-secret:
+    description: Feishu robot signing secret
+    required: false
+    default: ""
+  job-status:
+    description: Current job status (failure or cancelled)
+    required: false
+    default: "failure"
+  reason:
+    description: Optional short failure summary
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Send Feishu workflow failure alert
+      shell: bash
+      env:
+        FEISHU_WEBHOOK_URL: ${{ inputs.feishu-webhook-url }}
+        FEISHU_SECRET: ${{ inputs.feishu-secret }}
+        JOB_STATUS: ${{ inputs.job-status }}
+        FAILURE_REASON: ${{ inputs.reason }}
+      run: |
+        if [ -f scripts/notify_workflow_failure.py ]; then
+          python3 scripts/notify_workflow_failure.py --status "$JOB_STATUS" || true
+        else
+          echo "[WARN] scripts/notify_workflow_failure.py not checked out yet; skipping alert."
+        fi

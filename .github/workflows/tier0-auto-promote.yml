@@ -16,6 +16,7 @@ jobs:
   promote-live-probes:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Mint GitHub App token
         id: app-token
@@ -72,3 +73,11 @@ jobs:
             --title "chore(probes): Tier 0 自动晋升已实测 live 能力" \
             --body "Tier 0 确定性实测（HTTP 200 + protocol_valid=true）自动晋升并已通过构建校验。"
           gh pr merge "$BRANCH" --auto --merge --delete-branch
+
+      - name: 失败或超时发送飞书告警
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}
