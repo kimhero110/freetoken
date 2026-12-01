@@ -31,3 +31,8 @@ proposed:
     - Model API 请求限制为每分钟 15 次
     - Model API token 限制为每分钟 120,000 tokens
   intro: Lightning AI 免费套餐含 Model API 每分钟 12 万 token 额度，另有 50 免费 GPU 小时，适合新手体验。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:20:58.447696+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

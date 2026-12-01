@@ -29,3 +29,8 @@ proposed:
     - 无最低消费
     - 不设有效期
   intro: Deepgram 提供免费 $200 额度，可体验语音转文字、文字转语音及语音代理 API，无需信用卡，按量付费，适合快速上线与原型测试。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:20:58.434391+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

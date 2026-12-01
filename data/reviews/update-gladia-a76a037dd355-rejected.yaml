@@ -30,3 +30,8 @@ proposed:
     - 有效期为一年
     - 可用于异步或实时语音转文本API
   intro: Gladia语音转文本API免费送50欧元额度，一年有效，按量计费，多语言支持，适合开发者快速构建语音应用。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:20:58.443161+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

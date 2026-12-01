@@ -31,3 +31,8 @@ proposed:
     - 新用户注册可额外获得10美元 onboarding 奖励
     - 无需绑定支付方式
   intro: Exa搜索API为AI代理提供免费月度额度，注册即送10美元，无需绑定支付方式，快速体验实时网络搜索。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:20:58.438721+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

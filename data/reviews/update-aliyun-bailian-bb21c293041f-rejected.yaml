@@ -32,3 +32,8 @@ proposed:
     - 有效期为90天
     - 仅抵扣实时推理调用费用
   intro: 阿里云百炼为新用户提供每模型100万Token免费额度，有效期90天，需实名认证并仅限北京地域实时推理使用。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:20:58.420909+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
