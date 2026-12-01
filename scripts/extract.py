@@ -526,7 +526,10 @@ def main() -> int:
                               "temperature": provider.temperature, "json": provider.response_format_json,
                               "max_tokens": max_tokens, "recipe": 2})
                 off_peak = config.get("off_peak_strategy", {})
-                saved = store.read()[1]["calls"].get(key, {}).get("status") == "result_saved"
+                prev_call = store.read()[1]["calls"].get(key)
+                if not isinstance(prev_call, dict):
+                    prev_call = {}
+                saved = prev_call.get("status") == "result_saved"
                 if not saved and provider_id == "deepseek" and off_peak.get("enabled", True) and off_peak.get("deepseek_off_peak_only", True) and not is_beijing_off_peak():
                     observation.update(status="deferred", next_eligible_at=next_window(utcnow()))
                     continue
@@ -536,21 +539,35 @@ def main() -> int:
                                          validate=validate_extracted, limit=limit,
                                          history_keys=(digest([slug, url, source_hash[:12]]),), source_group=source)
                 except StateError as exc:
-                    if str(exc) == "RUN_BUDGET_EXHAUSTED":
+                    err = str(exc)
+                    if err == "RUN_BUDGET_EXHAUSTED":
                         budget_exhausted = True
-                        observation.update(status="skipped_budget", error=str(exc))
+                        observation.update(status="skipped_budget", error=err)
                         continue
                     # The call key is the prompt, and the prompt is only the first
                     # 8000 characters. A newer page hash with that same prefix still
                     # finds the old result_saved. Past 48 hours paid_result refuses
                     # to reuse it and also refuses a second automatic call, so the
-                    # refusal cannot produce a fresher answer. An open proposal
-                    # already states that answer; failing the run does not.
-                    if str(exc) != "RESULT_EXPIRED" or not waiting:
+                    # refusal cannot produce a fresher answer.
+                    if err == "RESULT_EXPIRED":
+                        if waiting:
+                            newest_path = max(waiting, key=lambda pair: pair[1].get("captured_at", ""))[0]
+                            observation.update(status="pending_review", superseded_by=newest_path.stem)
+                            continue
+                        if saved:
+                            observation.update(status="skipped_unchanged_prefix", error=err)
+                            continue
                         raise
-                    newest_path = max(waiting, key=lambda pair: pair[1].get("captured_at", ""))[0]
-                    observation.update(status="pending_review", superseded_by=newest_path.stem)
-                    continue
+                    # A terminal failure recorded in an earlier run for this exact
+                    # prompt prefix was already surfaced when it happened; re-failing
+                    # every later scheduled run without making a new attempt only
+                    # creates permanent red noise.
+                    if (err in {"REJECTED_RESULT", "UNCERTAIN", "CALL_UNCERTAIN"}
+                            and prev_call.get("status") in {"rejected_result", "uncertain", "intent"}
+                            and prev_call.get("run") != run):
+                        observation.update(status="skipped_prior_failure", error=err)
+                        continue
+                    raise
                 if is_null_wipe_of_real_quota(entry, result):
                     observation["status"] = "skipped_null_wipe"
                     continue

@@ -197,6 +197,100 @@ class DedupeTests(unittest.TestCase):
             self.assertEqual(list(candidates.glob('*.yaml')), [])
             paid_call.assert_not_called()
 
+    def test_expired_saved_result_with_persisted_record_skips_unchanged_prefix(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            platforms, candidates = root / 'platforms', root / 'candidates'
+            platforms.mkdir()
+            candidates.mkdir()
+            (platforms / 'demo.yaml').write_text(yaml.safe_dump(ENTRY))
+            page = '页脚变动但前八千字没变的页面'
+            page_hash = extract.hashlib.sha256(page.encode()).hexdigest()
+            (root / 'changed.json').write_text(json.dumps(
+                [{'platform': 'demo', 'url': 'https://example.com', 'hash': page_hash, 'text': page}]))
+            provider = extract.Provider(
+                id='witkit', name='Witkit', base_url='https://example.invalid',
+                model='deepseek-v4-flash', api_key='test-key')
+            from scripts.check_state import StateError, digest
+            key = digest({
+                'source_id': digest(['demo', 'https://example.com']),
+                'message': extract.PROMPT_TEMPLATE.format(text=page[:8000]),
+                'provider': provider.id,
+                'endpoint_hash': digest(provider.base_url),
+                'model': provider.model,
+                'temperature': provider.temperature,
+                'json': provider.response_format_json,
+                'max_tokens': 1024,
+                'recipe': 2,
+            })
+            fake_store = type('Store', (), {
+                'read': lambda self: ('sha', {'calls': {key: {'status': 'result_saved', 'run': 'old-1'}}, 'runs': {}}),
+                'update': lambda self, fn: fn({'calls': {}, 'runs': {}}),
+            })()
+            with patch.object(extract, 'PLATFORMS_DIR', platforms), \
+                 patch.object(extract, 'CANDIDATES_DIR', candidates), \
+                 patch.object(sys, 'argv', ['extract', '--input-dir', directory]), \
+                 patch.dict(os.environ, {'CHECK_PAID_ENABLED': 'true', 'CHECK_MAX_CALLS': '4',
+                                         'CHECK_MAX_OUTPUT_TOKENS': '1024'}), \
+                 patch('scripts.check_state.GitState', return_value=fake_store), \
+                 patch.object(extract, 'resolve_providers', return_value={'witkit': provider}), \
+                 patch.object(extract, 'preflight', return_value={'provider': 'witkit', 'matched': True}), \
+                 patch.object(extract, 'execute_llm_call') as paid_call, \
+                 patch('scripts.check_runner.paid_result', side_effect=StateError('RESULT_EXPIRED')):
+                code = extract.main()
+            summary = json.loads((root / 'extract-summary.json').read_text())
+            self.assertEqual(code, 0)
+            self.assertEqual(summary['status'], 'completed')
+            self.assertEqual(summary['sources'][0]['status'], 'skipped_unchanged_prefix')
+            paid_call.assert_not_called()
+
+    def test_prior_run_uncertain_failure_is_skipped_on_later_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            platforms, candidates = root / 'platforms', root / 'candidates'
+            platforms.mkdir()
+            candidates.mkdir()
+            (platforms / 'demo.yaml').write_text(yaml.safe_dump(ENTRY))
+            page = '上次超时的页面'
+            page_hash = extract.hashlib.sha256(page.encode()).hexdigest()
+            (root / 'changed.json').write_text(json.dumps(
+                [{'platform': 'demo', 'url': 'https://example.com', 'hash': page_hash, 'text': page}]))
+            provider = extract.Provider(
+                id='witkit', name='Witkit', base_url='https://example.invalid',
+                model='deepseek-v4-flash', api_key='test-key')
+            from scripts.check_state import StateError, digest
+            key = digest({
+                'source_id': digest(['demo', 'https://example.com']),
+                'message': extract.PROMPT_TEMPLATE.format(text=page[:8000]),
+                'provider': provider.id,
+                'endpoint_hash': digest(provider.base_url),
+                'model': provider.model,
+                'temperature': provider.temperature,
+                'json': provider.response_format_json,
+                'max_tokens': 1024,
+                'recipe': 2,
+            })
+            fake_store = type('Store', (), {
+                'read': lambda self: ('sha', {'calls': {key: {'status': 'uncertain', 'run': 'earlier-run'}}, 'runs': {}}),
+                'update': lambda self, fn: fn({'calls': {}, 'runs': {}}),
+            })()
+            with patch.object(extract, 'PLATFORMS_DIR', platforms), \
+                 patch.object(extract, 'CANDIDATES_DIR', candidates), \
+                 patch.object(sys, 'argv', ['extract', '--input-dir', directory]), \
+                 patch.dict(os.environ, {'CHECK_PAID_ENABLED': 'true', 'CHECK_MAX_CALLS': '4',
+                                         'CHECK_MAX_OUTPUT_TOKENS': '1024', 'GITHUB_RUN_ID': 'new-run'}), \
+                 patch('scripts.check_state.GitState', return_value=fake_store), \
+                 patch.object(extract, 'resolve_providers', return_value={'witkit': provider}), \
+                 patch.object(extract, 'preflight', return_value={'provider': 'witkit', 'matched': True}), \
+                 patch.object(extract, 'execute_llm_call') as paid_call, \
+                 patch('scripts.check_runner.paid_result', side_effect=StateError('UNCERTAIN')):
+                code = extract.main()
+            summary = json.loads((root / 'extract-summary.json').read_text())
+            self.assertEqual(code, 0)
+            self.assertEqual(summary['status'], 'completed')
+            self.assertEqual(summary['sources'][0]['status'], 'skipped_prior_failure')
+            paid_call.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()
