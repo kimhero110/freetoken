@@ -27,3 +27,8 @@ proposed:
     conditions:
     - 面向初创企业
   intro: AssemblyAI提供语音AI API，初创企业可获50美元免费额度，按需付费，无承诺。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:20:58.425622+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

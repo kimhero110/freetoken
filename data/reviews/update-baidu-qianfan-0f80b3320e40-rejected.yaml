@@ -30,3 +30,8 @@ proposed:
     - 实名认证
     - 全平台无门槛使用
   intro: 百度千帆大模型平台新用户实名认证即送20元代金券，全平台无门槛使用，有效期一个月，助力Agent应用开发。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:20:58.430048+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
