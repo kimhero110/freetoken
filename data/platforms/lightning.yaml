@@ -3,36 +3,37 @@ slug: lightning
 name: Lightning AI
 name_en: Lightning AI
 category: 海外探索
-intro: Lightning AI：Studio / 算力与 Model APIs，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Lightning AI: Studios, compute, and Model APIs; see free_quota (radar intake).'
+intro: Lightning AI：云端 AI Studio 与模型部署平台，免绑卡可免费运行 1 个 Studio 并获最高 30 免费 Credits。
+intro_en: 'Lightning AI: cloud AI Studios and compute platform with 1 free Studio
+  and up to 30 free credits (no card required).'
 website: https://lightning.ai
 doc_url: https://lightning.ai/docs
 api_base_url: https://lightning.ai
 free_models: []
 free_quota:
   type: 一次性额度
-  amount: 5 credits 起 + 免费 Studio
-  unit: USD
+  amount: 30 Credits + 免费 Studio
+  unit: Credits
   reset_period: 一次性
-  details: 官网定价：注册约 5 Lightning credits（1 credit≈$1），绑卡可再得 25；另有免费 CPU Studio 与有限
-    GPU 起步小时。credits 可用于 compute/storage/tokens。以 lightning.ai/pricing 为准。
-  details_en: 'Lightning: ~5 free credits on signup (+25 with card), free CPU Studio;
-    credits cover compute/tokens.'
+  details: 官网定价与文档核实：Free 档无需绑卡，可免费使用 1 个 Studio 并获最高 30 免费 Credits；验证手机号后可解锁最高 80
+    免费 GPU 小时。
+  details_en: 'Verified on lightning.ai/pricing & docs: Free tier requires no credit
+    card, includes 1 free Studio and up to 30 free credits; phone verification unlocks
+    up to 80 free GPU hours.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 每位用户仅限 1 个账号领取免费 Credits，解锁完整免费 GPU 小时需验证手机号。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Free credits are limited to 1 account per user; phone verification is required to
+  unlock full free GPU hours.
 registration:
   url: https://lightning.ai
 requirements:
-  phone: unknown
-  card: unknown
+  phone: required
+  card: not_required
   region: unknown
   regions: []
   rpm: null
@@ -50,4 +51,11 @@ evidence:
 - url: https://lightning.ai
   checked_at: '2026-10-26'
 - url: https://lightning.ai/pricing
-  checked_at: '2026-10-26'
+  checked_at: '2026-12-01'
+- url: https://lightning.ai/docs/platform/build/ai-studio
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://lightning.ai/pricing
+- https://lightning.ai/docs/platform/build/ai-studio

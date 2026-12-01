@@ -3,32 +3,32 @@ slug: getimg
 name: getimg.ai
 name_en: getimg.ai
 category: 海外探索
-intro: getimg.ai：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'getimg.ai: developer API platform; see free_quota (radar intake, details
-  to verify).'
+intro: getimg.ai：多模态图像与视频生成平台，当前定价页仅提供付费订阅，无公开免费 API 额度。
+intro_en: 'getimg.ai: image and video generation platform; current pricing page lists
+  paid plans only with no free API tier.'
 website: https://getimg.ai
 doc_url: https://getimg.ai/docs
 api_base_url: https://api.getimg.ai/v1
 free_models: []
 free_quota:
-  type: 待核实
-  amount: 待核实
+  type: 无免费层
+  amount: 无免费额度
   unit: Credits
-  reset_period: 待核实
-  details: 雷达命中的图像 API 平台；公开营销称有免费层，具体 credits/RPM 待人工核实。
-  details_en: Radar-discovered image API; marketing mentions a free layer — exact
-    credits TBD.
+  reset_period: 无
+  details: 2026-12-01 核实官网定价页：当前公开套餐均需付费订阅（Entry 起价 $15/月含 8,000 credits），未提供免费 API
+    档位。
+  details_en: 'Verified 2026-12-01 on getimg.ai/pricing: all listed plans are paid
+    subscriptions starting at Entry ($15/mo for 8,000 credits); no free tier is published.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
+status: expired
+last_verified: '2026-12-01'
 tags:
-- 雷达新源
-- 待人工复核
 - OpenAI 兼容
+- 已无免费层
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 当前官网定价页已无免费套餐，如需免费生图 API 请考虑其他仍提供免费额度的平台。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- No free tier is currently published on getimg.ai/pricing.
 registration:
   url: https://getimg.ai
 requirements:
@@ -51,6 +51,13 @@ evidence:
 - url: https://getimg.ai
   checked_at: '2026-09-25'
 - url: https://getimg.ai/pricing
-  checked_at: '2026-09-25'
+  checked_at: '2026-12-01'
 - url: https://api.getimg.ai/v1/models
   checked_at: '2026-09-25'
+- url: https://getimg.ai/developers
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://getimg.ai/pricing
+- https://getimg.ai/developers

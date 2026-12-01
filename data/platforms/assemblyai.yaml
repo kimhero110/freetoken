@@ -3,9 +3,9 @@ slug: assemblyai
 name: AssemblyAI
 name_en: AssemblyAI
 category: 海外探索
-intro: AssemblyAI：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'AssemblyAI: developer API platform; see free_quota (radar intake, details
-  to verify).'
+intro: AssemblyAI：生产级语音转写与音频理解 API，新账号免绑卡赠送 $50 免费额度。
+intro_en: 'AssemblyAI: production Speech-to-Text and audio intelligence API with $50
+  in free credits (no card required).'
 website: https://assemblyai.com
 doc_url: https://assemblyai.com/docs
 api_base_url: https://assemblyai.com/v1
@@ -15,23 +15,24 @@ free_quota:
   amount: $50
   unit: USD
   reset_period: 一次性
-  details: 官方定价页：注册赠送 $50 免费额度，无需绑卡；用尽后需升级。以 assemblyai.com/pricing 为准。
-  details_en: 'AssemblyAI pricing: $50 free credits on signup, no card required.'
+  details: 官网定价与计费文档核实：新账号注册赠送 $50 免费额度，无需绑卡，可用于预录音频转写（Pre-recorded STT）；LLM Gateway
+    不对免费层开放。
+  details_en: 'Verified on assemblyai.com/pricing & billing docs: new accounts receive
+    $50 in free credits with no credit card required for Pre-recorded STT; LLM Gateway
+    is excluded from the free tier.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 免费层仅支持预录转写等基础语音接口，LLM Gateway 不对免费账号开放。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- LLM Gateway is not available on the free tier; free credits apply to Speech-to-Text.
 registration:
   url: https://assemblyai.com
 requirements:
   phone: unknown
-  card: unknown
+  card: not_required
   region: unknown
   regions: []
   rpm: null
@@ -50,3 +51,12 @@ evidence:
   checked_at: '2026-09-25'
 - url: https://assemblyai.com/pricing
   checked_at: '2026-09-25'
+- url: https://www.assemblyai.com/pricing
+  checked_at: '2026-12-01'
+- url: https://www.assemblyai.com/docs/billing-and-pricing
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://www.assemblyai.com/pricing
+- https://www.assemblyai.com/docs/billing-and-pricing

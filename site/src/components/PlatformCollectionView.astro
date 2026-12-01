@@ -96,6 +96,10 @@ const curatedLinks = isEn
               <td>{reqLabel(p.requirements?.phone)}</td>
               <td>
                 <span class={`status-badge status-${p.status}`}>{statusLabel(p.status)}</span>
+                <div class="table-review-dates">
+                  {p.last_verified ? `${isEn ? 'Last' : '上次'} ${p.last_verified}` : (isEn ? 'Unverified' : '未复核')}
+                  {p.next_review_at ? ` · ${isEn ? 'Next' : '下次'} ${p.next_review_at}` : ''}
+                </div>
               </td>
               <td>
                 <a href={isEn ? `/en/platform/${p.slug}/` : `/platform/${p.slug}/`} class="table-detail-btn">
@@ -321,5 +325,12 @@ const curatedLinks = isEn
   .collection-pill.subtle {
     font-weight: 500;
     color: var(--text-muted);
+  }
+  .table-review-dates {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    white-space: nowrap;
   }
 </style>

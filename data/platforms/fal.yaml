@@ -3,31 +3,30 @@ slug: fal
 name: fal.ai
 name_en: fal.ai
 category: 海外探索
-intro: fal.ai：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'fal.ai: developer API platform; see free_quota (radar intake, details to
-  verify).'
+intro: fal.ai：生成式媒体（图像/视频/音频）推理 API 平台，当前采用预付 Credits 按次计费，无常驻免费层。
+intro_en: 'fal.ai: generative media inference API; operates on prepaid credits with
+  no permanent free tier.'
 website: https://fal.ai
 doc_url: https://fal.ai/docs
 api_base_url: https://fal.ai/v1
 free_models: []
 free_quota:
-  type: 日额度
-  amount: 有限免费日生成
-  unit: Requests
-  reset_period: 每日
-  details: 公开索引提到部分模型有每日免费生成次数；fal 主体多为按量计费。免费层范围待人工复核，勿当作无限免费推理。
-  details_en: Public indexes mention limited free daily generations on some fal models;
-    treat the free surface as limited and verify.
+  type: 无免费层
+  amount: 无常驻免费额度
+  unit: USD
+  reset_period: 无
+  details: 2026-12-01 核实官方文档：fal.ai 采用预付 Credits 按输出或按秒计费，不提供常驻每日免费额度（仅不定期有限时促销或试用）。
+  details_en: 'Verified 2026-12-01 on fal.ai pricing docs: fal uses a prepaid credit
+    model billed per output or compute second, with no permanent free tier.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
+status: expired
+last_verified: '2026-12-01'
 tags:
-- 雷达新源
-- 待人工复核
+- 已无免费层
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 无常驻免费额度，使用前需预充值 Credits；服务端 5xx 错误与排队时间不计费。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Prepaid credits are required; server errors (5xx) and queue wait time are not billed.
 registration:
   url: https://fal.ai
 requirements:
@@ -50,4 +49,11 @@ evidence:
 - url: https://fal.ai
   checked_at: '2026-10-23'
 - url: https://fal.ai/pricing
-  checked_at: '2026-10-23'
+  checked_at: '2026-12-01'
+- url: https://fal.ai/docs/documentation/model-apis/pricing
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://fal.ai/docs/documentation/model-apis/pricing
+- https://fal.ai/pricing

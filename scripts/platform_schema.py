@@ -1,6 +1,6 @@
 import math
 import re
-from datetime import date
+from datetime import date, timedelta
 from urllib.parse import urlparse
 
 
@@ -23,6 +23,26 @@ ENV_VAR_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SAFE_URL_RE = re.compile(r"^https://[A-Za-z0-9.-]+(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~!&'()*+,;=:@%/?#{}-]*)?$")
 QUOTA_KEYS = {"type", "amount", "unit", "reset_period", "details", "details_en", "conditions"}
+DEFAULT_REVIEW_INTERVAL_DAYS = 7
+MIN_REVIEW_INTERVAL_DAYS = 1
+MAX_REVIEW_INTERVAL_DAYS = 90
+
+
+def compute_next_review_at(last_verified, review_interval_days=DEFAULT_REVIEW_INTERVAL_DAYS):
+    """Return YYYY-MM-DD for the next scheduled review, or None if last_verified is missing/invalid."""
+    if not isinstance(last_verified, str) or not DATE_RE.fullmatch(last_verified.strip()):
+        return None
+    if isinstance(review_interval_days, bool) or not isinstance(review_interval_days, int):
+        interval = DEFAULT_REVIEW_INTERVAL_DAYS
+    elif not (MIN_REVIEW_INTERVAL_DAYS <= review_interval_days <= MAX_REVIEW_INTERVAL_DAYS):
+        interval = DEFAULT_REVIEW_INTERVAL_DAYS
+    else:
+        interval = review_interval_days
+    try:
+        verified_date = date.fromisoformat(last_verified.strip())
+    except ValueError:
+        return None
+    return (verified_date + timedelta(days=interval)).isoformat()
 
 
 def _https_url(value):
@@ -284,5 +304,31 @@ def validate_platform(platform, expected_slug=None):
         for index, item in enumerate(evidence):
             if not isinstance(item, dict) or not _https_url(item.get("url")):
                 errors.append(f"evidence[{index}].url must be an HTTPS URL")
+
+    if "source_urls" in platform and platform.get("source_urls") is not None:
+        source_urls = platform.get("source_urls")
+        if not isinstance(source_urls, list) or any(not _https_url(u) for u in source_urls):
+            errors.append("source_urls must be a list of HTTPS URLs")
+
+    if "review_interval_days" in platform and platform.get("review_interval_days") is not None:
+        interval = platform.get("review_interval_days")
+        if (
+            isinstance(interval, bool)
+            or not isinstance(interval, int)
+            or not (MIN_REVIEW_INTERVAL_DAYS <= interval <= MAX_REVIEW_INTERVAL_DAYS)
+        ):
+            errors.append(
+                f"review_interval_days must be an integer between {MIN_REVIEW_INTERVAL_DAYS} and {MAX_REVIEW_INTERVAL_DAYS}"
+            )
+
+    if "next_review_at" in platform and platform.get("next_review_at") is not None:
+        next_review = platform.get("next_review_at")
+        if not isinstance(next_review, str) or not DATE_RE.fullmatch(next_review):
+            errors.append("next_review_at must be YYYY-MM-DD or null")
+        else:
+            try:
+                date.fromisoformat(next_review)
+            except ValueError:
+                errors.append("next_review_at must be a valid date")
 
     return errors

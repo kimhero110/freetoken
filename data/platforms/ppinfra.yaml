@@ -3,32 +3,29 @@ slug: ppinfra
 name: PPIO 派欧云 (ppinfra)
 name_en: PPIO / ppinfra
 category: 国内主流
-intro: PPIO 派欧云：国内分布式算力与模型 API，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'PPIO (ppinfra): China distributed compute and model APIs; see free_quota
-  (radar intake).'
+intro: PPIO 派欧云（ppinfra）：国内分布式算力与 OpenAI 兼容模型 API，新用户注册可获体验代金券。
+intro_en: 'PPIO (ppinfra): China distributed compute and OpenAI-compatible model API
+  with signup trial vouchers.'
 website: https://ppinfra.com
 doc_url: https://ppio.com/docs
 api_base_url: https://api.ppio.com/openai
 free_models: []
 free_quota:
   type: 一次性额度
-  amount: 约 ¥5 注册代金券
+  amount: 新用户注册代金券
   unit: CNY
   reset_period: 一次性
-  details: 公开注册页宣传新用户约 ¥5 免费额度（量级约数百万 DeepSeek tokens）；另有个别模型标「免费」。以 ppinfra.com /
-    ppio.com 为准，待复核。
-  details_en: 'PPIO marketing: ~¥5 signup voucher for new users; some models tagged
-    free — verify on ppinfra/ppio.'
+  details: 新用户注册提供体验代金券（常见活动为 ¥5~¥50 不等），具体金额随官方活动动态调整，请以 ppinfra.com 控制台实际发放为准。
+  details_en: New accounts receive signup trial vouchers (amounts vary by active promotion);
+    check the ppinfra.com console for the current grant.
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 注册代金券金额及有效期随官方活动变化，且通常仅限指定模型或有效期内核销。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Voucher amount and expiry vary by promotion; check console eligibility before use.
 registration:
   url: https://ppinfra.com
 requirements:
@@ -49,4 +46,11 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://ppinfra.com
-  checked_at: '2026-09-27'
+  checked_at: '2026-12-01'
+- url: https://ppio.com/docs/sandbox/pricing
+  checked_at: '2026-12-01'
+review_interval_days: 4
+next_review_at: '2026-12-05'
+source_urls:
+- https://ppinfra.com
+- https://ppio.com/docs/sandbox/pricing

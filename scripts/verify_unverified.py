@@ -76,14 +76,15 @@ def _parse_verified_date(value) -> date | None:
 def selection_reasons(entry: dict, *, today: date | None = None, stale_days: int = 45) -> list[str]:
     """Why this platform needs automatic verification, empty when it does not.
 
-    Radar leftover tags alone do not re-queue a platform that was verified within
-    ``stale_days``; stale / missing stamps do, which automatically covers the
-    previously flagged active platforms without anyone naming their slugs.
+    Honors per-platform ``next_review_at`` and ``review_interval_days`` (e.g.
+    2, 4, or 7 days) before falling back to the sweep-level ``stale_days``.
+    Radar leftover tags alone do not re-queue a freshly verified platform.
     """
     if not isinstance(entry, dict):
         return []
     if stale_days < 1:
         raise ValueError("stale_days must be >= 1")
+    current_day = today or date.today()
     reasons = []
     if entry.get("status") == "unverified":
         reasons.append("status:unverified")
@@ -91,14 +92,25 @@ def selection_reasons(entry: dict, *, today: date | None = None, stale_days: int
     if isinstance(quota, dict) and (quota.get("amount") == PENDING_MARK or quota.get("type") == PENDING_MARK):
         reasons.append("free_quota:待核实")
     verified_on = _parse_verified_date(entry.get("last_verified"))
+    next_review_on = _parse_verified_date(entry.get("next_review_at"))
+    interval = entry.get("review_interval_days")
+    valid_interval = isinstance(interval, int) and not isinstance(interval, bool) and interval >= 1
+
     if verified_on is None:
         reasons.append("last_verified:missing")
+    elif next_review_on is not None:
+        if current_day >= next_review_on:
+            reasons.append(f"review_due:{next_review_on.isoformat()}")
+    elif valid_interval:
+        age = current_day - verified_on
+        if age.days >= interval:
+            reasons.append(f"review_due:{interval}d")
     else:
-        age = (today or date.today()) - verified_on
+        age = current_day - verified_on
         if age.days >= stale_days:
             reasons.append(f"last_verified:stale:{age.days}d")
-    # Leftover radar tags only matter when the stamp is missing/stale (already
-    # recorded above) or the platform is still unverified / 待核实.
+    # Leftover radar tags only matter when the stamp is missing/stale/due or
+    # the platform is still unverified / 待核实.
     tags = entry.get("tags")
     if isinstance(tags, list) and any(tag in tags for tag in TARGET_TAGS):
         if reasons:

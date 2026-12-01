@@ -3,35 +3,37 @@ slug: speechmatics
 name: Speechmatics
 name_en: Speechmatics
 category: 海外探索
-intro: Speechmatics：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Speechmatics: developer API platform; see free_quota (radar intake, details
-  to verify).'
+intro: Speechmatics：多语言高精度语音转写（STT）与 TTS API，新用户赠送 $100 Credits 及 100 万字符免费 TTS。
+intro_en: 'Speechmatics: multilingual STT & TTS API offering $100 in free credits
+  (12-month validity) plus 1M free TTS characters.'
 website: https://speechmatics.com
 doc_url: https://speechmatics.com/docs
 api_base_url: https://speechmatics.com/v1
 free_models: []
 free_quota:
   type: 一次性额度
-  amount: $100
+  amount: $100 Credits + 100 万字符 TTS
   unit: USD
-  reset_period: 一次性
-  details: 官方定价：Start free · $100 in credits，无需绑卡。以 speechmatics.com/pricing 为准。
-  details_en: 'Speechmatics pricing: $100 free credits, no card required.'
+  reset_period: 一次性（12 个月有效）
+  details: 官网定价页核实：免费注册赠送 $100 语音转写 Credits（有效期 12 个月，免费层实时并发限 2 路，用完自动暂停不扣费），TTS
+    另享前 100 万字符免费。
+  details_en: 'Verified on speechmatics.com/pricing: Start free with $100 in STT credits
+    (12-month validity, 2 concurrent real-time sessions on Free; API pauses when credits
+    run out) plus first 1M TTS characters free.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
-tags:
-- 雷达新源
-- 待人工复核
+status: active
+last_verified: '2026-12-01'
+tags: []
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 免费层实时转写并发限 2 路（付费档 50 路），赠金有效期 12 个月，用完后 API 会自动暂停。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Free tier allows 2 concurrent real-time sessions (50 on Self-serve paid); sign-up
+  bonus credits last 12 months and pause on exhaustion.
 registration:
   url: https://speechmatics.com
 requirements:
   phone: unknown
-  card: unknown
+  card: not_required
   region: unknown
   regions: []
   rpm: null
@@ -48,3 +50,9 @@ capabilities:
 evidence:
 - url: https://speechmatics.com
   checked_at: '2026-09-27'
+- url: https://www.speechmatics.com/pricing
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://www.speechmatics.com/pricing

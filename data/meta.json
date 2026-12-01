@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
   "platforms_count": 71,
-  "active_count": 48,
-  "unverified_count": 22,
+  "active_count": 67,
+  "unverified_count": 0,
   "latest_verified": "2026-12-01",
   "latest_reviewed": "2026-12-01",
+  "next_review_due": "2026-11-02",
+  "review_overdue_count": 42,
   "articles_count": 5,
   "review_supports_batch": true,
   "pricebook": {
@@ -55,7 +57,7 @@
     },
     "verify-unverified.yml": {
       "crons": [
-        "30 18 * * 1"
+        "30 18 */2 * *"
       ]
     }
   }

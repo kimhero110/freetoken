@@ -105,8 +105,15 @@ const totalCount = platforms.length;
             </div>
 
             <div class="card-footer-action">
-              <span class="verified-date">{p.last_verified ? `${p.last_verified} ${isEn ? 'reviewed' : '核验'}` : (isEn ? 'Not verified' : '待核验')}</span>
-              <SourceVerification slug={p.slug} lang={lang} />
+              <div class="card-review-meta">
+                <span class="verified-date">
+                  {p.status === 'active' ? (isEn ? 'Valid' : '有效') : p.status === 'expired' ? (isEn ? 'Expired' : '已失效') : p.status === 'degraded' ? (isEn ? 'Degraded' : '降级') : (isEn ? 'Pending' : '待核实')}
+                  {' · '}
+                  {p.last_verified ? `${isEn ? 'Checked' : '上次'} ${p.last_verified}` : (isEn ? 'Unchecked' : '未复核')}
+                  {p.next_review_at ? ` · ${isEn ? 'Next' : '下次'} ${p.next_review_at}` : ''}
+                </span>
+                <SourceVerification slug={p.slug} lang={lang} />
+              </div>
               <span class="card-arrow-link">{isEn ? 'Guide →' : '接入代码 →'}</span>
             </div>
           </a>
@@ -346,7 +353,13 @@ const totalCount = platforms.length;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 12px;
+  }
+  .card-review-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
   .verified-date {
     color: var(--text-light);

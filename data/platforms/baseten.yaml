@@ -3,31 +3,31 @@ slug: baseten
 name: Baseten
 name_en: Baseten
 category: 海外探索
-intro: Baseten：推理与 Model APIs 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'Baseten: inference / Model APIs platform; see free_quota (radar intake).'
+intro: Baseten：高性能模型推理与部署平台，当前官网定价页仅提供按量计费，不再公开常驻免费额度。
+intro_en: 'Baseten: model inference platform; current pricing page lists pay-as-you-go
+  usage pricing with no published free tier.'
 website: https://baseten.co
 doc_url: https://docs.baseten.co
 api_base_url: https://inference.baseten.co/v1
 free_models: []
 free_quota:
-  type: 一次性额度
-  amount: $30
+  type: 无免费层
+  amount: 无公开免费额度
   unit: USD
-  reset_period: 一次性
-  details: 公开资料与定价 FAQ：新 workspace 约 $30 起步 credits，可先试用 Model APIs；无永久免费层。以 baseten.co/pricing
-    为准。
-  details_en: New Baseten workspaces get about $30 starting credits for Model APIs;
-    no perpetual free tier.
+  reset_period: 无
+  details: 2026-12-01 核实官网定价页：当前公开页面仅展示 Pay-as-you-go 按量计费与企业定制方案，早期 $30 新手赠金已不再在官网定价页公开承诺。
+  details_en: 'Verified 2026-12-01 on baseten.co/pricing: public pricing is pay-as-you-go
+    only; the legacy $30 starter credit is no longer published on the pricing page.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
+status: expired
+last_verified: '2026-12-01'
 tags:
-- 雷达新源
-- 待人工复核
+- 已无免费层
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 官网定价页已无公开免费额度承诺，如需使用请按按量计费或申请创业扶持计划。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- No public free credit is listed on baseten.co/pricing; usage is billed pay-as-you-go
+  unless granted via startup programs.
 registration:
   url: https://baseten.co
 requirements:
@@ -51,3 +51,9 @@ evidence:
   checked_at: '2026-09-25'
 - url: https://baseten.co/pricing
   checked_at: '2026-09-25'
+- url: https://www.baseten.co/pricing
+  checked_at: '2026-12-01'
+review_interval_days: 7
+next_review_at: '2026-12-08'
+source_urls:
+- https://www.baseten.co/pricing

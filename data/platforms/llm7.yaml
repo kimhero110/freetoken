@@ -3,32 +3,33 @@ slug: llm7
 name: LLM7.io
 name_en: LLM7.io
 category: 海外探索
-intro: LLM7.io：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
-intro_en: 'LLM7.io: developer API platform; see free_quota (radar intake, details
-  to verify).'
+intro: LLM7.io：OpenAI 兼容聚合网关，Free token 档提供 turbo 系列模型每日 100,000 Tokens（60 RPM）。
+intro_en: 'LLM7.io: OpenAI-compatible gateway; Free token tier grants 100,000 tokens/day
+  on turbo models at 60 RPM.'
 website: https://llm7.io
 doc_url: https://llm7.io/docs
 api_base_url: https://api.llm7.io/v1
 free_models: []
 free_quota:
   type: 日额度
-  amount: 100000 tokens/日
-  unit: Tokens
+  amount: 100,000
+  unit: Tokens/日
   reset_period: 每日
-  details: 公开 Free Tier 索引称 LLM7.io 约 100,000 tokens/日；以 llm7.io 官方说明为准，待复核。
-  details_en: Public free-tier indexes list LLM7.io at ~100k tokens/day; confirm on
-    llm7.io.
+  details: 官方文档核实：Free token 档可调用 turbo 系列模型，每日 100,000 tokens，限速 1 req/s、60 RPM、250
+    req/hour；免费额度可能随平台负载动态调整。
+  details_en: 'Verified on docs.llm7.io/guides/models-api: Free token tier covers
+    turbo models with 100,000 tokens/day (1 req/s, 60 RPM, 250/hr); free quotas may
+    adjust dynamically based on capacity.'
 verification: 邮箱/GitHub
-status: unverified
-last_verified: null
+status: active
+last_verified: '2026-12-01'
 tags:
-- 雷达新源
-- 待人工复核
 - OpenAI 兼容
 gotchas:
-- 由雷达自动捕获，请人工复核免费层 RPM 限制与模型调用范围。
+- 免费档仅限 turbo 分层模型（pro 模型需付费订阅或充值），限速 1 req/s / 60 RPM / 250 req/h，且官方保留动态缩减免费额度的权利。
 gotchas_en:
-- Discovered by radar. Manual verification required.
+- Free tokens apply only to turbo-tier models (1 req/s, 60 RPM, 250/hr); quotas may
+  be reduced dynamically under load.
 registration:
   url: https://llm7.io
 requirements:
@@ -36,7 +37,7 @@ requirements:
   card: unknown
   region: unknown
   regions: []
-  rpm: null
+  rpm: 60
   tpm: null
 capabilities:
   operations: []
@@ -52,3 +53,9 @@ evidence:
   checked_at: '2026-09-25'
 - url: https://api.llm7.io/v1/models
   checked_at: '2026-09-25'
+- url: https://docs.llm7.io/guides/models-api
+  checked_at: '2026-12-01'
+review_interval_days: 4
+next_review_at: '2026-12-05'
+source_urls:
+- https://docs.llm7.io/guides/models-api

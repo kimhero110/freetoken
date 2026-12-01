@@ -54,11 +54,21 @@ CAPABILITY_PROBE_KEYS = {
 
 sys.path.append(str(ROOT / "scripts"))
 try:
-    from platform_schema import validate_platform, validate_quota
+    from platform_schema import (
+        DEFAULT_REVIEW_INTERVAL_DAYS,
+        compute_next_review_at,
+        validate_platform,
+        validate_quota,
+    )
     from probe_config import load_probe_config, probe_config_hash
     from safe_http import get_public_text
 except ImportError:
-    from scripts.platform_schema import validate_platform, validate_quota
+    from scripts.platform_schema import (
+        DEFAULT_REVIEW_INTERVAL_DAYS,
+        compute_next_review_at,
+        validate_platform,
+        validate_quota,
+    )
     from scripts.probe_config import load_probe_config, probe_config_hash
     from scripts.safe_http import get_public_text
 
@@ -354,8 +364,12 @@ def _apply_update_candidate(data: dict) -> tuple[Path, str]:
         platform["status"] = "active"
     if isinstance(proposed.get("intro"), str) and proposed["intro"].strip():
         platform["intro"] = proposed["intro"].strip()
-    platform["last_checked"] = date.today().isoformat()
-    platform["last_verified"] = date.today().isoformat()
+    today = date.today().isoformat()
+    platform["last_checked"] = today
+    platform["last_verified"] = today
+    platform["next_review_at"] = compute_next_review_at(
+        today, platform.get("review_interval_days", DEFAULT_REVIEW_INTERVAL_DAYS)
+    )
     for evidence in platform.get("evidence", []):
         if evidence.get("url") == source_url:
             evidence.update({
@@ -626,6 +640,11 @@ def _approve_candidate_locked(candidate_id: str):
                 proposed["last_checked"] = today
                 if not proposed.get("last_verified"):
                     proposed["last_verified"] = today
+                if not proposed.get("next_review_at"):
+                    proposed["next_review_at"] = compute_next_review_at(
+                        proposed["last_verified"],
+                        proposed.get("review_interval_days", DEFAULT_REVIEW_INTERVAL_DAYS),
+                    )
             errors = validate_platform(proposed, final_slug)
             if errors:
                 raise ValueError("; ".join(errors))
@@ -720,6 +739,9 @@ def _refresh_verified_on_update_reject(data: dict, *, exclude: Path | None = Non
     today = date.today().isoformat()
     platform["last_checked"] = today
     platform["last_verified"] = today
+    platform["next_review_at"] = compute_next_review_at(
+        today, platform.get("review_interval_days", DEFAULT_REVIEW_INTERVAL_DAYS)
+    )
     source_hash = data.get("source_hash")
     for evidence in platform.get("evidence", []):
         if isinstance(evidence, dict) and evidence.get("url") == source_url:

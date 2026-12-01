@@ -69,9 +69,11 @@ class VerifyUnverifiedWorkflowContractTests(unittest.TestCase):
     def setUp(self):
         self.workflow = (WORKFLOWS / "verify-unverified.yml").read_text(encoding="utf-8")
 
-    def test_dispatch_and_weekly_cost_window_schedule(self):
+    def test_dispatch_and_periodic_cost_window_schedule(self):
         self.assertIn("workflow_dispatch:", self.workflow)
-        self.assertIn('cron: "30 18 * * 1"', self.workflow)
+        self.assertIn('cron: "30 18 */2 * *"', self.workflow)
+        self.assertIn("--stale-days 7", self.workflow)
+        self.assertIn("sys.exit(1)", self.workflow)
         self.assertIn("if: github.ref == 'refs/heads/main'", self.workflow)
         self.assertEqual(self.workflow.count("workflow_dispatch:"), 1)
 
