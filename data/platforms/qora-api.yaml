@@ -1,0 +1,21 @@
+id: qora-api
+name: Qora API
+slug: qora-api
+website: https://qoraapi.com/
+description: 350+ models via relay gateway (OpenAI & Anthropic formats). $5 trial credit available on request via email or X.
+free_quota:
+  type: one-time trial credit
+  amount: $5
+  details: One-time trial credit on request only (email support@qoraapi.com or DM @QoraAPI on X); not added automatically. Pay-as-you-go in USD after trial, minimum top-up $50. Not available in mainland China.
+base_url: https://qoraapi.com/v1
+models:
+  - gpt-6.1-terra
+  - gemini-4-argon
+  - deepseek/deepseek-v4.1-flash
+  - claude-3-5-sonnet
+auth_type: api_key
+openai_compatible: true
+verification:
+  source: https://qoraapi.com/docs#how-do-i-get-the-5-trial-credit
+  status: verified
+  date: 2026-03-09
