@@ -26,3 +26,8 @@ proposed:
     type: null
     conditions: []
   intro: Linkup提供免费API额度：4000次免费查询，按量付费，适合AI Agent网页搜索与深度研究。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T09:50:51.216867+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
