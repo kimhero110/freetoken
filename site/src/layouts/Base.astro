@@ -200,33 +200,47 @@ const enHref = new URL(isEn ? currentPath : switchUrl, SITE_ORIGIN).toString();
     }
     .brand-logo {
       display: flex;
-      align-items: baseline;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
       font-weight: 800;
-      font-size: 16.5px;
+      font-size: 16px;
       letter-spacing: -0.4px;
       color: var(--text);
       white-space: nowrap;
     }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      flex-shrink: 0;
+    }
     .brand-badge {
       font-size: 10.5px;
       font-weight: 600;
-      color: var(--accent);
-      border: 1px solid rgba(37, 99, 235, 0.2);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
       padding: 1px 6px;
       border-radius: 4px;
-      background: rgba(37, 99, 235, 0.06);
+      background: var(--bg-subtle);
     }
 
     /* 桌面端导航 */
     .nav-desktop-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
     }
     .nav-item {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text-muted);
       white-space: nowrap;
       transition: color 0.15s ease;
@@ -562,25 +576,22 @@ const enHref = new URL(isEn ? currentPath : switchUrl, SITE_ORIGIN).toString();
   <header class="site-header">
     <div class="container header-inner">
       <a href={isEn ? '/en/' : '/'} class="brand-logo">
-        <span>FreeTokens.info</span>
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>FreeToken</span>
         <span class="brand-badge">{isEn ? 'Radar' : '情报局'}</span>
       </a>
 
       <!-- 桌面端横排导航 (>=768px) -->
       <nav class="nav-desktop-links">
-        <a href={isEn ? '/en/' : '/'} class="nav-item">{isEn ? '⚡ Radar' : '⚡ 算力雷达'}</a>
-        <a href="https://quotabar.witkit.zone" target="_blank" rel="noopener" class="nav-item" style="color: #2563eb; font-weight: 700;">
-          <span>🖥️ QuotaBar</span>
-          <span style="font-size: 10px; background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; padding: 1px 5px; border-radius: 4px; margin-left: 3px;">桌面端</span>
-        </a>
+        <a href={isEn ? '/en/' : '/'} class="nav-item">{isEn ? 'Free Quotas' : '免费额度'}</a>
         <a href={isEn ? '/en/cost/' : '/cost/'} class="nav-item">{isEn ? 'Cost' : '成本计算'}</a>
-        <a href="https://studio.witkit.zone/" class="nav-item">{isEn ? 'API evaluation ↗' : '接口评测 ↗'}</a>
-        <a href={isEn ? '/en/articles/' : '/articles/'} class="nav-item">{isEn ? '📚 Articles' : '📚 深度文章'}</a>
-        <a href={isEn ? '/en/guide/' : '/guide/'} class="nav-item">{isEn ? '📖 Playbook' : '📖 接入指南'}</a>
+        <a href="https://studio.witkit.zone/" class="nav-item">{isEn ? 'API Evaluation ↗' : '接口评测 ↗'}</a>
+        <a href={isEn ? '/en/articles/' : '/articles/'} class="nav-item">{isEn ? 'Articles' : '深度文章'}</a>
+        <a href={isEn ? '/en/guide/' : '/guide/'} class="nav-item">{isEn ? 'Playbook' : '接入指南'}</a>
+        <a href="https://quotabar.witkit.zone" target="_blank" rel="noopener" class="nav-item">QuotaBar ↗</a>
 
-        
         <a href={switchUrl} class="nav-lang-switch" title={isEn ? 'Switch to Chinese' : '切换至英文版'}>
-          {isEn ? '🇨🇳 中文' : '🌐 English'}
+          {isEn ? '中文' : 'EN'}
         </a>
 
         {!isEn && (
@@ -597,7 +608,7 @@ const enHref = new URL(isEn ? currentPath : switchUrl, SITE_ORIGIN).toString();
       <!-- 移动端精简栏 (<768px: 语言切换 + 汉堡按钮) -->
       <div class="mobile-nav-right">
         <a href={switchUrl} class="nav-lang-switch" title={isEn ? 'Switch to Chinese' : '切换至英文版'}>
-          {isEn ? '🇨🇳' : '🌐'}
+          {isEn ? '中文' : 'EN'}
         </a>
         <button class="btn-hamburger" id="btn-open-drawer" aria-label="Open Navigation Menu">
           <span>☰</span>
@@ -610,31 +621,26 @@ const enHref = new URL(isEn ? currentPath : switchUrl, SITE_ORIGIN).toString();
   <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
   <div class="mobile-drawer-panel" id="drawer-panel">
     <div class="drawer-header">
-      <span class="drawer-title">FreeTokens 导航</span>
+      <span class="drawer-title">FreeToken 导航</span>
       <button class="btn-drawer-close" id="btn-close-drawer">&times;</button>
     </div>
 
     <nav class="drawer-nav-list">
+      <a href={isEn ? '/en/' : '/'} class="drawer-nav-item">
+        <span>{isEn ? 'Free Quotas (Home)' : '免费额度 (首页)'}</span>
+      </a>
       <a href={isEn ? '/en/cost/' : '/cost/'} class="drawer-nav-item">{isEn ? 'Cost calculator' : '成本计算器'}</a>
       <a href="https://studio.witkit.zone/" class="drawer-nav-item">{isEn ? 'API evaluation ↗' : '接口评测 ↗'}</a>
-      <a href={isEn ? '/en/' : '/'} class="drawer-nav-item">
-        <span>⚡</span>
-        <span>{isEn ? 'Radar (Home)' : '算力雷达 (首页)'}</span>
-      </a>
-      <a href="https://quotabar.witkit.zone" target="_blank" rel="noopener" class="drawer-nav-item" style="border-color: #bfdbfe; background: #eff6ff; color: #1e40af;">
-        <span>🖥️</span>
-        <span>QuotaBar 桌面额度血条 ↗</span>
+      <a href="https://quotabar.witkit.zone" target="_blank" rel="noopener" class="drawer-nav-item">
+        <span>QuotaBar 桌面端 ↗</span>
       </a>
       <a href={isEn ? '/en/articles/' : '/articles/'} class="drawer-nav-item">
-        <span>📚</span>
         <span>{isEn ? 'Articles Hub' : '深度文章专栏'}</span>
       </a>
       <a href={isEn ? '/en/guide/' : '/guide/'} class="drawer-nav-item">
-        <span>📖</span>
         <span>{isEn ? 'Playbook & Generator' : '接入指南与生成器'}</span>
       </a>
       <a href={isEn ? '/en/about/' : '/about/'} class="drawer-nav-item">
-        <span>🧭</span>
         <span>{isEn ? 'Philosophy' : '长期主义理念'}</span>
       </a>
     </nav>
@@ -642,11 +648,11 @@ const enHref = new URL(isEn ? currentPath : switchUrl, SITE_ORIGIN).toString();
     <div class="drawer-footer-actions">
       {!isEn && (
         <button class="btn-drawer-wechat" id="btn-drawer-wechat-action">
-          <span>💬 关注官方公众号</span>
+          <span>关注官方公众号</span>
         </button>
       )}
       <a class="btn-drawer-gh" href="https://github.com/kimhero110/freetoken" target="_blank" rel="noopener">
-        <span>⭐ GitHub 仓库 ↗</span>
+        <span>GitHub 仓库 ↗</span>
       </a>
     </div>
   </div>
@@ -673,8 +679,8 @@ const enHref = new URL(isEn ? currentPath : switchUrl, SITE_ORIGIN).toString();
           <a href={isEn ? '/en/free-llm-no-credit-card/' : '/free-llm-no-credit-card/'}>{isEn ? 'No Credit Card APIs' : '免信用卡免费 API'}</a>
           <a href={isEn ? '/en/china-free-llm-api/' : '/china-free-llm-api/'}>{isEn ? 'China Direct APIs' : '国内直连免费 API'}</a>
           <a href={isEn ? '/en/free-openai-compatible-api/' : '/free-openai-compatible-api/'}>{isEn ? 'OpenAI-Compatible APIs' : 'OpenAI 兼容接口'}</a>
-          <a href="https://quotabar.witkit.zone" target="_blank" rel="noopener">🖥️ QuotaBar</a>
-          <a href="https://studio.witkit.zone" target="_blank" rel="noopener">⚡ Studio 决策中枢</a>
+          <a href="https://quotabar.witkit.zone" target="_blank" rel="noopener">QuotaBar ↗</a>
+          <a href="https://studio.witkit.zone" target="_blank" rel="noopener">Studio 决策中枢 ↗</a>
           <a href={isEn ? '/en/articles/' : '/articles/'}>{isEn ? 'Articles' : '深度文章'}</a>
           <a href={isEn ? '/en/guide/' : '/guide/'}>{isEn ? 'Playbook' : '接入指南'}</a>
           <a href={isEn ? '/en/about/' : '/about/'}>{isEn ? 'Philosophy' : '长期主义'}</a>

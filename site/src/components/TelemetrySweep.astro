@@ -14,34 +14,33 @@ const latestVerified = verifiedDates.at(-1) || (isEn ? 'Not verified' : '未核�
 <div class="telemetry-bar">
   <div class="container telemetry-inner">
     <div class="telemetry-left">
-      <span class="telemetry-label">{isEn ? 'DATABASE:' : '数据目录:'}</span>
-      <span class="telemetry-status">{isEn ? `${totalNodes} tracked platforms` : `已收录 ${totalNodes} 个平台`}</span>
-      <span class="telemetry-sep">|</span>
-      <span class="telemetry-time">{isEn ? `Latest reviewed verification: ${latestVerified}` : `最近审核核验：${latestVerified}`}</span>
+      <span class="telemetry-dot" aria-hidden="true"></span>
+      <span class="telemetry-status">{isEn ? `${totalNodes} verified platforms` : `已收录 ${totalNodes} 家平台`}</span>
+      <span class="telemetry-sep">·</span>
+      <span class="telemetry-time">{isEn ? `Reviewed ${latestVerified}` : `人工核验至 ${latestVerified}`}</span>
     </div>
     <div class="telemetry-right">
       <span data-check-health data-lang={lang}>{isEn ? 'Automatic check: status unknown' : '自动检查：状态暂不可确认'}</span>
-      <a href="https://github.com/kimhero110/freetoken/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">{isEn ? 'Run history' : '运行记录'}</a>
-      <span class="telemetry-item">{isEn ? 'Changes require human approval' : '数据变更需人工审核'}</span>
+      <span class="telemetry-sep">·</span>
+      <a class="telemetry-link" href="https://github.com/kimhero110/freetoken/actions/workflows/update.yml" target="_blank" rel="noopener noreferrer">{isEn ? 'Run history ↗' : '运行记录 ↗'}</a>
     </div>
   </div>
 </div>
 
 <style>
   .telemetry-bar {
-    background: #18181b;
-    color: #e4e4e7;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
     font-size: 12px;
-    padding: 9px 0;
-    border-bottom: 1px solid #27272a;
-    font-family: var(--font-mono);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--card-border);
   }
   .telemetry-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px 16px;
   }
   .telemetry-left, .telemetry-right {
     display: flex;
@@ -49,61 +48,43 @@ const latestVerified = verifiedDates.at(-1) || (isEn ? 'Not verified' : '未核�
     gap: 8px;
     flex-wrap: wrap;
   }
-  .telemetry-pulse {
-    width: 8px;
-    height: 8px;
+  .telemetry-dot {
+    width: 6px;
+    height: 6px;
     background: #10b981;
     border-radius: 50%;
     display: inline-block;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-    animation: telemetryPulse 2s infinite;
-  }
-  @keyframes telemetryPulse {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-  }
-  .telemetry-label {
-    color: #a1a1aa;
-    font-weight: 600;
+    flex-shrink: 0;
   }
   .telemetry-status {
-    color: #34d399;
+    color: var(--text);
     font-weight: 600;
   }
   .telemetry-sep {
-    color: #52525b;
+    color: var(--text-light);
   }
   .telemetry-time {
-    color: #cbd5e1;
+    color: var(--text-muted);
   }
-  .telemetry-dim {
-    color: #71717a;
+  .telemetry-link {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
   }
-  .telemetry-item strong {
-    color: #fbbf24;
-    font-weight: 700;
+  .telemetry-link:hover {
+    color: var(--text);
   }
 
   @media (max-width: 640px) {
     .telemetry-bar {
-      padding: 7px 0;
-      font-size: 11px;
+      padding: 6px 0;
+      font-size: 11.5px;
     }
     .telemetry-inner {
       flex-direction: column;
       align-items: flex-start;
-      gap: 6px;
-    }
-    .telemetry-left {
-      width: 100%;
-      justify-content: flex-start;
-      gap: 6px;
-    }
-    .telemetry-right {
-      width: 100%;
-      justify-content: flex-start;
-      gap: 6px;
+      gap: 4px;
     }
   }
 </style>
