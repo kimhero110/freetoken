@@ -1,0 +1,20 @@
+version: 1
+# Declarative-first extraction rules (inspired by skycaiji).
+# When a rule matches cleanly, zero LLM tokens are spent and extraction is 100% deterministic.
+# If a rule returns no match (page drifted), the pipeline falls back to guarded LLM extraction.
+rules:
+  openrouter:
+    type: json_path
+    source_url: https://openrouter.ai/api/v1/models
+    fields:
+      model_count:
+        path: data
+        transform: list_len
+  deepseek:
+    type: regex
+    source_url: https://api-docs.deepseek.com/quick_start/pricing/
+    fields:
+      input_price_hint:
+        pattern: '(\$[0-9]+(?:\.[0-9]+)?)\s*/\s*1M'
+        group: 1
+        transform: strip
