@@ -10,6 +10,9 @@
     "records_count": 17
   },
   "workflows": {
+    "auto-merge-articles.yml": {
+      "crons": []
+    },
     "check-monitor.yml": {
       "crons": [
         "*/30 * * * *"
@@ -34,6 +37,11 @@
     "sync-pricebook.yml": {
       "crons": [
         "15 2 * * *"
+      ]
+    },
+    "tier0-auto-promote.yml": {
+      "crons": [
+        "45 3 * * 2"
       ]
     },
     "update.yml": {
