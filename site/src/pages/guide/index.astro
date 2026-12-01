@@ -3,13 +3,17 @@ import Base from '../../layouts/Base.astro';
 import CodeGenerator from '../../components/CodeGenerator.astro';
 import GuideArticles from '../../components/GuideArticles.astro';
 import platforms from '../../data/platforms.json';
+import { buildGuideJsonLd } from '../../lib/seo.mjs';
+
+const jsonLd = buildGuideJsonLd({ lang: 'zh' });
 ---
 
-<Base 
-  title="安全接入代码生成器与实战指南 · FreeToken"
+<Base
+  title="安全接入代码生成器与实战指南"
   description="按平台能力证据等级生成 cURL、Python 与 Node.js OpenAI Chat Completions 示例；明确区分平台声称、官方文档核查和真实调用通过。"
   lang="zh"
   analytics={false}
+  jsonLd={jsonLd}
 >
   <section class="guide-hero-section">
     <div class="container">

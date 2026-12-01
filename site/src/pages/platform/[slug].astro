@@ -3,8 +3,10 @@
 import Base from '../../layouts/Base.astro';
 import SourceVerification from '../../components/SourceVerification.astro';
 import CostLink from '../../components/CostLink.astro';
+import RelatedPlatforms from '../../components/RelatedPlatforms.astro';
 import platforms from '../../data/platforms.json';
 import { generateSnippet, getToolState, selectChatOperation, VERIFICATION_LABELS } from '../../lib/operation-generator.mjs';
+import { buildPlatformJsonLd, getCategoryUrl, getRelatedPlatforms } from '../../lib/seo.mjs';
 
 export async function getStaticPaths() {
   return platforms.map((p: any) => ({
@@ -33,28 +35,36 @@ const snippets = chatOperation && primaryModel ? {
   node: getToolState(p.capabilities?.tools, 'openai_node', 'zh').enabled ? generateSnippet(chatOperation, primaryModel, 'node') : null,
 } : null;
 
+const relatedPlatforms = getRelatedPlatforms(p, platforms, 6);
+const categoryUrl = getCategoryUrl(p.category, 'zh');
+const jsonLd = buildPlatformJsonLd({ platform: p, lang: 'zh' });
+
 function formatVerified(dateStr: any): string {
   return dateStr || '未核实';
 }
 
 const requirementLabel = (value: string) => value === 'required' ? '需要' : value === 'not_required' ? '不需要' : '未核实';
 ---
-<Base currentSlug={p.slug} title={`${p.name} 免费API额度与接入指南`} description={`${p.name} 免费API额度：${q.amount} ${q.unit ?? ''}。${p.intro}`}>
+<Base currentSlug={p.slug} title={`${p.name} 免费API额度与接入指南`} description={`${p.name} 免费API额度：${q.amount} ${q.unit ?? ''}。${p.intro}`} jsonLd={jsonLd}>
   <div class="container detail-container">
     <!-- 面包屑 -->
-    <nav class="breadcrumb">
+    <nav class="breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a>
       <span>/</span>
-      <a href="/#products">资源目录</a>
+      <a href={categoryUrl}>{p.category}</a>
       <span>/</span>
       <span class="current">{p.name}</span>
     </nav>
+
+    {p.status === 'expired' && (
+      <RelatedPlatforms platforms={relatedPlatforms} lang="zh" category={p.category} variant="expired-banner" />
+    )}
 
     <!-- 主详情卡片 -->
     <article class="detail-card">
       <header class="detail-header">
         <div class="detail-meta">
-          <span class="category-badge">{p.category}</span>
+          <a href={categoryUrl} class="category-badge">{p.category}</a>
           <span class={`status-pill status-${p.status}`}>
             {statusMap[p.status] ?? '状态未知'}
           </span>
@@ -149,6 +159,8 @@ const requirementLabel = (value: string) => value === 'required' ? '需要' : va
           </ul>
         </section>
       )}
+
+      <RelatedPlatforms platforms={relatedPlatforms} lang="zh" category={p.category} />
 
       <!-- 底部操作栏 -->
       <footer class="detail-footer-bar">

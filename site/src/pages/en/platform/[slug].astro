@@ -3,8 +3,10 @@
 import Base from '../../../layouts/Base.astro';
 import SourceVerification from '../../../components/SourceVerification.astro';
 import CostLink from '../../../components/CostLink.astro';
+import RelatedPlatforms from '../../../components/RelatedPlatforms.astro';
 import platforms from '../../../data/platforms.json';
 import { generateSnippet, getToolState, selectChatOperation, VERIFICATION_LABELS } from '../../../lib/operation-generator.mjs';
+import { buildPlatformJsonLd, getCategoryMeta, getCategoryUrl, getRelatedPlatforms } from '../../../lib/seo.mjs';
 
 export function getStaticPaths() {
   return platforms.map((p: any) => ({
@@ -33,6 +35,11 @@ const snippets = chatOperation && primaryModel ? {
   node: getToolState(p.capabilities?.tools, 'openai_node', 'en').enabled ? generateSnippet(chatOperation, primaryModel, 'node') : null,
 } : null;
 
+const relatedPlatforms = getRelatedPlatforms(p, platforms, 6);
+const categoryUrl = getCategoryUrl(p.category, 'en');
+const categoryLabel = getCategoryMeta(p.category)?.nameEn || p.category;
+const jsonLd = buildPlatformJsonLd({ platform: p, lang: 'en' });
+
 function formatVerified(dateStr: any): string {
   return dateStr || 'Not verified';
 }
@@ -44,22 +51,27 @@ const requirementLabel = (value: string) => value === 'required' ? 'Required' : 
   currentSlug={p.slug}
   title={`${p.name_en || p.name} Free API Quota & Integration`}
   description={`${p.name_en || p.name} Free Tier: ${q.amount} ${q.unit ?? ''}. ${p.intro_en || p.intro}`}
+  jsonLd={jsonLd}
 >
   <div class="container detail-container">
     <!-- Breadcrumb -->
-    <nav class="breadcrumb">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/en/">Home</a>
       <span>/</span>
-      <a href="/en/#products">Directory</a>
+      <a href={categoryUrl}>{categoryLabel}</a>
       <span>/</span>
       <span class="current">{p.name_en || p.name}</span>
     </nav>
+
+    {p.status === 'expired' && (
+      <RelatedPlatforms platforms={relatedPlatforms} lang="en" category={p.category} variant="expired-banner" />
+    )}
 
     <!-- Main Detail Card -->
     <article class="detail-card">
       <header class="detail-header">
         <div class="detail-meta">
-          <span class="category-badge">{p.category}</span>
+          <a href={categoryUrl} class="category-badge">{categoryLabel}</a>
           <span class={`status-pill status-${p.status}`}>
             {statusMap[p.status] ?? 'Unknown'}
           </span>
@@ -156,6 +168,8 @@ const requirementLabel = (value: string) => value === 'required' ? 'Required' : 
           </ul>
         </section>
       )}
+
+      <RelatedPlatforms platforms={relatedPlatforms} lang="en" category={p.category} />
 
       <!-- Footer Action Bar -->
       <footer class="detail-footer-bar">

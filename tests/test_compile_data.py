@@ -105,14 +105,41 @@ class CompileArticlesTests(unittest.TestCase):
 
     def test_sitemap_is_well_formed_xml(self):
         (self.content / "a.md").write_text(article_md(), encoding="utf-8")
+        en_dir = self.content / "en"
+        en_dir.mkdir()
+        (en_dir / "demo-post.md").write_text("---\nsummary_en: \"English summary\"\n---\n\nEnglish body\n", encoding="utf-8")
         articles = compile_data.compile_articles()
-        compile_data.generate_sitemap([{"slug": "deepseek"}, {"slug": "groq"}], articles)
+        self.assertEqual(articles[0]["content_en"], "English body")
+        self.assertEqual(articles[0]["summary_en"], "English summary")
+
+        platforms = [
+            {"slug": "deepseek", "category": "国内主流", "status": "active", "last_verified": "2026-09-01", "name": "DeepSeek"},
+            {"slug": "groq", "category": "海外主流", "status": "active", "last_verified": "2026-09-02", "name": "Groq"},
+        ]
+        compile_data.generate_sitemap(platforms, articles)
         sitemap_path = compile_data.PUBLIC_DIR / "sitemap.xml"
         parsed = minidom.parse(str(sitemap_path))
         locs = {node.firstChild.nodeValue for node in parsed.getElementsByTagName("loc")}
         self.assertIn("https://freetokens.info/article/demo-post/", locs)
+        self.assertIn("https://freetokens.info/en/article/demo-post/", locs)
         self.assertIn("https://freetokens.info/platform/deepseek/", locs)
         self.assertIn("https://freetokens.info/en/platform/groq/", locs)
+        self.assertIn("https://freetokens.info/free-llm-no-credit-card/", locs)
+        self.assertIn("https://freetokens.info/category/china-mainstream/", locs)
+        lastmods = {node.firstChild.nodeValue for node in parsed.getElementsByTagName("lastmod")}
+        self.assertIn("2026-09-02", lastmods)
+        self.assertGreater(len(parsed.getElementsByTagName("xhtml:link")), 0)
+
+        compile_data.generate_rss(articles)
+        rss_parsed = minidom.parse(str(compile_data.PUBLIC_DIR / "rss.xml"))
+        self.assertEqual(len(rss_parsed.getElementsByTagName("item")), 1)
+
+        compile_data.generate_llms_txt(platforms, articles)
+        llms_text = (compile_data.PUBLIC_DIR / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("FreeToken", llms_text)
+        self.assertIn("https://freetokens.info/en/platform/deepseek/", llms_text)
+        llms_full = (compile_data.PUBLIC_DIR / "llms-full.txt").read_text(encoding="utf-8")
+        self.assertIn("## Groq (groq)", llms_full)
 
 
 if __name__ == "__main__":

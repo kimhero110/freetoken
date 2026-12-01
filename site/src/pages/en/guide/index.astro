@@ -3,13 +3,17 @@ import Base from '../../../layouts/Base.astro';
 import CodeGenerator from '../../../components/CodeGenerator.astro';
 import GuideArticles from '../../../components/GuideArticles.astro';
 import platforms from '../../../data/platforms.json';
+import { buildGuideJsonLd } from '../../../lib/seo.mjs';
+
+const jsonLd = buildGuideJsonLd({ lang: 'en' });
 ---
 
-<Base 
-  title="Safe Integration Generator & Playbook · FreeToken"
+<Base
+  title="Safe Integration Code Generator & Playbook"
   description="Generate cURL, Python, and Node.js OpenAI Chat Completions examples using exact operation evidence levels: claimed, documented, or live."
   lang="en"
   analytics={false}
+  jsonLd={jsonLd}
 >
   <section class="guide-hero-section">
     <div class="container">

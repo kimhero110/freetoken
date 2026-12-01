@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PlatformCollectionView from '../../../components/PlatformCollectionView.astro';
+import platforms from '../../../data/platforms.json';
+import { buildCollectionJsonLd, filterNoCreditCardPlatforms } from '../../../lib/seo.mjs';
+
+const items = filterNoCreditCardPlatforms(platforms);
+const title = 'Free LLM APIs Without Credit Card';
+const description = `Verified list of ${items.length} free LLM API providers that require no credit card, with transparent quotas, rate limits, and setup snippets.`;
+const url = '/en/free-llm-no-credit-card/';
+const jsonLd = buildCollectionJsonLd({
+  title,
+  description,
+  url,
+  platforms: items,
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: title, url },
+  ],
+  lang: 'en',
+});
+---
+
+<Base title={title} description={description} lang="en" jsonLd={jsonLd}>
+  <PlatformCollectionView
+    title={title}
+    subtitle={description}
+    badge="CURATED · NO CREDIT CARD"
+    platforms={items}
+    lang="en"
+    currentPath={url}
+  />
+</Base>

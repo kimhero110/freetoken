@@ -14,3 +14,15 @@
 /robots.txt
   Content-Type: text/plain; charset=utf-8
   X-Robots-Tag: all
+
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  X-Robots-Tag: all
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: all
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: all

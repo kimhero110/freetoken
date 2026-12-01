@@ -147,10 +147,21 @@ def compile_articles():
                 errors.append(f"{af.name}: slug 重复 {slug!r}（已见于 {seen_slugs[slug]}）")
             else:
                 seen_slugs[slug] = af.name
+            en_file = CONTENT_DIR / "en" / f"{slug}.md"
+            content_en = ""
+            summary_en = meta.get("summary_en", "")
+            title_en = meta.get("title_en", title)
+            if en_file.is_file():
+                en_meta, en_body = parse_frontmatter(en_file.read_text(encoding="utf-8"))
+                content_en = en_body
+                if not summary_en and isinstance(en_meta.get("summary_en"), str):
+                    summary_en = en_meta["summary_en"]
+                if title_en == title and isinstance(en_meta.get("title_en"), str):
+                    title_en = en_meta["title_en"]
             item = {
                 "slug": slug,
                 "title": title,
-                "title_en": meta.get("title_en", title),
+                "title_en": title_en,
                 "date": date_str,
                 "updated": str(meta.get("updated", date_str)),
                 "author": meta.get("author", "FreeToken Lab"),
@@ -158,11 +169,12 @@ def compile_articles():
                 "tags": meta.get("tags", ["AI算力"]),
                 "cover": meta.get("cover", "/images/hero-mascot.webp"),
                 "summary": meta.get("summary", ""),
-                "summary_en": meta.get("summary_en", ""),
+                "summary_en": summary_en,
                 "reading_time": reading_time,
                 "featured": meta.get("featured", False),
                 "source_url": meta.get("source_url"),
-                "content_md": body
+                "content_md": body,
+                "content_en": content_en,
             }
             articles.append(item)
 
@@ -177,36 +189,218 @@ def compile_articles():
     return articles
 
 
-def generate_sitemap(platforms, articles):
-    lines = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        '  <url><loc>https://freetokens.info/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>',
-        '  <url><loc>https://freetokens.info/en/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>',
-        '  <url><loc>https://freetokens.info/cost/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-        '  <url><loc>https://freetokens.info/en/cost/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-        '  <url><loc>https://freetokens.info/articles/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>',
-        '  <url><loc>https://freetokens.info/en/articles/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>',
-        '  <url><loc>https://freetokens.info/guide/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-        '  <url><loc>https://freetokens.info/en/guide/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>',
-        '  <url><loc>https://freetokens.info/about/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>',
-        '  <url><loc>https://freetokens.info/en/about/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>',
+SITE_ORIGIN = "https://freetokens.info"
+
+CATEGORY_SLUGS = {
+    "海外主流": "overseas-mainstream",
+    "国内主流": "china-mainstream",
+    "海外探索": "overseas-emerging",
+    "大厂云服务": "cloud-giants",
+    "大厂基座": "foundation-labs",
+    "搜索与工具": "search-and-tools",
+    "聚合路由": "aggregators",
+    "多模态生图": "multimodal-image",
+    "区块链水龙头": "web3-faucets",
+}
+
+CURATED_COLLECTION_PATHS = (
+    "/free-llm-no-credit-card/",
+    "/china-free-llm-api/",
+    "/free-openai-compatible-api/",
+)
+
+
+def _valid_iso_date(value) -> str | None:
+    if not isinstance(value, str):
+        return None
+    val = value.strip()
+    if DATE_RE.fullmatch(val):
+        return val
+    return None
+
+
+def _max_date(dates) -> str | None:
+    valid = [d for d in (_valid_iso_date(x) for x in dates) if d]
+    return max(valid) if valid else None
+
+
+def _bilingual_url_entries(zh_path: str, en_path: str, lastmod: str | None = None) -> list[str]:
+    zh_url = escape(f"{SITE_ORIGIN}{zh_path}")
+    en_url = escape(f"{SITE_ORIGIN}{en_path}")
+    lm = f"<lastmod>{escape(lastmod)}</lastmod>" if lastmod else ""
+    alternates = (
+        f'<xhtml:link rel="alternate" hreflang="zh-CN" href="{zh_url}"/>'
+        f'<xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>'
+        f'<xhtml:link rel="alternate" hreflang="x-default" href="{zh_url}"/>'
+    )
+    return [
+        f"  <url><loc>{zh_url}</loc>{lm}{alternates}</url>",
+        f"  <url><loc>{en_url}</loc>{lm}{alternates}</url>",
     ]
 
+
+def generate_sitemap(platforms, articles):
+    latest_platform_date = _max_date(p.get("last_verified") for p in platforms)
+    latest_article_date = _max_date(a.get("updated") or a.get("date") for a in articles)
+    latest_site_date = _max_date([latest_platform_date, latest_article_date])
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+
+    for zh_path, en_path, lm in (
+        ("/", "/en/", latest_site_date),
+        ("/cost/", "/en/cost/", latest_site_date),
+        ("/articles/", "/en/articles/", latest_article_date),
+        ("/guide/", "/en/guide/", latest_platform_date),
+        ("/about/", "/en/about/", latest_site_date),
+    ):
+        lines.extend(_bilingual_url_entries(zh_path, en_path, lm))
+
+    for path in CURATED_COLLECTION_PATHS:
+        lines.extend(_bilingual_url_entries(path, f"/en{path}", latest_platform_date))
+
+    present_categories = {p.get("category") for p in platforms if p.get("category")}
+    for cat_name, cat_slug in CATEGORY_SLUGS.items():
+        if cat_name in present_categories:
+            cat_lastmod = _max_date(
+                p.get("last_verified") for p in platforms if p.get("category") == cat_name
+            )
+            lines.extend(
+                _bilingual_url_entries(
+                    f"/category/{cat_slug}/", f"/en/category/{cat_slug}/", cat_lastmod
+                )
+            )
+
     for a in articles:
-        loc = escape(f"https://freetokens.info/article/{a['slug']}/")
-        lines.append(f'  <url><loc>{loc}</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>')
+        a_lm = _valid_iso_date(a.get("updated")) or _valid_iso_date(a.get("date"))
+        if a.get("content_en"):
+            lines.extend(
+                _bilingual_url_entries(
+                    f"/article/{a['slug']}/", f"/en/article/{a['slug']}/", a_lm
+                )
+            )
+        else:
+            loc = escape(f"{SITE_ORIGIN}/article/{a['slug']}/")
+            lm_tag = f"<lastmod>{escape(a_lm)}</lastmod>" if a_lm else ""
+            lines.append(f"  <url><loc>{loc}</loc>{lm_tag}</url>")
 
     for p in platforms:
-        loc_cn = escape(f"https://freetokens.info/platform/{p['slug']}/")
-        loc_en = escape(f"https://freetokens.info/en/platform/{p['slug']}/")
-        lines.append(f'  <url><loc>{loc_cn}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>')
-        lines.append(f'  <url><loc>{loc_en}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>')
+        p_lm = _valid_iso_date(p.get("last_verified"))
+        lines.extend(
+            _bilingual_url_entries(
+                f"/platform/{p['slug']}/", f"/en/platform/{p['slug']}/", p_lm
+            )
+        )
 
-    lines.append('</urlset>')
-    xml_content = '\n'.join(lines) + '\n'
+    lines.append("</urlset>")
+    xml_content = "\n".join(lines) + "\n"
     (PUBLIC_DIR / "sitemap.xml").write_text(xml_content, encoding="utf-8")
-    print(f"[DATA] Sitemap generated: {len(lines)-2} URLs indexed -> sitemap.xml")
+    print(f"[DATA] Sitemap generated: {len(lines)-3} URLs indexed -> sitemap.xml")
+
+
+def _rfc822_date(iso_date: str | None) -> str:
+    val = _valid_iso_date(iso_date) or "2026-09-02"
+    dt = datetime.strptime(val, "%Y-%m-%d")
+    return dt.strftime("%a, %d %b %Y 00:00:00 GMT")
+
+
+def generate_rss(articles):
+    latest_date = _max_date(a.get("updated") or a.get("date") for a in articles)
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "  <channel>",
+        "    <title>FreeToken · 免费 Token 情报局</title>",
+        f"    <link>{SITE_ORIGIN}/</link>",
+        "    <description>全球主流大模型与云平台免费 API 配额、风控避坑与 Agent 降本实战专栏。</description>",
+        "    <language>zh-CN</language>",
+        f"    <lastBuildDate>{_rfc822_date(latest_date)}</lastBuildDate>",
+        f'    <atom:link href="{SITE_ORIGIN}/rss.xml" rel="self" type="application/rss+xml"/>',
+    ]
+    for a in articles:
+        link = f"{SITE_ORIGIN}/article/{a['slug']}/"
+        lines.extend([
+            "    <item>",
+            f"      <title>{escape(a['title'])}</title>",
+            f"      <link>{escape(link)}</link>",
+            f'      <guid isPermaLink="true">{escape(link)}</guid>',
+            f"      <pubDate>{_rfc822_date(a.get('date'))}</pubDate>",
+            f"      <description>{escape(a.get('summary') or a['title'])}</description>",
+            "    </item>",
+        ])
+    lines.extend(["  </channel>", "</rss>"])
+    (PUBLIC_DIR / "rss.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"[DATA] RSS feed generated: {len(articles)} items -> rss.xml")
+
+
+def generate_llms_txt(platforms, articles):
+    active_platforms = [p for p in platforms if p.get("status") == "active"]
+    no_card = [
+        p for p in active_platforms if (p.get("requirements") or {}).get("card") == "not_required"
+    ]
+
+    summary_lines = [
+        "# FreeToken (freetokens.info)",
+        "",
+        f"> Verified directory of free LLM & AI API tiers across {len(platforms)} global providers ({len(active_platforms)} operational, {len(no_card)} no credit card required), with transparent rate limits and safe 10-second integration snippets.",
+        "",
+        "## Key Pages",
+        f"- [Main Directory (ZH)]({SITE_ORIGIN}/): Full interactive directory of free LLM API quotas.",
+        f"- [Main Directory (EN)]({SITE_ORIGIN}/en/): English directory of global free LLM API tiers.",
+        f"- [No Credit Card Free LLM APIs]({SITE_ORIGIN}/en/free-llm-no-credit-card/): Free tiers requiring no credit card.",
+        f"- [China-Accessible Free LLM APIs]({SITE_ORIGIN}/en/china-free-llm-api/): Free LLM APIs directly accessible in Mainland China.",
+        f"- [OpenAI-Compatible Free APIs]({SITE_ORIGIN}/en/free-openai-compatible-api/): Drop-in OpenAI Chat Completions compatible free tiers.",
+        f"- [10s Integration Code Generator]({SITE_ORIGIN}/en/guide/): Evidence-checked cURL, Python, and Node.js snippets.",
+        f"- [Full Machine-Readable Catalog]({SITE_ORIGIN}/llms-full.txt): Complete structured breakdown of all {len(platforms)} providers.",
+        "",
+        "## In-Depth Technical Playbooks",
+    ]
+    for a in articles:
+        a_url = f"{SITE_ORIGIN}/en/article/{a['slug']}/" if a.get("content_en") else f"{SITE_ORIGIN}/article/{a['slug']}/"
+        summary_lines.append(f"- [{a.get('title_en') or a['title']}]({a_url}): {a.get('summary_en') or a.get('summary') or ''}")
+
+    summary_lines.extend(["", "## Operational Free LLM API Providers"])
+    for p in active_platforms:
+        q = p.get("free_quota") or {}
+        quota_str = f"{q.get('amount', '')} {q.get('unit', '')}".strip()
+        req = p.get("requirements") or {}
+        card_str = "no card" if req.get("card") == "not_required" else ("card required" if req.get("card") == "required" else "card unverified")
+        name = p.get("name_en") or p.get("name")
+        summary_lines.append(
+            f"- [{name}]({SITE_ORIGIN}/en/platform/{p['slug']}/): {quota_str} ({card_str}) — {p.get('intro_en') or p.get('intro') or ''}"
+        )
+
+    (PUBLIC_DIR / "llms.txt").write_text("\n".join(summary_lines) + "\n", encoding="utf-8")
+
+    full_lines = [
+        "# FreeToken Full Provider Index",
+        "",
+        f"Total providers: {len(platforms)} | Operational: {len(active_platforms)}",
+        f"Canonical site: {SITE_ORIGIN}/",
+        "",
+    ]
+    for p in platforms:
+        q = p.get("free_quota") or {}
+        req = p.get("requirements") or {}
+        ops = (p.get("capabilities") or {}).get("operations") or []
+        protocols = sorted({op.get("protocol") for op in ops if op.get("protocol")})
+        name = p.get("name_en") or p.get("name")
+        full_lines.extend([
+            f"## {name} ({p['slug']})",
+            f"- URL (EN): {SITE_ORIGIN}/en/platform/{p['slug']}/",
+            f"- URL (ZH): {SITE_ORIGIN}/platform/{p['slug']}/",
+            f"- Status: {p.get('status', 'unknown')} | Category: {p.get('category', '')} | Last verified: {p.get('last_verified') or 'unverified'}",
+            f"- Free Quota: {q.get('amount', '')} {q.get('unit', '')} ({q.get('reset_period') or q.get('type') or 'see docs'})",
+            f"- Requirements: card={req.get('card', 'unknown')}, phone={req.get('phone', 'unknown')}, rpm={req.get('rpm', 'unknown')}, tpm={req.get('tpm', 'unknown')}",
+            f"- Protocols: {', '.join(protocols) if protocols else 'see official docs'}",
+            f"- Summary: {p.get('intro_en') or p.get('intro') or ''}",
+            "",
+        ])
+
+    (PUBLIC_DIR / "llms-full.txt").write_text("\n".join(full_lines) + "\n", encoding="utf-8")
+    print(f"[DATA] GEO files generated: llms.txt & llms-full.txt ({len(platforms)} providers)")
 
 
 def compile_meta(platforms, articles):
@@ -258,6 +452,8 @@ def main():
     platforms = compile_platforms()
     articles = compile_articles()
     generate_sitemap(platforms, articles)
+    generate_rss(articles)
+    generate_llms_txt(platforms, articles)
     compile_meta(platforms, articles)
     print("[SUCCESS] All pure data compilation complete!")
 

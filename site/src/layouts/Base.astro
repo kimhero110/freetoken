@@ -1,4 +1,7 @@
 ---
+import platforms from '../data/platforms.json';
+import { DEFAULT_OG_IMAGE, SITE_ORIGIN, safeJsonLd, toAbsoluteUrl } from '../lib/seo.mjs';
+
 interface Props {
   title?: string;
   description?: string;
@@ -6,6 +9,12 @@ interface Props {
   currentSlug?: string;
   analytics?: boolean;
   localized?: boolean;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLd?: Record<string, any> | Array<Record<string, any>>;
+  noindex?: boolean;
 }
 
 const {
@@ -15,62 +24,62 @@ const {
   currentSlug,
   analytics = true,
   localized = true,
+  ogType = 'website',
+  ogImage,
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const isEn = lang === 'en';
+const platformCount = platforms.length;
 
 const defaultTitle = isEn
   ? 'FreeToken · Global LLM & Cloud API Free Tier Intelligence'
   : 'FreeToken · 免费 Token 情报局 | 全球主流大模型免费 API 配额与接入指南';
 
 const defaultDesc = isEn
-  ? 'Curated free API tiers and token credits across 40+ global LLM platforms. 10-second setup code and gotchas.'
-  : '聚合全球主流大模型（LLM）与云平台的免费 API 额度与白嫖配额。实时雷达探测巡检，提供透明规则与 10 秒即用代码。';
+  ? `Curated free API tiers and token credits across ${platformCount}+ global LLM platforms. Verified rules, rate limits, and 10-second setup code.`
+  : `聚合全球 ${platformCount}+ 主流大模型（LLM）与云平台的免费 API 额度与白嫖配额。实时雷达探测巡检，提供透明规则与 10 秒即用代码。`;
 
 const pageTitle = title ? `${title} | FreeToken` : defaultTitle;
 const pageDesc = description || defaultDesc;
-const canonicalUrl = new URL(Astro.url.pathname, 'https://freetokens.info').toString();
+const normalizedPath = Astro.url.pathname.endsWith('/') || Astro.url.pathname.endsWith('.html')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(normalizedPath, SITE_ORIGIN).toString();
+const resolvedOgImage = ogImage ? toAbsoluteUrl(ogImage) : DEFAULT_OG_IMAGE;
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
 // Alternate switch link
 let switchUrl = '/';
-const currentPath = Astro.url.pathname;
+const currentPath = normalizedPath;
 if (!localized) {
   switchUrl = isEn ? '/articles/' : '/en/articles/';
 } else if (isEn) {
   if (currentSlug) {
     switchUrl = `/platform/${currentSlug}/`;
-  } else if (currentPath.includes('/article/')) {
-    const slug = currentPath.split('/article/')[1].replace(/\//g, '');
-    switchUrl = `/article/${slug}/`;
-  } else if (currentPath.includes('/articles')) {
-    switchUrl = '/articles/';
-  } else if (currentPath.includes('/cost')) {
-    switchUrl = isEn ? '/cost/' : '/en/cost/';
-  } else if (currentPath.includes('/guide')) {
-    switchUrl = '/guide/';
-  } else if (currentPath.includes('/about')) {
-    switchUrl = '/about/';
+  } else if (currentPath.startsWith('/en/')) {
+    const stripped = currentPath.slice(3);
+    switchUrl = stripped || '/';
   } else {
     switchUrl = '/';
   }
 } else {
   if (currentSlug) {
     switchUrl = `/en/platform/${currentSlug}/`;
-  } else if (currentPath.includes('/article/')) {
-    const slug = currentPath.split('/article/')[1].replace(/\//g, '');
-    switchUrl = `/en/article/${slug}/`;
-  } else if (currentPath.includes('/articles')) {
-    switchUrl = '/en/articles/';
-  } else if (currentPath.includes('/cost')) {
-    switchUrl = isEn ? '/cost/' : '/en/cost/';
-  } else if (currentPath.includes('/guide')) {
-    switchUrl = '/en/guide/';
-  } else if (currentPath.includes('/about')) {
-    switchUrl = '/en/about/';
-  } else {
+  } else if (currentPath === '/') {
     switchUrl = '/en/';
+  } else if (!currentPath.startsWith('/en/')) {
+    switchUrl = `/en${currentPath}`;
+  } else {
+    switchUrl = currentPath;
   }
 }
+
+const zhHref = new URL(isEn ? switchUrl : currentPath, SITE_ORIGIN).toString();
+const enHref = new URL(isEn ? currentPath : switchUrl, SITE_ORIGIN).toString();
 ---
 <!DOCTYPE html>
 <html lang={isEn ? 'en' : 'zh-CN'}>
@@ -79,19 +88,37 @@ if (!localized) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{pageTitle}</title>
   <meta name="description" content={pageDesc} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
 
-  <!-- Open Graph / Meta -->
-  <meta property="og:type" content="website" />
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:site_name" content="FreeToken" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content={isEn ? 'en_US' : 'zh_CN'} />
+  <meta property="og:locale:alternate" content={isEn ? 'zh_CN' : 'en_US'} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDesc} />
-  <meta property="og:image" content="/images/hero-mascot.webp" />
+  <meta property="og:image" content={resolvedOgImage} />
   <meta property="og:url" content={canonicalUrl} />
+  {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {ogType === 'article' && (modifiedTime || publishedTime) && <meta property="article:modified_time" content={modifiedTime || publishedTime} />}
 
-  <!-- Canonical & hreflang SEO -->
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDesc} />
+  <meta name="twitter:image" content={resolvedOgImage} />
+
+  <!-- Canonical, hreflang & RSS -->
   <link rel="canonical" href={canonicalUrl} />
-  {localized && <link rel="alternate" hreflang="zh-CN" href={new URL(isEn ? switchUrl : currentPath, 'https://freetokens.info').toString()} />}
-  {localized && <link rel="alternate" hreflang="en" href={new URL(isEn ? currentPath : switchUrl, 'https://freetokens.info').toString()} />}
-  {localized && <link rel="alternate" hreflang="x-default" href={new URL(isEn ? switchUrl : currentPath, 'https://freetokens.info').toString()} />}
+  {localized && <link rel="alternate" hreflang="zh-CN" href={zhHref} />}
+  {localized && <link rel="alternate" hreflang="en" href={enHref} />}
+  {localized && <link rel="alternate" hreflang="x-default" href={zhHref} />}
+  <link rel="alternate" type="application/rss+xml" title="FreeToken RSS Feed" href={`${SITE_ORIGIN}/rss.xml`} />
+
+  <!-- Structured Data (JSON-LD) -->
+  {jsonLdList.map((schema) => (
+    <script type="application/ld+json" set:html={safeJsonLd(schema)} />
+  ))}
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -643,11 +670,16 @@ if (!localized) {
           <a href={isEn ? '/en/cost/' : '/cost/'}>{isEn ? 'Cost calculator' : '成本计算器'}</a>
           <a href="https://studio.witkit.zone/">{isEn ? 'API evaluation ↗' : '接口评测 ↗'}</a>
           <a href={isEn ? '/en/' : '/'}>{isEn ? 'Radar' : '算力雷达'}</a>
+          <a href={isEn ? '/en/free-llm-no-credit-card/' : '/free-llm-no-credit-card/'}>{isEn ? 'No Credit Card APIs' : '免信用卡免费 API'}</a>
+          <a href={isEn ? '/en/china-free-llm-api/' : '/china-free-llm-api/'}>{isEn ? 'China Direct APIs' : '国内直连免费 API'}</a>
+          <a href={isEn ? '/en/free-openai-compatible-api/' : '/free-openai-compatible-api/'}>{isEn ? 'OpenAI-Compatible APIs' : 'OpenAI 兼容接口'}</a>
           <a href="https://quotabar.witkit.zone" target="_blank" rel="noopener">🖥️ QuotaBar</a>
           <a href="https://studio.witkit.zone" target="_blank" rel="noopener">⚡ Studio 决策中枢</a>
           <a href={isEn ? '/en/articles/' : '/articles/'}>{isEn ? 'Articles' : '深度文章'}</a>
           <a href={isEn ? '/en/guide/' : '/guide/'}>{isEn ? 'Playbook' : '接入指南'}</a>
           <a href={isEn ? '/en/about/' : '/about/'}>{isEn ? 'Philosophy' : '长期主义'}</a>
+          <a href="/rss.xml" target="_blank">RSS</a>
+          <a href="/llms.txt" target="_blank">llms.txt</a>
           <a href="/sitemap.xml" target="_blank">Sitemap</a>
           <a href="https://github.com/kimhero110/freetoken/issues/new?template=submit_platform.yml" target="_blank">{isEn ? 'Submit Tier' : '推荐新源'}</a>
           <a href="https://github.com/kimhero110/freetoken" target="_blank">GitHub</a>
@@ -662,7 +694,7 @@ if (!localized) {
       </div>
       <div class="footer-bottom">
         <div>© 2026 FreeTokens.info · MIT License · Open Source Intelligence <span id="footer-icp-slot" style="display: none;"><span style="margin: 0 6px; opacity: 0.4;">|</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">苏ICP备2026003689号-2</a></span></div>
-        <div>Continuous Radar Sweeps across 40+ LLM Providers</div>
+        <div>Continuous Radar Sweeps across {platformCount}+ LLM Providers</div>
       </div>
     </div>
   </footer>
@@ -673,7 +705,7 @@ if (!localized) {
       <button class="modal-close-btn" id="btn-close-wechat">&times;</button>
       <h3 class="modal-title">关注【FreeToken 免费情报局】</h3>
       <p class="modal-desc">扫码关注官方公众号，第一时间接收全网大模型免费额度变动、新源上线与 Agent 降本内参。</p>
-      <img src="/wechat-qrcode.jpg" alt="FreeToken 官方公众号二维码" class="modal-qrcode-img" />
+      <img src="/wechat-qrcode.jpg" alt="FreeToken 官方公众号二维码" class="modal-qrcode-img" width="200" height="200" loading="lazy" />
       <p class="modal-desc" style="font-size: 11.5px; color: var(--text-light);">微信扫一扫 · 极客同行</p>
     </div>
   </div>

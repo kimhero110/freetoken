@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ArticleReader from '../../components/ArticleReader.astro';
 import articles from '../../data/articles.json';
+import { buildArticleJsonLd } from '../../lib/seo.mjs';
 
 export async function getStaticPaths() {
   return articles.map((article) => ({
@@ -12,13 +13,20 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const relatedArticles = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
+const hasEnglish = Boolean(article.content_en);
+const jsonLd = buildArticleJsonLd({ article, lang: 'zh' });
 ---
 
 <Base
-  title={`${article.title} · FreeToken 深度文章`}
+  title={article.title}
   description={article.summary}
   lang="zh"
-  localized={false}
+  localized={hasEnglish}
+  ogType="article"
+  ogImage={article.cover}
+  publishedTime={article.date}
+  modifiedTime={article.updated || article.date}
+  jsonLd={jsonLd}
 >
   <ArticleReader article={article} relatedArticles={relatedArticles} lang="zh" />
 </Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PlatformCollectionView from '../../../components/PlatformCollectionView.astro';
+import platforms from '../../../data/platforms.json';
+import { buildCollectionJsonLd, filterChinaDirectPlatforms } from '../../../lib/seo.mjs';
+
+const items = filterChinaDirectPlatforms(platforms);
+const title = 'China-Accessible Free LLM APIs';
+const description = `Directory of ${items.length} free LLM API providers accessible directly from Mainland China, covering DeepSeek, Qwen, GLM, and Doubao models.`;
+const url = '/en/china-free-llm-api/';
+const jsonLd = buildCollectionJsonLd({
+  title,
+  description,
+  url,
+  platforms: items,
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: title, url },
+  ],
+  lang: 'en',
+});
+---
+
+<Base title={title} description={description} lang="en" jsonLd={jsonLd}>
+  <PlatformCollectionView
+    title={title}
+    subtitle={description}
+    badge="CURATED · CHINA ACCESSIBLE"
+    platforms={items}
+    lang="en"
+    currentPath={url}
+  />
+</Base>

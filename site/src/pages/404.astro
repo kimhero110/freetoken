@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="页面未找到 (404)"
+  description="您访问的页面不存在或已迁移，请返回 FreeToken 免费大模型 API 情报局首页继续浏览。"
+  lang="zh"
+  localized={false}
+  noindex={true}
+  analytics={false}
+>
+  <section class="not-found-wrap">
+    <div class="container not-found-card">
+      <div class="not-found-code">404</div>
+      <h1>页面未找到 · Page Not Found</h1>
+      <p>
+        您访问的链接可能已过期或移动。您可以返回免费大模型 API 目录、查看免信用卡专题，或打开 10 秒接入代码生成器。
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="nf-btn primary">返回首页 (中文)</a>
+        <a href="/en/" class="nf-btn">English Home</a>
+        <a href="/free-llm-no-credit-card/" class="nf-btn">免信用卡免费 API</a>
+        <a href="/guide/" class="nf-btn">接入代码生成器</a>
+        <a href="/articles/" class="nf-btn">深度文章专栏</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .not-found-wrap {
+    padding: 72px 20px 96px;
+  }
+  .not-found-card {
+    max-width: 680px;
+    background: #ffffff;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .not-found-code {
+    font-family: var(--font-mono);
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .not-found-card h1 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  .not-found-card p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .nf-btn {
+    padding: 9px 16px;
+    border-radius: 7px;
+    border: 1px solid var(--card-border);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg);
+    transition: all 0.15s;
+  }
+  .nf-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .nf-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .nf-btn.primary:hover {
+    opacity: 0.92;
+    color: #ffffff;
+  }
+</style>
