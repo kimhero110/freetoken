@@ -302,7 +302,7 @@ def run(store, is_healthy, send, *, now=None, exercise=False, detail=''):
     return 0 if is_healthy or exercise else 1
 
 
-def execute(state, *, exercise, refresh, send, now=None):
+def execute(state, *, exercise, refresh, send, now=None, fleet_probe=None):
     detail = ''
     incidents = []
     context = {}
@@ -322,6 +322,11 @@ def execute(state, *, exercise, refresh, send, now=None):
             code = 1
         if notify_digest(state, incidents, send, now=now, streaks=streaks, workflow_deferred=deferred):
             code = 1
+        if fleet_probe is not None:
+            from .fleet_monitor import notify_fleet_incidents
+            fleet_incidents = fleet_probe()
+            if notify_fleet_incidents(state, fleet_incidents, send, now=now):
+                code = 1
     return code
 
 
@@ -330,7 +335,20 @@ def main(argv=None):
     parser.add_argument('--exercise', choices=['none', 'failure', 'recovery'], default='none')
     args = parser.parse_args(argv)
     state = GitState(Path(__file__).resolve().parents[1])
-    return execute(state, exercise=args.exercise, refresh=lambda: refresh_public_status(state.repo), send=send_feishu_card)
+
+    def _probe_fleet():
+        from .fleet_monitor import collect_fleet_incidents
+        token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN') or ''
+        pub_url = os.environ.get('PUBLISHER_HEALTH_URL', '').strip()
+        return collect_fleet_incidents(_repo_slug(), token=token, publisher_health_url=pub_url)
+
+    return execute(
+        state,
+        exercise=args.exercise,
+        refresh=lambda: refresh_public_status(state.repo),
+        send=send_feishu_card,
+        fleet_probe=_probe_fleet,
+    )
 
 
 if __name__ == '__main__':

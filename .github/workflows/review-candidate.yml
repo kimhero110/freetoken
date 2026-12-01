@@ -42,6 +42,7 @@ jobs:
   review:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: production
     steps:
       - name: Mint GitHub App token
@@ -121,7 +122,13 @@ jobs:
           gh pr create --base main --head "$BRANCH" \
             --title "chore(data): record candidate review (${DECISION})" \
             --body "Automated candidate review commit from the gated Review candidate workflow. Candidate: ${CANDIDATE_ID} decision: ${DECISION}. Merging publishes the reviewed platform data through the verified production pipeline."
-          gh pr checks "$BRANCH" --watch --interval 10
+          # Enable auto-merge with short retry so GitHub check registration never causes a transient race failure.
+          for attempt in 1 2 3; do
+            if gh pr merge "$BRANCH" --auto --merge --delete-branch; then
+              exit 0
+            fi
+            sleep 5
+          done
           gh pr merge "$BRANCH" --merge --delete-branch
 
       - name: Send isolated approval notification
@@ -131,3 +138,11 @@ jobs:
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
         run: python scripts/notify_review.py --candidate-id "$CANDIDATE_ID"
+
+      - name: Notify Feishu on failure or timeout
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}

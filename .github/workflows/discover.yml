@@ -61,3 +61,11 @@ jobs:
           EXTRACT_OUTCOME: success
           PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
         run: python -m scripts.check_summary
+
+      - name: 失败或超时发送飞书告警
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}

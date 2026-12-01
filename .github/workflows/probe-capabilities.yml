@@ -42,6 +42,7 @@ jobs:
   probe:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Mint GitHub App token
         id: app-token
@@ -125,3 +126,11 @@ jobs:
       - name: Report probe failure after preserving evidence
         if: steps.probe.outcome == 'failure'
         run: exit 1
+
+      - name: Notify Feishu on failure or timeout
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}

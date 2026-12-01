@@ -45,4 +45,12 @@ jobs:
           EXERCISE: ${{ inputs.exercise || 'none' }}
           INCIDENT_ALERT_MIN_STREAK: ${{ vars.INCIDENT_ALERT_MIN_STREAK || '2' }}
           INCIDENT_DIGEST: ${{ vars.INCIDENT_DIGEST || 'on' }}
+          PUBLISHER_HEALTH_URL: ${{ vars.PUBLISHER_HEALTH_URL || 'https://publisher.tokens114.com/healthz' }}
         run: python -m scripts.check_external_monitor --exercise "$EXERCISE"
+      - name: Notify Feishu on monitor failure or timeout
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}
