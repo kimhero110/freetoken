@@ -302,7 +302,7 @@ def run(store, is_healthy, send, *, now=None, exercise=False, detail=''):
     return 0 if is_healthy or exercise else 1
 
 
-def execute(state, *, exercise, refresh, send, now=None, fleet_probe=None):
+def execute(state, *, exercise, refresh, send, now=None, fleet_probe=None, auto_healer=None):
     detail = ''
     incidents = []
     context = {}
@@ -327,6 +327,8 @@ def execute(state, *, exercise, refresh, send, now=None, fleet_probe=None):
             fleet_incidents = fleet_probe()
             if notify_fleet_incidents(state, fleet_incidents, send, now=now):
                 code = 1
+        if auto_healer is not None:
+            auto_healer()
     return code
 
 
@@ -342,12 +344,18 @@ def main(argv=None):
         pub_url = os.environ.get('PUBLISHER_HEALTH_URL', '').strip()
         return collect_fleet_incidents(_repo_slug(), token=token, publisher_health_url=pub_url)
 
+    def _run_heal():
+        from .auto_heal import run_auto_heal
+        token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN') or ''
+        return run_auto_heal(_repo_slug(), state, send_feishu_card, token=token)
+
     return execute(
         state,
         exercise=args.exercise,
         refresh=lambda: refresh_public_status(state.repo),
         send=send_feishu_card,
         fleet_probe=_probe_fleet,
+        auto_healer=_run_heal,
     )
 
 
