@@ -1,0 +1,86 @@
+name: 自动编译与合入官网文章 PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "content/articles/*.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: freetoken-article-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  compile-and-automerge:
+    if: >-
+      startsWith(github.head_ref, 'auto/article-') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - name: Checkout PR branch
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 0
+
+      - name: Enforce article-only path allowlist
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          CHANGED=$(git diff --name-only "$BASE_SHA"...HEAD)
+          for file in $CHANGED; do
+            case "$file" in
+              content/articles/*.md|data/articles.json|site/src/data/articles.json|site/public/sitemap.xml|data/meta.json)
+                ;;
+              *)
+                echo "Disallowed path in auto/article-* PR: $file" >&2
+                exit 1
+                ;;
+            esac
+          done
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Install hash-locked Python dependencies
+        run: pip install --require-hashes -r scripts/requirements.lock
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Compile articles and validate frontmatter, XSS, and Astro build
+        run: |
+          python scripts/compile_data.py
+          python -m unittest tests.test_compile_data -v
+          npm --prefix site ci
+          node --test site/tests/markdown.test.mjs
+          npm --prefix site run build
+
+      - name: Commit compiled artifacts and enable auto-merge
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git config user.name "freetoken-bot[bot]"
+          git config user.email "freetoken-bot[bot]@users.noreply.github.com"
+          git add data/articles.json site/src/data/articles.json site/public/sitemap.xml data/meta.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(articles): compile site data for auto article PR"
+            git push origin HEAD
+          fi
+          gh pr merge "$PR_NUMBER" --auto --merge --delete-branch

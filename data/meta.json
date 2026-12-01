@@ -10,6 +10,9 @@
     "records_count": 17
   },
   "workflows": {
+    "auto-merge-articles.yml": {
+      "crons": []
+    },
     "check-monitor.yml": {
       "crons": [
         "*/30 * * * *"
