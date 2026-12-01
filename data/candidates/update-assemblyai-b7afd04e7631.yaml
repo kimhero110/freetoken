@@ -1,0 +1,29 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: assemblyai
+name: AssemblyAI
+source_url: https://assemblyai.com
+source_hash: b7afd04e76315d03d4fc70246a4fe1b0a2d99f37366f99987242e4b5f7aff08e
+platform_hash: 184fad815835d266b623c52410eac10f33625a37ea01ac82a2682366d5e149bb
+captured_at: '2026-12-01T08:16:08.965386+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 一次性额度
+    amount: $50
+    unit: USD
+    reset_period: 一次性
+    details: 官方定价页：注册赠送 $50 免费额度，无需绑卡；用尽后需升级。以 assemblyai.com/pricing 为准。
+    details_en: 'AssemblyAI pricing: $50 free credits on signup, no card required.'
+  intro: AssemblyAI：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
+proposed:
+  free_quota:
+    amount: 50
+    unit: 美元
+    type: null
+    conditions:
+    - 面向 Startups 初创企业
+  intro: AssemblyAI语音AI平台为初创企业提供50美元免费API额度，支持语音转写与文本转语音等多种模型。
