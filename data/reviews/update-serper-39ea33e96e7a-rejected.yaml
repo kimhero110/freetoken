@@ -28,3 +28,8 @@ proposed:
     conditions:
     - 无需信用卡
   intro: Serper是高速低价Google搜索API，新用户可享2500次免费查询，无需信用卡，覆盖网页、图片、新闻等搜索类型。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:51:49.037410+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
