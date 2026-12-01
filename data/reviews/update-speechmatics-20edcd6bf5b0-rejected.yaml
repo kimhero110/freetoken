@@ -27,3 +27,8 @@ proposed:
     conditions:
     - 无需信用卡
   intro: Speechmatics提供多语言语音转文字API，企业级安全，支持55+语言。新用户注册即享100美元免费额度，无需信用卡，快速集成，助力产品上线。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:51:49.041777+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

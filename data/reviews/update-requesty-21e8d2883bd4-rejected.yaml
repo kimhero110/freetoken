@@ -30,3 +30,8 @@ proposed:
     - 可访问所有免费模型
     - 包含路由、缓存、回退、支出追踪与分析、EU数据驻留
   intro: Requesty提供免费API额度，每天200次请求，无需信用卡，畅享全部免费模型及路由缓存等核心功能。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:51:49.031878+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

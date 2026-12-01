@@ -29,3 +29,8 @@ proposed:
     - Starter 计划每月赠送 30 美元免费计算额度
     - Starter 计划每月包含 1 TiB 免费网络出站流量
   intro: Modal 提供按秒计费的 GPU/CPU 云平台，Starter 计划每月赠送 30 美元免费额度，适合 AI 推理、训练与沙箱任务。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:51:49.024904+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

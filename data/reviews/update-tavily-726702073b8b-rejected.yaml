@@ -28,3 +28,8 @@ proposed:
     - 每月赠送 1,000 API credits
     - 无需信用卡，额度按月重置
   intro: Tavily为AI智能体提供实时联网搜索、提取、爬取与检索API，每月免费1000次调用，无需信用卡，可快速接入Claude、Codex等智能体。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:51:49.046202+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
