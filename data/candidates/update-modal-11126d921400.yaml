@@ -1,0 +1,32 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: modal
+name: Modal
+source_url: https://modal.com/pricing
+source_hash: 11126d9214003e87233b5ae6d4b954f2b8cb34d8d7088d35f30f1d0fb9ab67d7
+platform_hash: 17b5b45a96f08e2aa2ef1a0abd53dce7e317f98a6aaec1496730debdb688eb13
+captured_at: '2026-12-01T09:35:56.023109+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 月度额度
+    amount: $30/月
+    unit: USD
+    reset_period: 每月
+    details: 官方称 Starter 工作区每月有免费算力配额（约 $30/月量级）；以 Modal Pricing / docs 为准，待人工复核精确条款。
+    details_en: Modal documents a free monthly compute allotment for workspaces (~$30/mo
+      class); confirm exact terms on Modal pricing.
+  intro: Modal：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
+proposed:
+  free_quota:
+    amount: 30
+    unit: 美元/月
+    type: 限时
+    conditions:
+    - Starter 套餐每月赠送 30 美元免费额度
+    - 可用于 GPU/CPU 计算和模型 API 用量
+    - 需注册 Modal 账户
+  intro: Modal 按秒计费提供 GPU/CPU 算力与模型 API，Starter 套餐每月赠送 30 美元免费额度，适合个人开发者。
