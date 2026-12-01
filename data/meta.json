@@ -39,6 +39,11 @@
         "15 2 * * *"
       ]
     },
+    "tier0-auto-promote.yml": {
+      "crons": [
+        "45 3 * * 2"
+      ]
+    },
     "update.yml": {
       "crons": [
         "30 17 * * *",
