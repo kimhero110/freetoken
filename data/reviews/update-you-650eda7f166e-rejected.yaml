@@ -27,3 +27,8 @@ proposed:
     type: null
     conditions: []
   intro: You.com提供AI搜索与推理API，支持实时网页搜索、多模型路由及高可用生产级基础设施。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T13:31:11.391570+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
