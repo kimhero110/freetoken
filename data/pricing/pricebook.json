@@ -1,7 +1,64 @@
 {
-  "version": "2026-09-06.1",
+  "version": "2026-12-01.1",
   "unit": "per_million_tokens",
   "records": [
+    {
+      "platform": "aliyun-bailian",
+      "model": "qwen-2.5-72b-instruct",
+      "revision": "Qwen2.5 72B Instruct",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.36",
+        "cached": null,
+        "output": "0.4"
+      },
+      "offpeak": {
+        "input": "0.36",
+        "cached": null,
+        "output": "0.4"
+      }
+    },
+    {
+      "platform": "aliyun-bailian",
+      "model": "qwen3-32b",
+      "revision": "Qwen: Qwen3 32B",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.08",
+        "cached": null,
+        "output": "0.28"
+      },
+      "offpeak": {
+        "input": "0.08",
+        "cached": null,
+        "output": "0.28"
+      }
+    },
+    {
+      "platform": "deepseek",
+      "model": "deepseek-chat",
+      "revision": "DeepSeek: DeepSeek V3",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.2574",
+        "cached": null,
+        "output": "1.0287"
+      },
+      "offpeak": {
+        "input": "0.2574",
+        "cached": null,
+        "output": "1.0287"
+      }
+    },
     {
       "platform": "deepseek",
       "model": "deepseek-v4-flash",
@@ -10,8 +67,16 @@
       "source": "https://api-docs.deepseek.com/quick_start/pricing/",
       "checked_at": "2026-09-06",
       "evidence": "documented",
-      "peak": { "input": "0.44", "cached": "0.014", "output": "1.32" },
-      "offpeak": { "input": "0.22", "cached": "0.007", "output": "0.66" }
+      "peak": {
+        "input": "0.44",
+        "cached": "0.014",
+        "output": "1.32"
+      },
+      "offpeak": {
+        "input": "0.22",
+        "cached": "0.007",
+        "output": "0.66"
+      }
     },
     {
       "platform": "deepseek",
@@ -21,8 +86,244 @@
       "source": "https://api-docs.deepseek.com/quick_start/pricing/",
       "checked_at": "2026-09-06",
       "evidence": "documented",
-      "peak": { "input": "1.32", "cached": "0.044", "output": "3.96" },
-      "offpeak": { "input": "0.66", "cached": "0.022", "output": "1.98" }
+      "peak": {
+        "input": "1.32",
+        "cached": "0.044",
+        "output": "3.96"
+      },
+      "offpeak": {
+        "input": "0.66",
+        "cached": "0.022",
+        "output": "1.98"
+      }
+    },
+    {
+      "platform": "google-ai-studio",
+      "model": "gemini-2.5-flash",
+      "revision": "Google: Gemini 2.5 Flash",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.3",
+        "cached": "0.03",
+        "output": "2.5"
+      },
+      "offpeak": {
+        "input": "0.3",
+        "cached": "0.03",
+        "output": "2.5"
+      }
+    },
+    {
+      "platform": "google-ai-studio",
+      "model": "gemini-2.5-pro",
+      "revision": "Google: Gemini 2.5 Pro",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "1.25",
+        "cached": "0.125",
+        "output": "10"
+      },
+      "offpeak": {
+        "input": "1.25",
+        "cached": "0.125",
+        "output": "10"
+      }
+    },
+    {
+      "platform": "meta-llama",
+      "model": "llama-3.3-70b-instruct",
+      "revision": "Meta: Llama 3.3 70B Instruct",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.59",
+        "cached": "0.295",
+        "output": "0.79"
+      },
+      "offpeak": {
+        "input": "0.59",
+        "cached": "0.295",
+        "output": "0.79"
+      }
+    },
+    {
+      "platform": "meta-llama",
+      "model": "llama-4-maverick",
+      "revision": "Meta: Llama 4 Maverick",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.35",
+        "cached": "0.17",
+        "output": "1"
+      },
+      "offpeak": {
+        "input": "0.35",
+        "cached": "0.17",
+        "output": "1"
+      }
+    },
+    {
+      "platform": "mistral-ai",
+      "model": "mistral-small-3.1-24b-instruct",
+      "revision": "Mistral: Mistral Small 3.1 24B",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.351",
+        "cached": null,
+        "output": "0.555"
+      },
+      "offpeak": {
+        "input": "0.351",
+        "cached": null,
+        "output": "0.555"
+      }
+    },
+    {
+      "platform": "openai",
+      "model": "gpt-4.1",
+      "revision": "OpenAI: GPT-4.1",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "2",
+        "cached": "0.5",
+        "output": "8"
+      },
+      "offpeak": {
+        "input": "2",
+        "cached": "0.5",
+        "output": "8"
+      }
+    },
+    {
+      "platform": "openai",
+      "model": "gpt-4.1-mini",
+      "revision": "OpenAI: GPT-4.1 Mini",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.4",
+        "cached": "0.1",
+        "output": "1.6"
+      },
+      "offpeak": {
+        "input": "0.4",
+        "cached": "0.1",
+        "output": "1.6"
+      }
+    },
+    {
+      "platform": "openai",
+      "model": "gpt-4o",
+      "revision": "OpenAI: GPT-4o",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "2.5",
+        "cached": "1.25",
+        "output": "10"
+      },
+      "offpeak": {
+        "input": "2.5",
+        "cached": "1.25",
+        "output": "10"
+      }
+    },
+    {
+      "platform": "openai",
+      "model": "gpt-4o-mini",
+      "revision": "OpenAI: GPT-4o-mini",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.15",
+        "cached": "0.075",
+        "output": "0.6"
+      },
+      "offpeak": {
+        "input": "0.15",
+        "cached": "0.075",
+        "output": "0.6"
+      }
+    },
+    {
+      "platform": "openai",
+      "model": "gpt-5",
+      "revision": "OpenAI: GPT-5",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "1.25",
+        "cached": "0.125",
+        "output": "10"
+      },
+      "offpeak": {
+        "input": "1.25",
+        "cached": "0.125",
+        "output": "10"
+      }
+    },
+    {
+      "platform": "openai",
+      "model": "gpt-5-mini",
+      "revision": "OpenAI: GPT-5 Mini",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.25",
+        "cached": "0.025",
+        "output": "2"
+      },
+      "offpeak": {
+        "input": "0.25",
+        "cached": "0.025",
+        "output": "2"
+      }
+    },
+    {
+      "platform": "zhipu-ai",
+      "model": "glm-4.5",
+      "revision": "Z.ai: GLM 4.5",
+      "currency": "USD",
+      "source": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-01",
+      "evidence": "documented",
+      "peak": {
+        "input": "0.6",
+        "cached": "0.11",
+        "output": "2.2"
+      },
+      "offpeak": {
+        "input": "0.6",
+        "cached": "0.11",
+        "output": "2.2"
+      }
     }
   ]
 }

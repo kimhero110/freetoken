@@ -73,5 +73,17 @@ class CostTests(unittest.TestCase):
     def test_linear_additivity(self):
         q=offer();a=estimate({'input':'33','cached':'2','output':'12'},q);b=estimate({'input':'66','cached':'4','output':'24'},q)
         self.assertEqual(Decimal(a['gross'])*2,Decimal(b['gross']))
+    def test_shared_golden_cost_cases(self):
+        import json
+        golden=json.loads((Path(__file__).resolve().parents[2]/'data'/'pricing'/'cost-golden-cases.json').read_text(encoding='utf-8'))
+        for c in golden['cases']:
+            q={'id':'golden','model':'demo','currency':'USD','rates':c['rates']}
+            res=estimate(c['usage'],q,credit=c['credit'])
+            if c['expected_gross'] is None:
+                self.assertIsNone(res['gross'],c['name'])
+                self.assertIsNone(res['total'],c['name'])
+            else:
+                self.assertEqual(Decimal(res['gross']),Decimal(c['expected_gross']),c['name'])
+                self.assertEqual(Decimal(res['total']),Decimal(c['expected_net']),c['name'])
 
 if __name__=='__main__':unittest.main()

@@ -209,10 +209,56 @@ def generate_sitemap(platforms, articles):
     print(f"[DATA] Sitemap generated: {len(lines)-2} URLs indexed -> sitemap.xml")
 
 
+def compile_meta(platforms, articles):
+    """Export an explicit machine-readable contract for downstream control planes."""
+    workflows_dir = ROOT / ".github" / "workflows"
+    cron_re = re.compile(r'^\s*-\s*cron:\s*[\'"]([^\'"]+)[\'"]', re.MULTILINE)
+    workflows = {}
+    if workflows_dir.exists():
+        for wf in sorted(workflows_dir.glob("*.yml")):
+            text = wf.read_text(encoding="utf-8")
+            crons = cron_re.findall(text)
+            workflows[wf.name] = {"crons": crons}
+
+    review_wf = workflows_dir / "review-candidate.yml"
+    review_supports_batch = False
+    if review_wf.is_file():
+        for line in review_wf.read_text(encoding="utf-8").splitlines():
+            if "CANDIDATE_ID" in line and "=~" in line and "," in line:
+                review_supports_batch = True
+                break
+
+    pricebook_path = DATA_DIR / "pricing" / "pricebook.json"
+    pricebook_meta = {"version": None, "records_count": 0}
+    if pricebook_path.is_file():
+        pb = json.loads(pricebook_path.read_text(encoding="utf-8"))
+        pricebook_meta = {
+            "version": pb.get("version"),
+            "records_count": len(pb.get("records") or []),
+        }
+
+    meta = {
+        "schema_version": 1,
+        "platforms_count": len(platforms),
+        "active_count": sum(1 for p in platforms if p.get("status") == "active"),
+        "unverified_count": sum(1 for p in platforms if p.get("status") == "unverified"),
+        "articles_count": len(articles),
+        "review_supports_batch": review_supports_batch,
+        "pricebook": pricebook_meta,
+        "workflows": workflows,
+    }
+    (DATA_DIR / "meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"[DATA] Contract metadata generated -> data/meta.json ({len(workflows)} workflows)")
+    return meta
+
+
 def main():
     platforms = compile_platforms()
     articles = compile_articles()
     generate_sitemap(platforms, articles)
+    compile_meta(platforms, articles)
     print("[SUCCESS] All pure data compilation complete!")
 
 

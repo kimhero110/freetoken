@@ -49,3 +49,13 @@ test('pricebook validates evidence, decimals, dates and unique identity', () => 
   }
   assert.throws(() => validatePricebook({ ...book, records: [book.records[0], book.records[0]] }));
 });
+
+test('shared cross-language golden cost cases match JS engine', () => {
+  const golden = JSON.parse(readFileSync(new URL('../../data/pricing/cost-golden-cases.json', import.meta.url)));
+  const normalize = (scaled) => scaled === null ? null : formatMoney(scaled).replace(/(\.\d*?[1-9])0+$|\.0+$/, '$1');
+  for (const c of golden.cases) {
+    const res = estimate({ ...c.usage, rates: c.rates, credit: c.credit });
+    assert.equal(normalize(res.gross), c.expected_gross, `${c.name} gross`);
+    assert.equal(normalize(res.net), c.expected_net, `${c.name} net`);
+  }
+});
