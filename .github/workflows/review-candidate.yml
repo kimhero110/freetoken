@@ -35,7 +35,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: freetoken-main-writer
+  group: freetoken-review-writer
   cancel-in-progress: false
 
 jobs:

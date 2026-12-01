@@ -702,15 +702,104 @@ def reject_many(candidate_ids: str):
     return not failed
 
 
+def _is_null_wipe_update(data: dict) -> bool:
+    """Return True when an update candidate wipes a real canonical free_quota to all nulls."""
+    if data.get("candidate_type") != "platform_update":
+        return False
+    slug = data.get("platform_slug")
+    if not slug or not SLUG_RE.fullmatch(str(slug)):
+        return False
+    proposed = data.get("proposed")
+    proposed_quota = proposed.get("free_quota") if isinstance(proposed, dict) else None
+    if not isinstance(proposed_quota, dict):
+        return False
+    if not {"amount", "unit", "type"}.issubset(proposed_quota):
+        return False
+    if any(proposed_quota.get(field) is not None for field in ("amount", "unit", "type")):
+        return False
+    platform_path = PLATFORMS_DIR / f"{slug}.yaml"
+    if not platform_path.is_file():
+        return False
+    entry = _load_mapping(platform_path)
+    current_quota = entry.get("free_quota")
+    return (
+        isinstance(current_quota, dict)
+        and current_quota.get("amount") is not None
+        and current_quota.get("amount") != NO_FREE_QUOTA_AMOUNT
+    )
+
+
+def prune_superseded_candidates(dry_run: bool = False) -> dict:
+    """Remove older superseded duplicates and destructive null-wipe update candidates."""
+    update_groups: dict[tuple[str, str], list[tuple[tuple[str, str], Path]]] = {}
+    probe_groups: dict[tuple[str, str, str], list[tuple[tuple[str, str], Path]]] = {}
+    null_wipes: list[Path] = []
+    superseded: list[Path] = []
+
+    for path in sorted(CANDIDATES_DIR.glob("*.yaml")):
+        data = _load_mapping(path)
+        ctype = data.get("candidate_type")
+        if ctype == "platform_update" and data.get("status") == "pending_review":
+            if _is_null_wipe_update(data):
+                null_wipes.append(path)
+                continue
+            key = (str(data.get("platform_slug") or ""), str(data.get("source_url") or ""))
+            rank = (str(data.get("captured_at") or ""), path.name)
+            update_groups.setdefault(key, []).append((rank, path))
+        elif ctype == "capability_probe":
+            key = (
+                str(data.get("platform_slug") or ""),
+                str(data.get("operation_id") or ""),
+                str(data.get("tool") or ""),
+            )
+            rank = (str(data.get("checked_at") or ""), path.name)
+            probe_groups.setdefault(key, []).append((rank, path))
+
+    for items in update_groups.values():
+        if len(items) > 1:
+            items.sort(key=lambda pair: pair[0], reverse=True)
+            superseded.extend(path for _, path in items[1:])
+
+    for items in probe_groups.values():
+        if len(items) > 1:
+            items.sort(key=lambda pair: pair[0], reverse=True)
+            superseded.extend(path for _, path in items[1:])
+
+    to_remove = sorted(set(null_wipes + superseded))
+    if not dry_run:
+        with _approval_lock():
+            for path in to_remove:
+                if path.exists():
+                    path.unlink()
+
+    remaining = len(list(CANDIDATES_DIR.glob("*.yaml"))) + len(list(CANDIDATES_DIR.glob("*.json")))
+    prefix = "[DRY-RUN]" if dry_run else "[OK]"
+    print(
+        f"{prefix} 清理重复过期候选 {len(superseded)} 条、空值抹除噪声 {len(null_wipes)} 条，"
+        f"共移除 {len(to_remove)} 条，当前剩余待审 {remaining} 条。"
+    )
+    return {
+        "superseded": [p.name for p in superseded],
+        "null_wipes": [p.name for p in null_wipes],
+        "removed": [p.name for p in to_remove],
+        "remaining": remaining,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description="FreeToken 候选平台审核与决策终端")
     parser.add_argument("--list", action="store_true", help="列出所有待审候选平台")
     parser.add_argument("--approve", type=str, help="批准候选文件 ID（不含扩展名）")
     parser.add_argument("--reject", type=str, help="拒绝候选，可用逗号分隔一次拒绝多条")
+    parser.add_argument("--prune-superseded", action="store_true", help="清理同来源过期重复候选与空值抹除噪声")
+    parser.add_argument("--dry-run", action="store_true", help="仅预览清理结果，不删除文件")
     args = parser.parse_args()
 
     if args.list:
         list_candidates()
+        return 0
+    elif args.prune_superseded:
+        prune_superseded_candidates(dry_run=args.dry_run)
         return 0
     elif args.approve:
         if "," in args.approve:

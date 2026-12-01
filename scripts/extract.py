@@ -279,6 +279,46 @@ def build_update_candidate(entry: dict, slug: str, source_url: str, source_hash:
     }
 
 
+def is_null_wipe_of_real_quota(entry: dict, proposed: dict) -> bool:
+    """Whether a proposed extraction would wipe a real non-null free_quota to all nulls."""
+    proposed_quota = proposed.get("free_quota") if isinstance(proposed, dict) else None
+    null_fields = {"amount", "unit", "type"}
+    if not isinstance(proposed_quota, dict) or not null_fields.issubset(proposed_quota) or any(
+        proposed_quota.get(field) is not None for field in ("amount", "unit", "type")
+    ):
+        return False
+    current_quota = entry.get("free_quota")
+    return (
+        isinstance(current_quota, dict)
+        and current_quota.get("amount") is not None
+        and current_quota.get("amount") != "无免费额度"
+    )
+
+
+def supersede_pending_updates(slug: str, source_url: str, keep: Path) -> list[Path]:
+    """Remove older pending update candidates for the same (slug, source_url)."""
+    removed: list[Path] = []
+    if not CANDIDATES_DIR.exists():
+        return removed
+    for path in sorted(CANDIDATES_DIR.glob(f"update-{slug}-*.yaml")):
+        if path.resolve() == keep.resolve():
+            continue
+        try:
+            existing = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if (
+            isinstance(existing, dict)
+            and existing.get("candidate_type") == "platform_update"
+            and existing.get("status") == "pending_review"
+            and existing.get("platform_slug") == slug
+            and existing.get("source_url") == source_url
+        ):
+            path.unlink()
+            removed.append(path)
+    return removed
+
+
 def write_update_candidate(
     slug: str,
     source_url: str,
@@ -297,6 +337,7 @@ def write_update_candidate(
     output.write_text(
         yaml.safe_dump(proposal, allow_unicode=True, sort_keys=False), encoding="utf-8"
     )
+    supersede_pending_updates(slug, source_url, output)
     print(f"  [待人工审核] {output}")
     return output
 
@@ -308,19 +349,7 @@ def rejected_null_wipe_of_real_quota(review: dict | None, entry: dict, source_ha
     review_meta = review.get("review")
     if not isinstance(review_meta, dict) or review_meta.get("decision") != "rejected":
         return False
-    proposed = review.get("proposed")
-    proposed_quota = proposed.get("free_quota") if isinstance(proposed, dict) else None
-    null_fields = {"amount", "unit", "type"}
-    if not isinstance(proposed_quota, dict) or not null_fields.issubset(proposed_quota) or any(
-        proposed_quota.get(field) is not None for field in ("amount", "unit", "type")
-    ):
-        return False
-    current_quota = entry.get("free_quota")
-    return (
-        isinstance(current_quota, dict)
-        and current_quota.get("amount") is not None
-        and current_quota.get("amount") != "无免费额度"
-    )
+    return is_null_wipe_of_real_quota(entry, review.get("proposed"))
 
 
 def write_keep_current_candidate(entry: dict, slug: str, source_url: str, source_hash: str) -> Path:
@@ -343,6 +372,7 @@ def write_keep_current_candidate(entry: dict, slug: str, source_url: str, source
     output.write_text(
         yaml.safe_dump(proposal, allow_unicode=True, sort_keys=False), encoding="utf-8"
     )
+    supersede_pending_updates(slug, source_url, output)
     print(f"  [待人工审核] {output}")
     return output
 
@@ -520,6 +550,9 @@ def main() -> int:
                         raise
                     newest_path = max(waiting, key=lambda pair: pair[1].get("captured_at", ""))[0]
                     observation.update(status="pending_review", superseded_by=newest_path.stem)
+                    continue
+                if is_null_wipe_of_real_quota(entry, result):
+                    observation["status"] = "skipped_null_wipe"
                     continue
                 # Public candidates do not need raw source excerpts to verify hashes.
                 write_update_candidate(slug, url, source_hash, "", result, provider)

@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "build": "npm --prefix site run build",
-    "test": "python -m unittest discover -s tests -v && npm --prefix site test"
+    "test": "python -m unittest discover -s tests -v && python -m unittest discover -s studio/tests -v && npm --prefix site test"
   }
 }
