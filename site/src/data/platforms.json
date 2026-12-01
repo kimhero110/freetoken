@@ -112,7 +112,7 @@
     },
     "verification": "阿里云实名",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-01",
     "tags": [
       "限时",
       "大厂基座",
@@ -172,9 +172,12 @@
     "evidence": [
       {
         "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-        "checked_at": "2026-10-26"
+        "checked_at": "2026-12-01",
+        "source_hash": "bb21c293041f86d95cf892f159f13269d000426f6f07fd20df980f63495694dc",
+        "captured_at": "2026-11-24T03:26:11.501478+00:00"
       }
-    ]
+    ],
+    "last_checked": "2026-12-01"
   },
   {
     "schema_version": 2,
@@ -332,7 +335,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-01",
     "tags": [
       "雷达新源",
       "待人工复核",
@@ -369,16 +372,16 @@
     "evidence": [
       {
         "url": "https://www.atlascloud.ai/docs",
-        "checked_at": "2026-10-26",
-        "source_hash": "937643f4c30587e393d163b7733263899ea3a24fc4412d32853cc2f648f13f87",
-        "captured_at": "2026-10-26T07:57:10.534963+00:00"
+        "checked_at": "2026-12-01",
+        "source_hash": "97a3f3d948a138c6fae0e8189bb263af131e4890166c9537cc1e309c8a6e49d2",
+        "captured_at": "2026-11-25T01:31:34.734815+00:00"
       },
       {
         "url": "https://api.atlascloud.ai/v1/models",
         "checked_at": "2026-09-23"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-12-01"
   },
   {
     "schema_version": 2,
@@ -496,7 +499,7 @@
     },
     "verification": "百度账号",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-01",
     "tags": [
       "永久",
       "大厂基座",
@@ -556,9 +559,12 @@
     "evidence": [
       {
         "url": "https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html",
-        "checked_at": "2026-10-26"
+        "checked_at": "2026-12-01",
+        "source_hash": "0f80b3320e40aa6f5f321397dc409705fa091aab81109ebfca9fa81d65fa6ab5",
+        "captured_at": "2026-11-24T03:26:36.710521+00:00"
       }
-    ]
+    ],
+    "last_checked": "2026-12-01"
   },
   {
     "schema_version": 2,
@@ -1908,7 +1914,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-01",
     "tags": [
       "雷达新源",
       "待人工复核",
@@ -1945,17 +1951,22 @@
     "evidence": [
       {
         "url": "https://gladia.io",
-        "checked_at": "2026-10-26"
+        "checked_at": "2026-12-01",
+        "source_hash": "c85280eb284023cb6b2a873b7fe326abf18b1283db4953683607f88478acf65d",
+        "captured_at": "2026-11-25T01:32:13.919027+00:00"
       },
       {
         "url": "https://gladia.io/pricing",
-        "checked_at": "2026-10-26"
+        "checked_at": "2026-12-01",
+        "source_hash": "a76a037dd355cccbe5b98af416b0aba5424ab55a7db1e3bacfd9c211bb27655f",
+        "captured_at": "2026-11-25T01:32:25.817505+00:00"
       },
       {
         "url": "https://api.gladia.io/v1/models",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "last_checked": "2026-12-01"
   },
   {
     "schema_version": 2,
@@ -4066,7 +4077,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-01",
     "tags": [
       "雷达新源",
       "待人工复核"
@@ -4106,9 +4117,12 @@
       },
       {
         "url": "https://requesty.ai/pricing",
-        "checked_at": "2026-10-26"
+        "checked_at": "2026-12-01",
+        "source_hash": "21e8d2883bd4f1a076feba5a344dcd9e5c9dcc14385d90a0121894f0e214784d",
+        "captured_at": "2026-11-24T04:58:54.678337+00:00"
       }
-    ]
+    ],
+    "last_checked": "2026-12-01"
   },
   {
     "schema_version": 2,
@@ -4843,7 +4857,7 @@
     },
     "verification": "GitHub / Google",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-01",
     "tags": [
       "每日",
       "每月",
@@ -4904,9 +4918,12 @@
     "evidence": [
       {
         "url": "https://docs.tavily.com/",
-        "checked_at": "2026-10-26"
+        "checked_at": "2026-12-01",
+        "source_hash": "726702073b8b573917e8b4dfacad0446722119464856afa4c9dac6294a66400d",
+        "captured_at": "2026-11-25T03:44:19.951162+00:00"
       }
-    ]
+    ],
+    "last_checked": "2026-12-01"
   },
   {
     "schema_version": 2,
@@ -5609,7 +5626,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-01",
     "tags": [
       "雷达新源",
       "待人工复核",
@@ -5646,16 +5663,16 @@
     "evidence": [
       {
         "url": "https://you.com",
-        "checked_at": "2026-10-26",
-        "source_hash": "7bdf17d6c27a17bd8275591fd8c26330a76ea70c77c85bff373acbe199c9d6a5",
-        "captured_at": "2026-10-26T07:49:03.481150+00:00"
+        "checked_at": "2026-12-01",
+        "source_hash": "2f441fedd9cd0f9377f573df59a0bfd63c099e56c55cf0012dacf256b55b3894",
+        "captured_at": "2026-11-27T01:08:41.638524+00:00"
       },
       {
         "url": "https://api.you.com/v1/models",
         "checked_at": "2026-09-23"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-12-01"
   },
   {
     "schema_version": 2,

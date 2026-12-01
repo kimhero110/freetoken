@@ -15,10 +15,11 @@ free_quota:
   unit: Requests / 天 (免费模型)
   reset_period: 每日刷新
   details: 每日免费提供 200 次请求额度，可免费调用平台支持的所有免费模型，无需绑定信用卡。
-  details_en: Start free with 200 requests a day on all free models, no credit card required.
+  details_en: Start free with 200 requests a day on all free models, no credit card
+    required.
 verification: 邮箱/GitHub
 status: active
-last_verified: '2026-10-26'
+last_verified: '2026-12-01'
 tags:
 - 雷达新源
 - 待人工复核
@@ -48,4 +49,7 @@ evidence:
 - url: https://requesty.ai
   checked_at: '2026-10-26'
 - url: https://requesty.ai/pricing
-  checked_at: '2026-10-26'
+  checked_at: '2026-12-01'
+  source_hash: 21e8d2883bd4f1a076feba5a344dcd9e5c9dcc14385d90a0121894f0e214784d
+  captured_at: '2026-11-24T04:58:54.678337+00:00'
+last_checked: '2026-12-01'

@@ -4,8 +4,8 @@ name: 阿里云百炼 (DashScope)
 name_en: Alibaba Cloud Bailian
 category: 大厂云服务
 intro: 阿里云官方大模型服务平台，聚合通义千问全系列开源与商业化模型，每个模型均提供独立的百万免费额度包。
-intro_en: Alibaba Cloud enterprise platform offering Qwen 2.5, Qwen-Max, and Wanx multimodal models with
-  free credits.
+intro_en: Alibaba Cloud enterprise platform offering Qwen 2.5, Qwen-Max, and Wanx
+  multimodal models with free credits.
 website: https://bailian.console.aliyun.com/
 doc_url: https://help.aliyun.com/zh/model-studio/new-free-quota
 api_base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
@@ -19,10 +19,11 @@ free_quota:
   unit: Tokens (90天有效)
   reset_period: 一次性
   details: 每个模型均有独立的免费额度（通常为 100 万 Token），有效期为 90 天。
-  details_en: Independent free quota for each model (typically 1,000,000 tokens), valid for 90 days.
+  details_en: Independent free quota for each model (typically 1,000,000 tokens),
+    valid for 90 days.
 verification: 阿里云实名
 status: active
-last_verified: '2026-10-26'
+last_verified: '2026-12-01'
 tags:
 - 限时
 - 大厂基座
@@ -68,4 +69,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://help.aliyun.com/zh/model-studio/new-free-quota
-  checked_at: '2026-10-26'
+  checked_at: '2026-12-01'
+  source_hash: bb21c293041f86d95cf892f159f13269d000426f6f07fd20df980f63495694dc
+  captured_at: '2026-11-24T03:26:11.501478+00:00'
+last_checked: '2026-12-01'

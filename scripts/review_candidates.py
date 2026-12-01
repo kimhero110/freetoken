@@ -517,6 +517,43 @@ def _rebase_sibling_probe_candidates(
     return backups
 
 
+def _rebase_sibling_update_candidates(
+    final_slug: str,
+    old_platform_hash: str,
+    updated_platform: dict,
+    *,
+    exclude: Path | None = None,
+) -> dict[Path, bytes]:
+    """Keep sibling pending platform_update candidates reviewable when only verification metadata advances."""
+    new_platform_hash = _platform_hash(updated_platform)
+    if new_platform_hash == old_platform_hash or not CANDIDATES_DIR.exists():
+        return {}
+    backups: dict[Path, bytes] = {}
+    exclude_resolved = exclude.resolve() if exclude is not None else None
+    for sibling in sorted(CANDIDATES_DIR.glob("*.yaml")):
+        if exclude_resolved is not None and sibling.resolve() == exclude_resolved:
+            continue
+        try:
+            sibling_data = yaml.safe_load(sibling.read_text(encoding="utf-8"))
+        except (OSError, yaml.YAMLError):
+            continue
+        if not isinstance(sibling_data, dict) or "review" in sibling_data:
+            continue
+        if sibling_data.get("candidate_type") != "platform_update":
+            continue
+        if sibling_data.get("platform_slug") != final_slug:
+            continue
+        if sibling_data.get("platform_hash") != old_platform_hash:
+            continue
+        current = sibling_data.get("current")
+        if not isinstance(current, dict) or any(updated_platform.get(k) != v for k, v in current.items()):
+            continue
+        backups[sibling] = sibling.read_bytes()
+        sibling_data["platform_hash"] = new_platform_hash
+        _persist_candidate_data(sibling, sibling_data)
+    return backups
+
+
 def approve_candidate(candidate_id: str):
     with _approval_lock():
         return _approve_candidate_locked(candidate_id)
@@ -584,6 +621,11 @@ def _approve_candidate_locked(candidate_id: str):
         else:
             if dest_backup is not None:
                 raise ValueError(f"正式平台已存在，拒绝覆盖: {final_slug}")
+            if proposed.get("status") != "unverified":
+                today = date.today().isoformat()
+                proposed["last_checked"] = today
+                if not proposed.get("last_verified"):
+                    proposed["last_verified"] = today
             errors = validate_platform(proposed, final_slug)
             if errors:
                 raise ValueError("; ".join(errors))
@@ -641,7 +683,74 @@ def _record_reviewed_source_hash(data: dict) -> None:
     )
 
 
+_DEFER_REJECT_COMPILE = False
+_REJECT_NEEDS_COMPILE = False
+
+
+def _refresh_verified_on_update_reject(data: dict, *, exclude: Path | None = None) -> bool:
+    """When a human rejects a platform_update on an already-verified platform,
+    the existing canonical record has been re-verified as still accurate.
+    Refresh its last_verified/last_checked dates and rebase sibling pending
+    candidates so their platform_hash stays valid. Never promote unverified
+    platforms to verified on rejection.
+    """
+    if data.get("candidate_type") != "platform_update":
+        return False
+    slug = data.get("platform_slug")
+    if not isinstance(slug, str) or not SLUG_RE.fullmatch(slug):
+        return False
+    source_url = data.get("source_url")
+    if not isinstance(source_url, str) or not source_url.startswith("https://"):
+        return False
+    dest_yaml = PLATFORMS_DIR / f"{slug}.yaml"
+    if not dest_yaml.exists():
+        return False
+    platform = yaml.safe_load(dest_yaml.read_text(encoding="utf-8")) or {}
+    if not isinstance(platform, dict):
+        return False
+    if platform.get("status") == "unverified" or not platform.get("last_verified"):
+        return False
+    authorized_sources = set(platform.get("source_urls", [])) | {
+        item.get("url") for item in platform.get("evidence", []) if isinstance(item, dict)
+    }
+    if source_url not in authorized_sources:
+        return False
+
+    old_platform_hash = _platform_hash(platform)
+    today = date.today().isoformat()
+    platform["last_checked"] = today
+    platform["last_verified"] = today
+    source_hash = data.get("source_hash")
+    for evidence in platform.get("evidence", []):
+        if isinstance(evidence, dict) and evidence.get("url") == source_url:
+            evidence["checked_at"] = today
+            if isinstance(source_hash, str) and re.fullmatch(r"[a-f0-9]{64}", source_hash):
+                evidence["source_hash"] = source_hash
+            if data.get("captured_at"):
+                evidence["captured_at"] = data.get("captured_at")
+
+    if _platform_hash(platform) == old_platform_hash:
+        return False
+    if validate_platform(platform, slug):
+        return False
+
+    dest_yaml.write_text(
+        yaml.safe_dump(platform, allow_unicode=True, sort_keys=False), encoding="utf-8"
+    )
+    if exclude is not None:
+        _rebase_sibling_probe_candidates(slug, old_platform_hash, platform, exclude=exclude)
+    _rebase_sibling_update_candidates(slug, old_platform_hash, platform, exclude=exclude)
+    return True
+
+
+def _run_compile_data() -> None:
+    print("[DATA] 重新生成聚合数据 (compile_data.py)...")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "compile_data.py")], check=True)
+
+
 def reject_candidate(candidate_id: str):
+    global _REJECT_NEEDS_COMPILE
+    refreshed = False
     with _approval_lock():
         target_file = _candidate_file(candidate_id)
         if not target_file:
@@ -670,7 +779,13 @@ def reject_candidate(candidate_id: str):
         if outcome == "already_rejected":
             print(f"[SKIP] 拒绝记录已存在，已移除重复候选: {target_file.name}")
         else:
+            refreshed = _refresh_verified_on_update_reject(data, exclude=target_file)
             print(f"[OK] 已拒绝并归档候选源: {target_file.name}")
+        if refreshed:
+            if _DEFER_REJECT_COMPILE:
+                _REJECT_NEEDS_COMPILE = True
+            else:
+                _run_compile_data()
         return True
 
 
@@ -682,6 +797,7 @@ def reject_many(candidate_ids: str):
 
     只有拒绝支持批量。批准会改动正式数据并触发构建与发布，一次一条，人才看得住。
     """
+    global _DEFER_REJECT_COMPILE, _REJECT_NEEDS_COMPILE
     ids, seen = [], set()
     for raw in candidate_ids.split(","):
         item = raw.strip()
@@ -692,9 +808,18 @@ def reject_many(candidate_ids: str):
         print("[ERROR] 没有给出候选 ID")
         return False
     failed = []
-    for item in ids:
-        if not reject_candidate(item):
-            failed.append(item)
+    prev_defer = _DEFER_REJECT_COMPILE
+    _DEFER_REJECT_COMPILE = True
+    _REJECT_NEEDS_COMPILE = False
+    try:
+        for item in ids:
+            if not reject_candidate(item):
+                failed.append(item)
+        if _REJECT_NEEDS_COMPILE:
+            _run_compile_data()
+    finally:
+        _DEFER_REJECT_COMPILE = prev_defer
+        _REJECT_NEEDS_COMPILE = False
     print(f"[OK] 已拒绝 {len(ids)-len(failed)}/{len(ids)} 条")
     if failed:
         # 逐条报告而不是中途停下：前面已经归档的不会因为后面一条打错而回滚。

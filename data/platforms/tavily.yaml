@@ -4,7 +4,8 @@ name: Tavily AI (AI 搜索专用引擎)
 name_en: Tavily AI
 category: 搜索与工具
 intro: 专为 AI Agent 与 RAG 设计的实时搜索引擎，每月免费提供 1000 次高质量结构化搜索调用！
-intro_en: Search engine optimized for AI agents & LLMs. 1,000 free search API calls every month.
+intro_en: Search engine optimized for AI agents & LLMs. 1,000 free search API calls
+  every month.
 website: https://tavily.com/
 doc_url: https://docs.tavily.com/
 api_base_url: https://api.tavily.com
@@ -21,7 +22,7 @@ free_quota:
   details_en: 1,000 free monthly search credits with real-time web context.
 verification: GitHub / Google
 status: active
-last_verified: '2026-10-26'
+last_verified: '2026-12-01'
 tags:
 - 每日
 - 每月
@@ -68,4 +69,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://docs.tavily.com/
-  checked_at: '2026-10-26'
+  checked_at: '2026-12-01'
+  source_hash: 726702073b8b573917e8b4dfacad0446722119464856afa4c9dac6294a66400d
+  captured_at: '2026-11-25T03:44:19.951162+00:00'
+last_checked: '2026-12-01'
