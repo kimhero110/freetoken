@@ -51,6 +51,14 @@ const totalCount = platforms.length;
         const isMultimodal = p.category === '多模态/工具' || p.category === '多模态' || p.slug === 'pollinations';
         const isWeb3 = p.category === '区块链水龙头' || p.slug === 'sepolia-faucet';
 
+        const primaryBadge = isDaily
+          ? { cls: 'badge-daily', label: isEn ? 'Daily' : '每日刷新' }
+          : isPermanent
+            ? { cls: 'badge-permanent', label: isEn ? 'Perpetual' : '永久免费层' }
+            : isLimited
+              ? { cls: 'badge-limited', label: isEn ? 'Limited' : '体验金' }
+              : null;
+
         const platformHref = isEn ? `/en/platform/${p.slug}/` : `/platform/${p.slug}/`;
 
         return (
@@ -69,10 +77,10 @@ const totalCount = platforms.length;
             <div class="card-main-content">
               <div class="card-meta-top">
                 <span class="card-category">{p.category}</span>
-                {isLimited && <span class="badge-tag badge-limited">{isEn ? 'Limited' : '限时'}</span>}
-                {isDaily && <span class="badge-tag badge-daily">{isEn ? 'Daily' : '每日'}</span>}
-                {isPermanent && <span class="badge-tag badge-permanent">{isEn ? 'Perpetual' : '永久'}</span>}
-                {isDomestic && <span class="badge-tag badge-domestic">{isEn ? 'Direct' : '国产'}</span>}
+                <div class="card-badges">
+                  {primaryBadge && <span class={`badge-tag ${primaryBadge.cls}`}>{primaryBadge.label}</span>}
+                  {isDomestic && <span class="badge-tag badge-domestic">{isEn ? 'Direct' : '国产直连'}</span>}
+                </div>
               </div>
 
               <h3 class="card-title">
@@ -97,9 +105,9 @@ const totalCount = platforms.length;
             </div>
 
             <div class="card-footer-action">
-              <span class="verified-date">{p.last_verified ? `${p.last_verified} ${isEn ? 'reviewed' : '审核核验'}` : (isEn ? 'Not verified' : '尚未核验')}</span>
+              <span class="verified-date">{p.last_verified ? `${p.last_verified} ${isEn ? 'reviewed' : '核验'}` : (isEn ? 'Not verified' : '待核验')}</span>
               <SourceVerification slug={p.slug} lang={lang} />
-              <span class="card-arrow-link">{isEn ? 'View Guide →' : '配置指引 →'}</span>
+              <span class="card-arrow-link">{isEn ? 'Guide →' : '接入代码 →'}</span>
             </div>
           </a>
         );
@@ -130,7 +138,7 @@ const totalCount = platforms.length;
 
 <style>
   .section-wrap {
-    padding: 44px 0;
+    padding: 28px 0 48px;
   }
   .section-bg {
     background: var(--bg-subtle);
@@ -138,18 +146,18 @@ const totalCount = platforms.length;
     border-bottom: 1px solid var(--card-border);
   }
   .section-head {
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
   .section-eyebrow {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.8px;
-    color: var(--accent);
+    color: var(--text-light);
     text-transform: uppercase;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .section-title {
-    font-size: clamp(20px, 3vw, 26px);
+    font-size: clamp(19px, 2.6vw, 24px);
     font-weight: 800;
     color: var(--text);
     letter-spacing: -0.4px;
@@ -158,7 +166,7 @@ const totalCount = platforms.length;
   /* Filter Tab 移动端滑动手势与渐变 */
   .filter-pills-wrap {
     position: relative;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
   .filter-pills {
     display: flex;
@@ -185,10 +193,10 @@ const totalCount = platforms.length;
     background: #ffffff;
     border: 1px solid var(--card-border);
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     padding: 6px 14px;
-    border-radius: 6px;
+    border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.15s ease;
@@ -203,11 +211,11 @@ const totalCount = platforms.length;
     border-color: var(--text);
   }
 
-  /* 40 平台网格：自适应 1~3 列 */
+  /* 平台网格：自适应 1~3 列 */
   .editorial-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 20px;
+    gap: 18px;
   }
   @media (max-width: 640px) {
     .editorial-grid {
@@ -219,61 +227,68 @@ const totalCount = platforms.length;
     background: #ffffff;
     border: 1px solid var(--card-border);
     border-radius: 10px;
-    padding: 22px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 1px 4px rgba(26, 26, 25, 0.02);
   }
   .editorial-card:hover {
     transform: translateY(-2px);
     border-color: var(--text);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    box-shadow: 0 8px 22px rgba(26, 26, 25, 0.06);
   }
 
   .card-meta-top {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
     margin-bottom: 10px;
+  }
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
   .card-category {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-light);
-    text-transform: uppercase;
   }
   .badge-tag {
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 1.5px 6px;
-    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
   }
   .badge-limited {
-    color: #b45309;
-    background: #fef3c7;
+    color: #92400e;
+    background: #fffbeb;
     border: 1px solid #fde68a;
   }
   .badge-daily {
-    color: #047857;
-    background: #d1fae5;
+    color: #065f46;
+    background: #ecfdf5;
     border: 1px solid #a7f3d0;
   }
   .badge-permanent {
-    color: #1d4ed8;
-    background: #dbeafe;
-    border: 1px solid #bfdbfe;
+    color: #065f46;
+    background: #ecfdf5;
+    border: 1px solid #d1fae5;
   }
   .badge-domestic {
-    color: #b91c1c;
-    background: #fee2e2;
-    border: 1px solid #fecaca;
+    color: #1e40af;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
   }
 
   .card-title {
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 800;
     color: var(--text);
     line-height: 1.35;
@@ -289,34 +304,36 @@ const totalCount = platforms.length;
   }
 
   .card-quota-box {
-    background: var(--bg-subtle);
-    border: 1px solid var(--card-border);
-    border-radius: 6px;
-    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid #efede8;
+    border-radius: 8px;
+    padding: 11px 13px;
     margin-bottom: 14px;
   }
   .quota-amount {
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 800;
     color: var(--text);
-    margin-bottom: 2px;
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+    margin-bottom: 3px;
   }
   .quota-unit {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--text-muted);
     margin-left: 4px;
   }
   .quota-type-tag {
-    font-size: 11px;
-    color: var(--text-light);
+    font-size: 11.5px;
+    color: var(--text-muted);
   }
 
   .card-intro {
     font-size: 13px;
     color: var(--text-muted);
     line-height: 1.6;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -324,8 +341,8 @@ const totalCount = platforms.length;
   }
 
   .card-footer-action {
-    border-top: 1px solid var(--card-border);
-    padding-top: 12px;
+    border-top: 1px solid #f0eee9;
+    padding-top: 11px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -337,8 +354,8 @@ const totalCount = platforms.length;
     font-family: var(--font-mono);
   }
   .card-arrow-link {
-    font-weight: 700;
-    color: var(--accent);
+    font-weight: 600;
+    color: var(--text);
   }
 
   .card-submit-new {
