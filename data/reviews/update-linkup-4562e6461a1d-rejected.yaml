@@ -26,3 +26,8 @@ proposed:
     type: 永久
     conditions: []
   intro: Linkup提供免费API额度，新用户可免费运行4000次查询，按量付费模式灵活透明，适用于AI搜索与企业级应用。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.457530+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

@@ -31,3 +31,8 @@ proposed:
     - Starter 免费计划
     - 每月赠送 10 美元额度，注册额外送 10 美元奖励
   intro: Exa API 提供免费额度：Starter 计划每月送 10 美元积分，注册再送 10 美元，无需绑卡即可体验搜索与内容 API。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.444372+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

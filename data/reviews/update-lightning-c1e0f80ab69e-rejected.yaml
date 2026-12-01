@@ -28,3 +28,8 @@ proposed:
     type: 限时
     conditions: []
   intro: Lightning AI 提供50小时免费GPU算力，支持按需GPU、集群与AI工具，帮助开发者快速构建训练专属模型。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.453340+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

@@ -29,3 +29,8 @@ proposed:
     - 无需信用卡
     - 额度不过期
   intro: Deepgram提供$200免费语音AI API额度，无需信用卡，支持语音转文字与文字转语音，用后按量付费。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-01T08:50:24.439395+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
