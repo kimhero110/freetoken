@@ -12,7 +12,8 @@ const { article, relatedArticles = [], lang = 'zh' } = Astro.props;
 const isEn = lang === 'en';
 const totalCount = platforms.length;
 
-const { html: htmlContent, toc } = renderSafeMarkdown(article.content_md);
+const rawMarkdown = isEn && article.content_en ? article.content_en : article.content_md;
+const { html: htmlContent, toc } = renderSafeMarkdown(rawMarkdown);
 ---
 
 <article class="article-detail-page">

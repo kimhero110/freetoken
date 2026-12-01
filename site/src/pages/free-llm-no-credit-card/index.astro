@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlatformCollectionView from '../../components/PlatformCollectionView.astro';
+import platforms from '../../data/platforms.json';
+import { buildCollectionJsonLd, filterNoCreditCardPlatforms } from '../../lib/seo.mjs';
+
+const items = filterNoCreditCardPlatforms(platforms);
+const title = '免信用卡免费大模型 API 平台汇总';
+const description = `精选 ${items.length} 家无需绑定信用卡即可申领的免费 LLM API 平台，含免费额度、限流参数与安全接入代码示例。`;
+const url = '/free-llm-no-credit-card/';
+const jsonLd = buildCollectionJsonLd({
+  title,
+  description,
+  url,
+  platforms: items,
+  breadcrumbs: [
+    { name: '首页', url: '/' },
+    { name: title, url },
+  ],
+  lang: 'zh',
+});
+---
+
+<Base title={title} description={description} lang="zh" jsonLd={jsonLd}>
+  <PlatformCollectionView
+    title={title}
+    subtitle={description}
+    badge="CURATED · 免信用卡零门槛"
+    platforms={items}
+    lang="zh"
+    currentPath={url}
+  />
+</Base>

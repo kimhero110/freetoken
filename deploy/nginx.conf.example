@@ -12,11 +12,13 @@ server {
     add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://analytics.witkit.zone; connect-src 'self' https://analytics.witkit.zone; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
 
     # 静态资源缓存
-    location ~* \.(?:css|js|svg|png|jpg|jpeg|gif|ico|woff2?)$ {
+    location ~* \.(?:css|js|svg|png|jpg|jpeg|webp|gif|ico|woff2?)$ {
         expires 7d;
         add_header Cache-Control "public, max-age=604800";
         try_files $uri =404;
     }
+
+    error_page 404 /404.html;
 
     # Astro 静态目录路由支持 (兼容 /platform/xxx 和 /platform/xxx/)
     location / {
@@ -24,7 +26,7 @@ server {
     }
 
     gzip on;
-    gzip_types text/css application/javascript application/json image/svg+xml text/plain;
+    gzip_types text/css application/javascript application/json application/xml text/xml application/rss+xml image/svg+xml text/plain;
 }
 
 # ICP 备案 + 证书就绪后，取消下面注释并配置 HTTPS（推荐使用 certbot 签发）：

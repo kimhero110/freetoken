@@ -1,5 +1,8 @@
 ---
+import Base from '../../../layouts/Base.astro';
+import ArticleReader from '../../../components/ArticleReader.astro';
 import articles from '../../../data/articles.json';
+import { buildArticleJsonLd } from '../../../lib/seo.mjs';
 
 export function getStaticPaths() {
   return articles.map((article) => ({
@@ -9,20 +12,48 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props;
+const hasEnglish = Boolean(article.content_en);
 const destination = `/article/${article.slug}/`;
 const canonical = new URL(destination, 'https://freetokens.info').toString();
----
-<!DOCTYPE html>
+const relatedArticles = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
+const jsonLd = hasEnglish ? buildArticleJsonLd({ article, lang: 'en' }) : undefined;
+
+const escapeHtml = (value: string) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const fallbackHtml = `<!DOCTYPE html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    <meta http-equiv="refresh" content="0; url=${escapeHtml(destination)}" />
     <meta name="robots" content="noindex, follow" />
-    <link rel="canonical" href={canonical} />
-    <title>{article.title} | FreeToken</title>
+    <link rel="canonical" href="${escapeHtml(canonical)}" />
+    <title>${escapeHtml(article.title)} | FreeToken</title>
   </head>
   <body>
-    <p>This article is currently available in Chinese. <a href={destination}>Continue to the article</a>.</p>
+    <p>This article is currently available in Chinese. <a href="${escapeHtml(destination)}">Continue to the article</a>.</p>
   </body>
-</html>
+</html>`;
+---
+{hasEnglish ? (
+  <Base
+    title={article.title_en || article.title}
+    description={article.summary_en || article.summary}
+    lang="en"
+    localized={true}
+    ogType="article"
+    ogImage={article.cover}
+    publishedTime={article.date}
+    modifiedTime={article.updated || article.date}
+    jsonLd={jsonLd}
+  >
+    <ArticleReader article={article} relatedArticles={relatedArticles} lang="en" />
+  </Base>
+) : (
+  <Fragment set:html={fallbackHtml} />
+)}

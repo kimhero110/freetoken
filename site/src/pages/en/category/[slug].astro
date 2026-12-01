@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PlatformCollectionView from '../../../components/PlatformCollectionView.astro';
+import platforms from '../../../data/platforms.json';
+import { CATEGORY_DEFINITIONS, buildCollectionJsonLd } from '../../../lib/seo.mjs';
+
+export function getStaticPaths() {
+  return CATEGORY_DEFINITIONS.map((cat) => {
+    const items = platforms.filter((p: any) => p.category === cat.category);
+    return {
+      params: { slug: cat.slug },
+      props: { cat, items },
+    };
+  }).filter((entry) => entry.props.items.length > 0);
+}
+
+const { cat, items } = Astro.props;
+const url = `/en/category/${cat.slug}/`;
+const jsonLd = buildCollectionJsonLd({
+  title: cat.nameEn,
+  description: cat.descEn,
+  url,
+  platforms: items,
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: cat.nameEn, url },
+  ],
+  lang: 'en',
+});
+---
+
+<Base title={cat.nameEn} description={cat.descEn} lang="en" jsonLd={jsonLd}>
+  <PlatformCollectionView
+    title={cat.nameEn}
+    subtitle={cat.descEn}
+    badge={`CATEGORY · ${cat.slug.toUpperCase()}`}
+    platforms={items}
+    lang="en"
+    currentPath={url}
+  />
+</Base>

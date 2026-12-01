@@ -1,0 +1,325 @@
+---
+import { CATEGORY_DEFINITIONS } from '../lib/seo.mjs';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  badge: string;
+  platforms: any[];
+  lang?: 'zh' | 'en';
+  currentPath: string;
+}
+
+const { title, subtitle, badge, platforms = [], lang = 'zh', currentPath } = Astro.props;
+const isEn = lang === 'en';
+const activeCount = platforms.filter((p) => p.status === 'active').length;
+
+const statusLabel = (status: string) => {
+  if (isEn) {
+    return status === 'active' ? 'Operational' : status === 'unverified' ? 'Pending' : status === 'expired' ? 'Expired' : 'Unknown';
+  }
+  return status === 'active' ? '正常可用' : status === 'unverified' ? '待核实' : status === 'expired' ? '已失效' : '未知';
+};
+
+const reqLabel = (value: string) => {
+  if (isEn) return value === 'required' ? 'Required' : value === 'not_required' ? 'No' : 'Unverified';
+  return value === 'required' ? '需要' : value === 'not_required' ? '不需要' : '未核实';
+};
+
+const curatedLinks = isEn
+  ? [
+      { href: '/en/free-llm-no-credit-card/', label: 'No Credit Card APIs' },
+      { href: '/en/china-free-llm-api/', label: 'China Direct APIs' },
+      { href: '/en/free-openai-compatible-api/', label: 'OpenAI-Compatible APIs' },
+    ]
+  : [
+      { href: '/free-llm-no-credit-card/', label: '免信用卡免费 API' },
+      { href: '/china-free-llm-api/', label: '国内直连免费 API' },
+      { href: '/free-openai-compatible-api/', label: 'OpenAI 兼容接口' },
+    ];
+---
+
+<section class="collection-hero">
+  <div class="container">
+    <nav class="collection-breadcrumb" aria-label="Breadcrumb">
+      <a href={isEn ? '/en/' : '/'}>{isEn ? 'Home' : '首页'}</a>
+      <span>/</span>
+      <a href={isEn ? '/en/#products' : '/#products'}>{isEn ? 'Directory' : '资源目录'}</a>
+      <span>/</span>
+      <span class="current">{title}</span>
+    </nav>
+
+    <div class="collection-badge">{badge}</div>
+    <h1 class="collection-title">{title}</h1>
+    <p class="collection-subtitle">{subtitle}</p>
+
+    <div class="collection-stats">
+      <span>{isEn ? `${platforms.length} Providers` : `共收录 ${platforms.length} 家平台`}</span>
+      <span class="dot">·</span>
+      <span>{isEn ? `${activeCount} Operational` : `${activeCount} 家正常可用`}</span>
+      <span class="dot">·</span>
+      <a href={isEn ? '/en/guide/' : '/guide/'} class="stats-link">
+        {isEn ? '10s Code Generator →' : '10 秒接入代码生成器 →'}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="collection-body">
+  <div class="container">
+    <div class="collection-table-wrap">
+      <table class="collection-table">
+        <thead>
+          <tr>
+            <th>{isEn ? 'Provider' : '平台'}</th>
+            <th>{isEn ? 'Free Quota' : '免费额度'}</th>
+            <th>{isEn ? 'Credit Card' : '信用卡'}</th>
+            <th>{isEn ? 'Phone' : '手机号'}</th>
+            <th>{isEn ? 'Status' : '状态'}</th>
+            <th>{isEn ? 'Action' : '详情'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {platforms.map((p) => (
+            <tr>
+              <td>
+                <a href={isEn ? `/en/platform/${p.slug}/` : `/platform/${p.slug}/`} class="table-name-link">
+                  <strong>{isEn ? (p.name_en || p.name) : p.name}</strong>
+                </a>
+                <div class="table-intro">{isEn ? (p.intro_en || p.intro) : p.intro}</div>
+              </td>
+              <td class="table-quota">
+                <div>{p.free_quota?.amount} {p.free_quota?.unit ?? ''}</div>
+                {p.free_quota?.reset_period && <small>{p.free_quota.reset_period}</small>}
+              </td>
+              <td>{reqLabel(p.requirements?.card)}</td>
+              <td>{reqLabel(p.requirements?.phone)}</td>
+              <td>
+                <span class={`status-badge status-${p.status}`}>{statusLabel(p.status)}</span>
+              </td>
+              <td>
+                <a href={isEn ? `/en/platform/${p.slug}/` : `/platform/${p.slug}/`} class="table-detail-btn">
+                  {isEn ? 'Guide →' : '接入指南 →'}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="collection-nav-box">
+      <h2>{isEn ? 'Explore More Free API Collections' : '按专题与分类继续探索'}</h2>
+      <div class="collection-pill-row">
+        {curatedLinks.map((link) => (
+          <a href={link.href} class:list={['collection-pill', { active: currentPath === link.href }]}>
+            {link.label}
+          </a>
+        ))}
+      </div>
+      <div class="collection-pill-row">
+        {CATEGORY_DEFINITIONS.map((cat) => {
+          const href = isEn ? `/en/category/${cat.slug}/` : `/category/${cat.slug}/`;
+          return (
+            <a href={href} class:list={['collection-pill subtle', { active: currentPath === href }]}>
+              {isEn ? cat.nameEn : cat.nameZh}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .collection-hero {
+    padding: 40px 0 28px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .collection-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .collection-breadcrumb a:hover {
+    color: var(--accent);
+  }
+  .collection-breadcrumb .current {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .collection-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--accent);
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .collection-title {
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.25;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .collection-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 780px;
+    margin-bottom: 16px;
+  }
+  .collection-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .collection-stats .stats-link {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .collection-stats .stats-link:hover {
+    text-decoration: underline;
+  }
+
+  .collection-body {
+    padding: 32px 0 56px;
+  }
+  .collection-table-wrap {
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    margin-bottom: 32px;
+  }
+  .collection-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .collection-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--card-border);
+    white-space: nowrap;
+  }
+  .collection-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--card-border);
+    vertical-align: top;
+  }
+  .collection-table tr:last-child td {
+    border-bottom: none;
+  }
+  .table-name-link {
+    color: var(--text);
+    font-size: 14.5px;
+  }
+  .table-name-link:hover {
+    color: var(--accent);
+  }
+  .table-intro {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+    max-width: 380px;
+  }
+  .table-quota {
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .table-quota small {
+    display: block;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 11.5px;
+    margin-top: 2px;
+  }
+  .status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .status-active {
+    background: #ecfdf5;
+    color: #047857;
+  }
+  .status-unverified {
+    background: #fffbeb;
+    color: #b45309;
+  }
+  .status-expired {
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+  .table-detail-btn {
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .table-detail-btn:hover {
+    text-decoration: underline;
+  }
+
+  .collection-nav-box {
+    background: #ffffff;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .collection-nav-box h2 {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+  .collection-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .collection-pill-row:last-child {
+    margin-bottom: 0;
+  }
+  .collection-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    background: var(--bg);
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .collection-pill:hover,
+  .collection-pill.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(37, 99, 235, 0.06);
+  }
+  .collection-pill.subtle {
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+</style>

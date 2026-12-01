@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlatformCollectionView from '../../components/PlatformCollectionView.astro';
+import platforms from '../../data/platforms.json';
+import { CATEGORY_DEFINITIONS, buildCollectionJsonLd } from '../../lib/seo.mjs';
+
+export function getStaticPaths() {
+  return CATEGORY_DEFINITIONS.map((cat) => {
+    const items = platforms.filter((p: any) => p.category === cat.category);
+    return {
+      params: { slug: cat.slug },
+      props: { cat, items },
+    };
+  }).filter((entry) => entry.props.items.length > 0);
+}
+
+const { cat, items } = Astro.props;
+const url = `/category/${cat.slug}/`;
+const jsonLd = buildCollectionJsonLd({
+  title: cat.nameZh,
+  description: cat.descZh,
+  url,
+  platforms: items,
+  breadcrumbs: [
+    { name: '首页', url: '/' },
+    { name: cat.nameZh, url },
+  ],
+  lang: 'zh',
+});
+---
+
+<Base title={cat.nameZh} description={cat.descZh} lang="zh" jsonLd={jsonLd}>
+  <PlatformCollectionView
+    title={cat.nameZh}
+    subtitle={cat.descZh}
+    badge={`CATEGORY · ${cat.category}`}
+    platforms={items}
+    lang="zh"
+    currentPath={url}
+  />
+</Base>

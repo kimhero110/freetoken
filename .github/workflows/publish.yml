@@ -90,7 +90,13 @@ jobs:
           check_route /platform/deepseek/ "DeepSeek"
           check_route /en/platform/deepseek/ "DeepSeek"
           check_route /articles/ "FreeToken"
+          check_route /en/article/openclaw-token-saving-guide/ "OpenClaw"
+          check_route /free-llm-no-credit-card/ "免信用卡"
+          check_route /en/free-llm-no-credit-card/ "No Credit Card"
+          check_route /category/china-mainstream/ "国内主流"
           curl -fsS --max-time 15 http://127.0.0.1:8765/sitemap.xml | grep -q '<urlset'
+          curl -fsS --max-time 15 http://127.0.0.1:8765/rss.xml | grep -q '<rss'
+          curl -fsS --max-time 15 http://127.0.0.1:8765/llms.txt | grep -q 'FreeToken'
           status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "http://127.0.0.1:8765/definitely-missing-page")
           if [ "$status" != "404" ]; then
             echo "missing page returned ${status}, expected 404" >&2
@@ -207,3 +213,10 @@ jobs:
         run: |
           RELEASE_ID=$(tr -d '\r\n' < site/dist/release-id.txt)
           python scripts/notify_deploy.py --release-id "$RELEASE_ID" --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+      - name: 推送变更 URL 至 IndexNow（可选）
+        if: success()
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: python scripts/notify_indexnow.py --sitemap site/dist/sitemap.xml

@@ -1,0 +1,170 @@
+---
+import { getCategoryUrl } from '../lib/seo.mjs';
+
+interface Props {
+  platforms: any[];
+  lang?: 'zh' | 'en';
+  category?: string;
+  variant?: 'section' | 'expired-banner';
+}
+
+const { platforms = [], lang = 'zh', category, variant = 'section' } = Astro.props;
+const isEn = lang === 'en';
+const categoryUrl = category ? getCategoryUrl(category, lang) : (isEn ? '/en/#products' : '/#products');
+---
+
+{platforms.length > 0 && variant === 'expired-banner' && (
+  <aside class="expired-alt-banner" role="note">
+    <div class="expired-alt-title">
+      {isEn
+        ? 'This free tier has expired — Active alternatives you can switch to now:'
+        : '该平台免费额度已失效 — 推荐直接切换以下正常可用的替代平台：'}
+    </div>
+    <div class="expired-alt-links">
+      {platforms.slice(0, 4).map((alt) => (
+        <a href={isEn ? `/en/platform/${alt.slug}/` : `/platform/${alt.slug}/`} class="expired-alt-chip">
+          <strong>{isEn ? (alt.name_en || alt.name) : alt.name}</strong>
+          <span>{alt.free_quota?.amount} {alt.free_quota?.unit ?? ''}</span>
+        </a>
+      ))}
+    </div>
+  </aside>
+)}
+
+{platforms.length > 0 && variant === 'section' && (
+  <section class="detail-section related-platforms-section">
+    <div class="related-platforms-head">
+      <h2 class="section-heading">{isEn ? 'Related & Alternative Free API Platforms' : '同类与替代免费 API 平台推荐'}</h2>
+      <a href={categoryUrl} class="related-more-link">
+        {isEn ? 'View category →' : '查看同分类全部平台 →'}
+      </a>
+    </div>
+    <div class="related-platforms-grid">
+      {platforms.map((alt) => (
+        <a href={isEn ? `/en/platform/${alt.slug}/` : `/platform/${alt.slug}/`} class="related-platform-card">
+          <div class="related-card-top">
+            <span class="related-card-name">{isEn ? (alt.name_en || alt.name) : alt.name}</span>
+            <span class="related-card-cat">{alt.category}</span>
+          </div>
+          <div class="related-card-quota">
+            {alt.free_quota?.amount} {alt.free_quota?.unit ?? ''}
+          </div>
+          <p class="related-card-intro">{isEn ? (alt.intro_en || alt.intro) : alt.intro}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .expired-alt-banner {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+  }
+  .expired-alt-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #991b1b;
+    margin-bottom: 10px;
+  }
+  .expired-alt-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .expired-alt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    background: #ffffff;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+  .expired-alt-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .expired-alt-chip span {
+    color: var(--text-muted);
+    font-size: 11.5px;
+  }
+
+  .related-platforms-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .related-platforms-head .section-heading {
+    margin-bottom: 0;
+  }
+  .related-more-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .related-more-link:hover {
+    text-decoration: underline;
+  }
+  .related-platforms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .related-platform-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--bg);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .related-platform-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .related-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .related-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .related-card-cat {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    background: var(--bg-subtle);
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .related-card-quota {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .related-card-intro {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

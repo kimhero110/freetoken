@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlatformCollectionView from '../../components/PlatformCollectionView.astro';
+import platforms from '../../data/platforms.json';
+import { buildCollectionJsonLd, filterOpenAICompatiblePlatforms } from '../../lib/seo.mjs';
+
+const items = filterOpenAICompatiblePlatforms(platforms);
+const title = '免费 OpenAI 兼容 API 接口汇总';
+const description = `精选 ${items.length} 家支持 OpenAI Chat Completions 标准协议的免费大模型平台，无需修改 SDK 即可替换 Base URL 快速接入。`;
+const url = '/free-openai-compatible-api/';
+const jsonLd = buildCollectionJsonLd({
+  title,
+  description,
+  url,
+  platforms: items,
+  breadcrumbs: [
+    { name: '首页', url: '/' },
+    { name: title, url },
+  ],
+  lang: 'zh',
+});
+---
+
+<Base title={title} description={description} lang="zh" jsonLd={jsonLd}>
+  <PlatformCollectionView
+    title={title}
+    subtitle={description}
+    badge="CURATED · OPENAI PROTOCOL"
+    platforms={items}
+    lang="zh"
+    currentPath={url}
+  />
+</Base>

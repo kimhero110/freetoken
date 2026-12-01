@@ -5,9 +5,12 @@ import HeroEditorial from '../../components/HeroEditorial.astro';
 import PlatformGrid from '../../components/PlatformGrid.astro';
 import ToolPaths from '../../components/ToolPaths.astro';
 import platforms from '../../data/platforms.json';
+import { buildHomeJsonLd } from '../../lib/seo.mjs';
+
+const jsonLd = buildHomeJsonLd({ platforms, lang: 'en' });
 ---
 
-<Base lang="en">
+<Base lang="en" jsonLd={jsonLd}>
   <TelemetrySweep lang="en" />
   <HeroEditorial lang="en" />
   <ToolPaths lang="en" />

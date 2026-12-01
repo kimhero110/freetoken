@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlatformCollectionView from '../../components/PlatformCollectionView.astro';
+import platforms from '../../data/platforms.json';
+import { buildCollectionJsonLd, filterChinaDirectPlatforms } from '../../lib/seo.mjs';
+
+const items = filterChinaDirectPlatforms(platforms);
+const title = '国内直连免费大模型 API 平台清单';
+const description = `整理 ${items.length} 家支持中国大陆直连访问的免费大模型 API 平台，涵盖 DeepSeek、豆包、通义千问、GLM 等主流模型免费配额。`;
+const url = '/china-free-llm-api/';
+const jsonLd = buildCollectionJsonLd({
+  title,
+  description,
+  url,
+  platforms: items,
+  breadcrumbs: [
+    { name: '首页', url: '/' },
+    { name: title, url },
+  ],
+  lang: 'zh',
+});
+---
+
+<Base title={title} description={description} lang="zh" jsonLd={jsonLd}>
+  <PlatformCollectionView
+    title={title}
+    subtitle={description}
+    badge="CURATED · 国内直连低延迟"
+    platforms={items}
+    lang="zh"
+    currentPath={url}
+  />
+</Base>

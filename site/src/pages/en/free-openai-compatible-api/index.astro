@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PlatformCollectionView from '../../../components/PlatformCollectionView.astro';
+import platforms from '../../../data/platforms.json';
+import { buildCollectionJsonLd, filterOpenAICompatiblePlatforms } from '../../../lib/seo.mjs';
+
+const items = filterOpenAICompatiblePlatforms(platforms);
+const title = 'Free OpenAI-Compatible LLM APIs';
+const description = `Curated list of ${items.length} free LLM API providers supporting the standard OpenAI Chat Completions protocol with drop-in SDK snippets.`;
+const url = '/en/free-openai-compatible-api/';
+const jsonLd = buildCollectionJsonLd({
+  title,
+  description,
+  url,
+  platforms: items,
+  breadcrumbs: [
+    { name: 'Home', url: '/en/' },
+    { name: title, url },
+  ],
+  lang: 'en',
+});
+---
+
+<Base title={title} description={description} lang="en" jsonLd={jsonLd}>
+  <PlatformCollectionView
+    title={title}
+    subtitle={description}
+    badge="CURATED · OPENAI COMPATIBLE"
+    platforms={items}
+    lang="en"
+    currentPath={url}
+  />
+</Base>
