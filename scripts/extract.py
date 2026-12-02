@@ -183,7 +183,7 @@ def execute_llm_call(prov: Provider, text: str, *, max_tokens: int = 1024) -> di
     print(f"  [AI 提取] 正在调用 {prov.name} (模型: {prov.model})")
     prompt = PROMPT_TEMPLATE.format(text=text[:8000])
     try:
-        client = OpenAI(api_key=prov.api_key, base_url=prov.base_url, timeout=30.0, max_retries=0)
+        client = OpenAI(api_key=prov.api_key, base_url=prov.base_url, timeout=60.0, max_retries=0)
         kwargs = {
             "model": prov.model,
             "messages": [{"role": "user", "content": prompt}],
@@ -193,8 +193,8 @@ def execute_llm_call(prov: Provider, text: str, *, max_tokens: int = 1024) -> di
         if prov.response_format_json:
             kwargs["response_format"] = {"type": "json_object"}
 
-        if prov.id == 'deepseek' and prov.model.startswith('deepseek-v4'):
-            kwargs['extra_body'] = {'thinking': {'type': 'disabled'}}
+        if prov.model.startswith("deepseek-v4"):
+            kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
         resp = client.chat.completions.create(**kwargs)
         content = resp.choices[0].message.content or ""
         data = parse_json_safely(content)
@@ -204,6 +204,7 @@ def execute_llm_call(prov: Provider, text: str, *, max_tokens: int = 1024) -> di
         else:
             print("  [解析警告] MODEL_JSON_INVALID")
     except Exception as exc:
+        print(f"  [AI 调用异常] {type(exc).__name__}")
         raise RuntimeError("MODEL_CALL_UNCERTAIN") from None
     return None
 
