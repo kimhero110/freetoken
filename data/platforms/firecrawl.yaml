@@ -45,5 +45,5 @@ capabilities:
     openclaw: unknown
     cherry_studio: unknown
 evidence:
-- url: https://firecrawl.dev
-  checked_at: '2026-10-26'
+- url: https://docs.firecrawl.dev/rate-limits
+  checked_at: '2026-12-02'
