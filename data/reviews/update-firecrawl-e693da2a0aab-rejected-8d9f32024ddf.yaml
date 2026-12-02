@@ -29,3 +29,8 @@ proposed:
     - Sign up for a free API key
     - Official clients automatically use your key once configured
   intro: Firecrawl提供免费API额度，注册即得1000 credits，支持网页抓取、搜索等核心功能，适合开发者快速上手。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-02T06:39:20.379732+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
