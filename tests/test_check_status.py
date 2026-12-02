@@ -82,11 +82,46 @@ class ScheduleAndLedgerTests(unittest.TestCase):
 
     def test_manual_run_cannot_cover_missing_schedule(self):
         start = stamp('2026-09-06T17:00:00Z')
-        now = stamp('2026-09-06T21:00:00Z')
+        now = stamp('2026-09-07T10:00:00Z')
         run = {'event': 'workflow_dispatch', 'head_branch': 'main', 'created_at': '2026-09-06T18:00:00Z'}
         self.assertEqual(len(missing_slots('update.yml', [run], start, now)), 1)
         run['event'] = 'schedule'
         self.assertEqual(missing_slots('update.yml', [run], start, now), [])
+
+    def test_delayed_github_cron_within_grace_window_is_not_missing(self):
+        start = stamp('2026-09-06T17:00:00Z')
+        now = stamp('2026-09-07T16:00:00Z')
+        # update.yml slots on 2026-09-06 are 17:30, 20:30, 23:30 UTC; delayed 12-14h
+        runs = [
+            {'event': 'schedule', 'head_branch': 'main', 'created_at': '2026-09-07T07:45:00Z'},
+            {'event': 'schedule', 'head_branch': 'main', 'created_at': '2026-09-07T09:30:00Z'},
+            {'event': 'schedule', 'head_branch': 'main', 'created_at': '2026-09-07T11:55:00Z'},
+        ]
+        self.assertEqual(missing_slots('update.yml', runs, start, now), [])
+
+    def test_retired_fetch_source_absent_from_latest_run_clears_immediately(self):
+        retired = '1' * 64
+        replacement = '2' * 64
+        ledger = {
+            'version': 1, 'calls': {}, 'history': {},
+            'runs': {
+                '1': {
+                    'completed_at': '2026-10-24T09:00:00Z', 'workflow_file': 'update.yml', 'status': 'completed',
+                    'fetch': {'checked_at': '2026-10-24T09:00:00Z', 'attempted': 1, 'succeeded': 0, 'sources': [
+                        {'source': retired, 'status': 'fetch_failed'}]},
+                    'extract': {'sources': []},
+                },
+                '2': {
+                    'completed_at': '2026-10-24T11:00:00Z', 'workflow_file': 'update.yml', 'status': 'completed',
+                    'fetch': {'checked_at': '2026-10-24T11:00:00Z', 'attempted': 1, 'succeeded': 1, 'sources': [
+                        {'source': replacement, 'status': 'verified_unchanged'}]},
+                    'extract': {'sources': []},
+                },
+            },
+        }
+        problems, _summary = ledger_problems(ledger, NOW.timestamp())
+        self.assertEqual(problems, [])
+        self.assertEqual(source_failure_streaks(ledger, NOW.timestamp()), {})
 
     def test_recent_failure_counts_and_stale_or_deferred_do_not(self):
         fresh = 'b' * 64

@@ -143,6 +143,19 @@ class PublisherHealthProbeTests(unittest.TestCase):
         self.assertFalse(immediate)
         self.assertEqual(detail, "auth_gated_401")
 
+    def test_oauth_redirect_healthz_is_treated_as_reachable(self):
+        class RedirectedResponse(FakeResponse):
+            def geturl(self):
+                return "https://auth.laoda.fun/authorize?client_id=abc"
+
+        ok, immediate, detail = probe_publisher_health(
+            "https://publisher.tokens114.com/healthz",
+            opener=lambda req, timeout=10: RedirectedResponse("<html>login</html>", 200),
+        )
+        self.assertTrue(ok)
+        self.assertFalse(immediate)
+        self.assertEqual(detail, "auth_gated_redirect")
+
 
 class FleetMonitorTests(unittest.TestCase):
     def test_collects_zombie_runs_failed_workflows_orphan_prs_and_publisher(self):

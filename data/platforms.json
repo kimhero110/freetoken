@@ -3378,7 +3378,7 @@
     "intro": "阿里官方开源模型社区，免费提供数十款主流开源模型 Serverless 推理 API，免配置即刻调用。",
     "intro_en": "Alibaba's open-source model hub. Free Serverless Inference API for Qwen 2.5, DeepSeek, and Llama 3.",
     "website": "https://modelscope.cn/",
-    "doc_url": "https://modelscope.cn/docs/InferenceAPI",
+    "doc_url": "https://modelscope.cn/docs/model-service/API-Inference/intro",
     "api_base_url": "https://api-inference.modelscope.cn/v1",
     "free_models": [
       "Qwen/Qwen2.5-72B-Instruct",
@@ -3454,7 +3454,7 @@
     },
     "evidence": [
       {
-        "url": "https://modelscope.cn/docs/InferenceAPI",
+        "url": "https://modelscope.cn/docs/model-service/API-Inference/intro",
         "checked_at": "2026-10-26",
         "source_hash": "250dcd2d07a55c6d473f1d5e55639b237c5685d00b6f4355d60d079c6edf5d40",
         "captured_at": "2026-10-26T08:49:18.312686+00:00"
@@ -4271,10 +4271,6 @@
     "evidence": [
       {
         "url": "https://scaleway.com",
-        "checked_at": "2026-10-26"
-      },
-      {
-        "url": "https://scaleway.com/pricing",
         "checked_at": "2026-10-26"
       },
       {

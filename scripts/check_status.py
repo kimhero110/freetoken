@@ -81,10 +81,13 @@ def expected_slots(workflow, start, now):
         day += timedelta(days=1)
 
 
-def missing_slots(workflow, runs, start, now):
+SCHEDULE_GRACE_SECONDS = 16 * 3600
+
+
+def missing_slots(workflow, runs, start, now, *, grace=SCHEDULE_GRACE_SECONDS):
     scheduled = [run for run in runs if run.get('event') == 'schedule' and run.get('head_branch') == 'main']
-    return [slot for slot in expected_slots(workflow, start, now - 10800)
-            if not any(slot <= stamp(run['created_at']) < slot + 10800 for run in scheduled)]
+    return [slot for slot in expected_slots(workflow, start, now - grace)
+            if not any(slot <= stamp(run['created_at']) < slot + grace for run in scheduled)]
 
 
 def _git(repo, *args, data=None, env=None, check=True):
@@ -235,15 +238,22 @@ def ledger_problems(ledger, now):
                 if not isinstance(item, dict) or not re.fullmatch(r'[a-f0-9]{64}', item.get('source', '')):
                     raise StatusError('SOURCE_ID_INVALID')
                 observations[(stage, item['source'])] = (item, seen)
+    latest = max(summaries, key=lambda run: stamp(run['completed_at']), default={})
+    fetch = latest.get('fetch') if isinstance(latest.get('fetch'), dict) else {}
+    latest_fetch_ids = {
+        item['source']
+        for item in (fetch.get('sources') or [])
+        if isinstance(item, dict) and isinstance(item.get('source'), str)
+    }
     for (stage, source), (item, seen) in observations.items():
         status = item.get('status')
         stale = now - seen > STALE_SOURCE
+        if stage == 'fetch' and latest_fetch_ids and source not in latest_fetch_ids:
+            continue
         if not stale and status in {'failed', 'fetch_failed'}:
             problems.append(f'{stage}:{source[:24]}')
-    latest = max(summaries, key=lambda run: stamp(run['completed_at']), default={})
     if latest.get('status') == 'dry_run':
         problems.append('checks:paused')
-    fetch = latest.get('fetch') if isinstance(latest.get('fetch'), dict) else {}
     sources = []
     for item in fetch.get('sources') or []:
         published = _public_source(item)
@@ -274,10 +284,20 @@ def source_failure_streaks(ledger, now):
     """Trailing failed observations for extract/fetch ids that are still open.
 
     A later non-failure status resets the count. A source that stops appearing
-    keeps the streak from its last observation until that observation is stale.
+    keeps the streak from its last observation until that observation is stale,
+    except retired fetch URLs no longer present in the latest fetch run.
     """
+    ordered = sorted(_update_runs(ledger), key=lambda run: stamp(run['completed_at']))
+    latest_fetch_ids = set()
+    if ordered:
+        latest_fetch = ordered[-1].get('fetch') if isinstance(ordered[-1].get('fetch'), dict) else {}
+        latest_fetch_ids = {
+            item['source']
+            for item in (latest_fetch.get('sources') or [])
+            if isinstance(item, dict) and isinstance(item.get('source'), str)
+        }
     history = {}
-    for summary in sorted(_update_runs(ledger), key=lambda run: stamp(run['completed_at'])):
+    for summary in ordered:
         seen = stamp(summary['completed_at'])
         for stage in ('fetch', 'extract'):
             block = summary.get(stage) if isinstance(summary.get(stage), dict) else {}
@@ -291,6 +311,8 @@ def source_failure_streaks(ledger, now):
                 history[key] = {'streak': streak, 'seen': seen, 'status': status}
     found = {}
     for (stage, source), record in history.items():
+        if stage == 'fetch' and latest_fetch_ids and source not in latest_fetch_ids:
+            continue
         if record['status'] in {'failed', 'fetch_failed'} and now - record['seen'] <= STALE_SOURCE:
             found[f'{stage}:{source[:24]}'] = record['streak']
     return found
