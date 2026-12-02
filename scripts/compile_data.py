@@ -7,7 +7,12 @@ from xml.sax.saxutils import escape
 
 import yaml
 
-from platform_schema import validate_platform
+try:
+    from .platform_schema import validate_platform
+    from .tier1_autonomy import normalize_verification
+except ImportError:
+    from platform_schema import validate_platform
+    from tier1_autonomy import normalize_verification
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -76,8 +81,10 @@ def compile_platforms():
             errors = validate_platform(data, yf.stem)
             if errors:
                 raise ValueError(f"{yf.name}: {'; '.join(errors)}")
+            compiled = dict(data)
+            compiled["verification_parsed"] = normalize_verification(data.get("verification"))
             seen_slugs.add(slug)
-            platforms.append(data)
+            platforms.append(compiled)
                 
     p_json = json.dumps(platforms, ensure_ascii=False, indent=2) + "\n"
     (DATA_DIR / "platforms.json").write_text(p_json, encoding="utf-8")
