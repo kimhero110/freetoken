@@ -49,7 +49,7 @@ capabilities:
     openclaw: unknown
     cherry_studio: unknown
 evidence:
-- url: https://scaleway.com
-  checked_at: '2026-10-26'
+- url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/generative-apis/costs-and-limits/rate-limits.mdx
+  checked_at: '2026-12-02'
 - url: https://api.scaleway.com/v1/models
   checked_at: '2026-10-26'
