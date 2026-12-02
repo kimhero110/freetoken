@@ -1,0 +1,31 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: firecrawl
+name: Firecrawl - The web data API to search, scrape, an
+source_url: https://docs.firecrawl.dev/rate-limits
+source_hash: e693da2a0aab7ca7f8617daf25c937b2e0fa43078f7b3938a2153ff7ff077514
+platform_hash: b3bb93653bb112b138c334422711727f19e5a23cad5650c813f982536e51ad59
+captured_at: '2026-12-02T06:20:00.512297+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 每月刷新
+    amount: '1000'
+    unit: Credits / 月 (约1000页)
+    reset_period: 每月刷新
+    details: 每月免费提供 1,000 点额度，可抓取约 1,000 个网页，无需绑定信用卡。
+    details_en: 1,000 free credits every month (covers ~1,000 pages), no credit card
+      required.
+  intro: 专为 AI 与大模型打造的网页检索与爬取 API，每月免费提供 1,000 Credits 额度，无需信用卡。
+proposed:
+  free_quota:
+    amount: 1000
+    unit: credits
+    type: 限时
+    conditions:
+    - Sign up for a free API key
+    - Official clients automatically use your key once configured
+  intro: Firecrawl提供免费API额度，注册即得1000 credits，支持网页抓取、搜索等核心功能，适合开发者快速上手。
