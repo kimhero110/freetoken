@@ -627,7 +627,7 @@ Canonical site: https://freetokens.info/
 ## You (you)
 - URL (EN): https://freetokens.info/en/platform/you/
 - URL (ZH): https://freetokens.info/platform/you/
-- Status: active | Category: 海外探索 | Last verified: 2026-12-01
+- Status: active | Category: 海外探索 | Last verified: 2026-12-02
 - Free Quota: 无免费额度 None (无免费层)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: see official docs
