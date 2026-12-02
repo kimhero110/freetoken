@@ -563,8 +563,8 @@ def main() -> int:
                     # prompt prefix was already surfaced when it happened; re-failing
                     # every later scheduled run without making a new attempt only
                     # creates permanent red noise.
-                    if (err in {"REJECTED_RESULT", "UNCERTAIN", "CALL_UNCERTAIN"}
-                            and prev_call.get("status") in {"rejected_result", "uncertain", "intent"}
+                    if (err in {"REJECTED_RESULT", "UNCERTAIN", "CALL_UNCERTAIN", "ABANDONED"}
+                            and prev_call.get("status") in {"rejected_result", "uncertain", "intent", "abandoned"}
                             and prev_call.get("run") != run):
                         observation.update(status="skipped_prior_failure", error=err)
                         continue
