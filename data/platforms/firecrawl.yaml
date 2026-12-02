@@ -15,10 +15,11 @@ free_quota:
   unit: Credits / 月 (约1000页)
   reset_period: 每月刷新
   details: 每月免费提供 1,000 点额度，可抓取约 1,000 个网页，无需绑定信用卡。
-  details_en: 1,000 free credits every month (covers ~1,000 pages), no credit card required.
+  details_en: 1,000 free credits every month (covers ~1,000 pages), no credit card
+    required.
 verification: 邮箱/GitHub
 status: active
-last_verified: '2026-10-26'
+last_verified: '2026-12-02'
 tags:
 - 雷达新源
 - 待人工复核
@@ -47,3 +48,6 @@ capabilities:
 evidence:
 - url: https://docs.firecrawl.dev/rate-limits
   checked_at: '2026-12-02'
+  source_hash: e693da2a0aab7ca7f8617daf25c937b2e0fa43078f7b3938a2153ff7ff077514
+  captured_at: '2026-12-02T06:20:00.512297+00:00'
+last_checked: '2026-12-02'

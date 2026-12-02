@@ -34,5 +34,6 @@
   "https://requesty.ai/pricing": "21e8d2883bd4f1a076feba5a344dcd9e5c9dcc14385d90a0121894f0e214784d",
   "https://serper.dev": "39ea33e96e7a31aef94f424463f3f9777abafd00b21d855bcfa6a077e3526d92",
   "https://speechmatics.com": "20edcd6bf5b0ea086c15e628305e0c46668c340829a78292d5fe0672a117514b",
-  "https://docs.tavily.com/": "726702073b8b573917e8b4dfacad0446722119464856afa4c9dac6294a66400d"
+  "https://docs.tavily.com/": "726702073b8b573917e8b4dfacad0446722119464856afa4c9dac6294a66400d",
+  "https://docs.firecrawl.dev/rate-limits": "e693da2a0aab7ca7f8617daf25c937b2e0fa43078f7b3938a2153ff7ff077514"
 }

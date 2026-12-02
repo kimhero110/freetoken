@@ -186,7 +186,7 @@ Canonical site: https://freetokens.info/
 ## Firecrawl (firecrawl)
 - URL (EN): https://freetokens.info/en/platform/firecrawl/
 - URL (ZH): https://freetokens.info/platform/firecrawl/
-- Status: active | Category: 海外探索 | Last verified: 2026-10-26
+- Status: active | Category: 海外探索 | Last verified: 2026-12-02
 - Free Quota: 1000 Credits / 月 (约1000页) (每月刷新)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: see official docs
