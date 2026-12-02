@@ -78,5 +78,32 @@ class SummaryOutcomeTests(unittest.TestCase):
             self.assertEqual(result['status'], 'completed')
 
 
+class PruneRunsTests(unittest.TestCase):
+    def test_prune_runs_keeps_newest_per_workflow_and_bounds_total(self):
+        from scripts import check_state
+        state = check_state.empty_state()
+        for i in range(60):
+            state['runs'][f'u-{i}'] = {
+                'workflow_file': 'update.yml',
+                'completed_at': f'2026-11-{i // 24 + 1:02d}T{i % 24:02d}:00:00+00:00',
+            }
+        for i in range(30):
+            state['runs'][f'd-{i}'] = {
+                'workflow_file': 'discover.yml',
+                'completed_at': f'2026-10-{i + 1:02d}T18:30:00+00:00',
+            }
+        state['runs']['in-flight'] = {'workflow_file': 'update.yml'}
+        removed = check_state.prune_runs(state, max_per_workflow=5, max_total=8)
+        self.assertGreater(removed, 0)
+        self.assertIn('in-flight', state['runs'])
+        completed = [k for k in state['runs'] if k != 'in-flight']
+        self.assertEqual(len(completed), 8)
+        # All 5 newest update.yml runs must be preserved
+        for i in range(55, 60):
+            self.assertIn(f'u-{i}', state['runs'])
+        # And the newest discover.yml runs fill the remaining slots
+        self.assertIn('d-29', state['runs'])
+
+
 if __name__ == '__main__':
     unittest.main()

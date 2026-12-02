@@ -97,24 +97,24 @@ class Tier0PricebookSyncTests(unittest.TestCase):
 
 
 class Tier0LiveProbeFilterTests(unittest.TestCase):
-    def test_only_verified_200_promote_live_probes_qualify(self):
+    def test_only_verified_200_live_probes_qualify(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             (d / "probe-good.yaml").write_text(yaml.safe_dump({
                 "candidate_type": "capability_probe",
-                "decision": "promote_live",
+                "decision": "live",
                 "protocol_valid": True,
                 "observed_status_code": 200,
             }), encoding="utf-8")
             (d / "probe-bad-status.yaml").write_text(yaml.safe_dump({
                 "candidate_type": "capability_probe",
-                "decision": "promote_live",
+                "decision": "live",
                 "protocol_valid": True,
                 "observed_status_code": 429,
             }), encoding="utf-8")
             (d / "probe-reject.yaml").write_text(yaml.safe_dump({
                 "candidate_type": "capability_probe",
-                "decision": "keep_claimed",
+                "decision": "failed",
                 "protocol_valid": False,
                 "observed_status_code": 200,
             }), encoding="utf-8")

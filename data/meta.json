@@ -17,7 +17,7 @@
     },
     "check-monitor.yml": {
       "crons": [
-        "*/30 * * * *"
+        "0 */2 * * *"
       ]
     },
     "discover.yml": {
