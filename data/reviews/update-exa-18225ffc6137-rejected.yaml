@@ -32,3 +32,8 @@ proposed:
     - 约可进行2,500次 Lite 搜索
     - 可访问所有端点，支持 10 Search QPS、每次最多100条结果、50 Agent 并发
   intro: Exa提供免费API额度：每月10美元credits约2500次搜索，无需支付方式，适合个人开发者快速体验AI搜索API。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-02T04:10:58.408921+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
