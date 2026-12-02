@@ -1,20 +1,335 @@
 version: 1
-# Declarative-first extraction rules (inspired by skycaiji).
+# Declarative-first extraction rules (inspired by skycaiji & Byword).
 # When a rule matches cleanly, zero LLM tokens are spent and extraction is 100% deterministic.
-# If a rule returns no match (page drifted), the pipeline falls back to guarded LLM extraction.
+# If a rule returns no match (upstream page layout drifted), the pipeline falls back to guarded LLM extraction.
 rules:
   openrouter:
-    type: json_path
-    source_url: https://openrouter.ai/api/v1/models
-    fields:
-      model_count:
-        path: data
-        transform: list_len
+    - type: json_path
+      source_url: https://openrouter.ai/api/v1/models
+      fields:
+        model_count:
+          path: data
+          transform: list_len
+          evidence_pattern: '"id"\s*:\s*"[^"]+:free"'
+      quota_mapping:
+        amount: 20
+        unit: "RPM (:free 免费模型池)"
+        type: "永久"
+        conditions: ["调用带 :free 后缀的模型"]
+    - type: regex
+      source_url: https://openrouter.ai/docs
+      fields:
+        rpm_limit:
+          pattern: '\b(20)\s*(?:requests?\s*per\s*minute|RPM)\b'
+          group: 1
+          transform: int
+      quota_mapping:
+        amount: "$rpm_limit"
+        unit: "RPM (:free 免费模型)"
+        type: "永久"
+        conditions: ["使用 :free 模型后缀"]
+
   deepseek:
     type: regex
-    source_url: https://api-docs.deepseek.com/quick_start/pricing/
+    source_urls:
+      - https://api-docs.deepseek.com/quick_start/pricing/
+      - https://api-docs.deepseek.com/
     fields:
       input_price_hint:
         pattern: '(\$[0-9]+(?:\.[0-9]+)?)\s*/\s*1M'
         group: 1
         transform: strip
+
+  firecrawl:
+    type: regex
+    source_url: https://docs.firecrawl.dev/rate-limits
+    fields:
+      free_credits:
+        pattern: '\b(500|1,?000)\s*(?:free\s*)?credits\b'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$free_credits"
+      unit: "Credits"
+      type: "永久"
+      conditions: ["注册免费版账号"]
+
+  scaleway:
+    type: regex
+    source_url: https://raw.githubusercontent.com/scaleway/docs-content/main/pages/generative-apis/costs-and-limits/rate-limits.mdx
+    fields:
+      free_tokens:
+        pattern: '\b(1[,.]?000[,.]?000)\s*(?:free\s*)?tokens'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$free_tokens"
+      unit: "Tokens"
+      type: "限时"
+      conditions: ["Scaleway 账号体验额度"]
+
+  groq:
+    type: regex
+    source_url: https://console.groq.com/docs/quickstart
+    fields:
+      rpm:
+        pattern: '\b(30)\s*RPM\b'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: "$rpm"
+      unit: "RPM 永久免费层"
+      type: "永久"
+      conditions: ["注册 Groq 开发者账号"]
+
+  google-ai-studio:
+    type: regex
+    source_url: https://ai.google.dev/docs
+    fields:
+      rpd:
+        pattern: '\b(1,?500)\s*(?:requests?\s*per\s*day|RPD)\b'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$rpd"
+      unit: "Requests / 天"
+      type: "每日"
+      conditions: ["Google AI Studio 免费层"]
+
+  siliconflow:
+    type: regex
+    source_url: https://docs.siliconflow.cn/
+    fields:
+      gift_wan:
+        pattern: '(2000)\s*万\s*Tokens'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: 20000000
+      unit: "Tokens (另含永久免费小模型)"
+      type: "永久"
+      conditions: ["手机号注册硅基流动"]
+
+  aliyun-bailian:
+    type: regex
+    source_url: https://help.aliyun.com/zh/model-studio/new-free-quota
+    fields:
+      quota_wan:
+        pattern: '(100)\s*万\s*Tokens'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: 1000000
+      unit: "Tokens (新人免费额度)"
+      type: "限时"
+      conditions: ["开通阿里云百炼模型服务"]
+
+  cerebras:
+    type: regex
+    source_url: https://inference-docs.cerebras.ai/
+    fields:
+      daily_tokens:
+        pattern: '\b(1[,.]?000[,.]?000)\s*tokens\s*(?:per\s*day|/\s*day|daily)'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$daily_tokens"
+      unit: "Tokens / 天"
+      type: "每日"
+      conditions: ["注册 Cerebras 免费层"]
+
+  cloudflare-workers-ai:
+    type: regex
+    source_url: https://developers.cloudflare.com/workers-ai/
+    fields:
+      neurons:
+        pattern: '\b(10,?000)\s*[Nn]eurons\s*(?:per\s*day|/\s*day|daily)'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$neurons"
+      unit: "Neurons / 天"
+      type: "每日"
+      conditions: ["Cloudflare 免费计划"]
+
+  cohere:
+    type: regex
+    source_url: https://docs.cohere.com/
+    fields:
+      monthly_calls:
+        pattern: '\b(1,?000)\s*(?:API\s*)?(?:calls|requests)\s*(?:per\s*month|/\s*month|monthly)'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$monthly_calls"
+      unit: "Calls / 月 (Trial Key)"
+      type: "永久"
+      conditions: ["Trial API Key 限速使用"]
+
+  mistral-ai:
+    type: regex
+    source_url: https://docs.mistral.ai/
+    fields:
+      tpm:
+        pattern: '\b(500,?000)\s*(?:tokens\s*per\s*minute|TPM)\b'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$tpm"
+      unit: "TPM (Experiment 免费层)"
+      type: "永久"
+      conditions: ["开通 La Plateforme 免费实验层"]
+
+  tavily:
+    type: regex
+    source_url: https://docs.tavily.com/
+    fields:
+      monthly_credits:
+        pattern: '\b(1,?000)\s*(?:API\s*)?credits\s*(?:per\s*month|/\s*month|monthly)'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$monthly_credits"
+      unit: "API Credits / 月"
+      type: "永久"
+      conditions: ["Researcher 免费计划免绑卡"]
+
+  together-ai:
+    type: regex
+    source_url: https://docs.together.ai/
+    fields:
+      free_usd:
+        pattern: '\$([15])\s*(?:in\s*)?free\s*credits?'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: "$free_usd"
+      unit: "USD Credits"
+      type: "限时"
+      conditions: ["新账号注册赠金"]
+
+  nvidia-nim:
+    type: regex
+    source_url: https://docs.api.nvidia.com/nim/
+    fields:
+      nim_credits:
+        pattern: '\b(1,?000)\s*(?:free\s*)?(?:API\s*)?credits'
+        group: 1
+        transform: comma_int
+    quota_mapping:
+      amount: "$nim_credits"
+      unit: "Credits"
+      type: "限时"
+      conditions: ["NVIDIA Developer 账号验证"]
+
+  moonshot-kimi:
+    type: regex
+    source_url: https://platform.moonshot.cn/docs/intro
+    fields:
+      voucher_cny:
+        pattern: '(15)\s*元\s*(?:免费额度|代金券|体验金)?'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: "$voucher_cny"
+      unit: "元代金券"
+      type: "限时"
+      conditions: ["手机号注册月之暗面开放平台"]
+
+  zhipu-ai:
+    type: regex
+    source_url: https://bigmodel.cn/dev/api/normal-model/glm-4
+    fields:
+      free_model:
+        pattern: '(GLM-4-Flash)\s*[^\n]{0,30}?免费'
+        group: 1
+        transform: strip
+    quota_mapping:
+      amount: 25000000
+      unit: "Tokens (含 GLM-4-Flash 永久免费)"
+      type: "永久"
+      conditions: ["实名或手机号注册智谱开放平台"]
+
+  volcengine:
+    type: regex
+    source_url: https://www.volcengine.com/activity/ark
+    fields:
+      ark_wan:
+        pattern: '(50|200)\s*万\s*Tokens'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: "$ark_wan"
+      unit: "万 Tokens 免费推理额度"
+      type: "每日"
+      conditions: ["火山方舟开通协作奖励或体验层"]
+
+  tokenpony:
+    type: regex
+    source_url: https://docs.tokenpony.cn/README.md
+    fields:
+      signup_wan:
+        pattern: '(200|500)\s*万\s*Tokens?'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: "$signup_wan"
+      unit: "万 Tokens (注册与每日签到)"
+      type: "每日"
+      conditions: ["注册账号并参与每日签到"]
+
+  pollinations:
+    type: regex
+    source_url: https://gen.pollinations.ai/llms.txt
+    fields:
+      free_marker:
+        pattern: '(Pollinations\.AI[^\n]{4,80})'
+        group: 1
+        transform: strip
+    quota_mapping:
+      amount: 1
+      unit: "完全免费开放调用"
+      type: "永久"
+      conditions: ["免注册或免费 API 调用"]
+
+  exa:
+    type: regex
+    source_url: https://exa.ai/pricing
+    fields:
+      exa_usd:
+        pattern: '\$(10)\s*(?:in\s*)?free\s*credits?'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: "$exa_usd"
+      unit: "USD Free Credits"
+      type: "限时"
+      conditions: ["注册 Exa API 账号"]
+
+  deepgram:
+    type: regex
+    source_url: https://deepgram.com/pricing
+    fields:
+      dg_usd:
+        pattern: '\$(200)\s*(?:in\s*)?free\s*credit'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: "$dg_usd"
+      unit: "USD Free Credit"
+      type: "限时"
+      conditions: ["免绑卡注册 Deepgram"]
+
+  assemblyai:
+    type: regex
+    source_url: https://assemblyai.com/pricing
+    fields:
+      aai_usd:
+        pattern: '\$(50)\s*(?:in\s*)?free\s*credits?'
+        group: 1
+        transform: int
+    quota_mapping:
+      amount: "$aai_usd"
+      unit: "USD Free Credits"
+      type: "限时"
+      conditions: ["注册 AssemblyAI 开发者账号"]

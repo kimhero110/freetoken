@@ -84,7 +84,15 @@
         "url": "https://docs.ai21.com/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -177,7 +185,15 @@
         "captured_at": "2026-11-24T03:26:11.501478+00:00"
       }
     ],
-    "last_checked": "2026-12-01"
+    "last_checked": "2026-12-01",
+    "verification_parsed": {
+      "auth_methods": [
+        "vendor_account"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": true
+    }
   },
   {
     "schema_version": 2,
@@ -244,7 +260,16 @@
         "url": "https://api.anyapi.ai/v1/models",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -310,7 +335,16 @@
         "url": "https://assemblyai.com/pricing",
         "checked_at": "2026-09-25"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -381,7 +415,16 @@
         "checked_at": "2026-09-23"
       }
     ],
-    "last_checked": "2026-12-01"
+    "last_checked": "2026-12-01",
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -471,7 +514,15 @@
         "url": "https://platform.baichuan-ai.com/docs/api",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": true
+    }
   },
   {
     "schema_version": 2,
@@ -564,7 +615,15 @@
         "captured_at": "2026-11-24T03:26:36.710521+00:00"
       }
     ],
-    "last_checked": "2026-12-01"
+    "last_checked": "2026-12-01",
+    "verification_parsed": {
+      "auth_methods": [
+        "vendor_account"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -630,7 +689,16 @@
         "url": "https://baseten.co/pricing",
         "checked_at": "2026-09-25"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -717,7 +785,15 @@
         "url": "https://inference-docs.cerebras.ai/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -804,7 +880,13 @@
         "url": "https://chutes.ai",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -893,7 +975,15 @@
         "checked_at": "2026-10-26"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-10-26",
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -983,7 +1073,15 @@
         "url": "https://docs.cohere.com/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1045,7 +1143,16 @@
         "url": "https://context.dev",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1111,7 +1218,16 @@
         "url": "https://deepgram.com/pricing",
         "checked_at": "2026-09-27"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1200,7 +1316,13 @@
         "url": "https://deepinfra.com",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1288,7 +1410,16 @@
         "url": "https://api-docs.deepseek.com/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1354,7 +1485,16 @@
         "url": "https://elevenlabs.io/docs",
         "checked_at": "2026-10-21"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1420,7 +1560,16 @@
         "url": "https://exa.ai/pricing",
         "checked_at": "2026-09-25"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1486,7 +1635,16 @@
         "url": "https://fal.ai/pricing",
         "checked_at": "2026-10-23"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1578,7 +1736,13 @@
         "captured_at": "2026-09-22T01:39:20.970472+00:00"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-10-26",
+    "verification_parsed": {
+      "auth_methods": [],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1643,7 +1807,16 @@
         "captured_at": "2026-12-02T06:25:04.263339+00:00"
       }
     ],
-    "last_checked": "2026-12-02"
+    "last_checked": "2026-12-02",
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1730,7 +1903,16 @@
         "url": "https://docs.fireworks.ai/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "github",
+        "google"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1801,7 +1983,16 @@
         "url": "https://api.getimg.ai/v1/models",
         "checked_at": "2026-09-25"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1893,7 +2084,15 @@
         "url": "https://docs.github.com/en/github-models",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -1969,7 +2168,16 @@
         "checked_at": "2026-10-26"
       }
     ],
-    "last_checked": "2026-12-01"
+    "last_checked": "2026-12-01",
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2056,7 +2264,15 @@
         "url": "https://docs.gmicloud.ai/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2145,7 +2361,15 @@
         "url": "https://ai.google.dev/docs",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "google"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2235,7 +2459,15 @@
         "url": "https://console.groq.com/docs/quickstart",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2327,7 +2559,15 @@
         "url": "https://huggingface.co/docs/api-inference/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2414,7 +2654,15 @@
         "url": "https://www.hyperbolic.ai/docs/overview/overview",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2481,7 +2729,16 @@
         "url": "https://api.inceptionlabs.ai/v1/models",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2571,7 +2828,15 @@
         "url": "https://docs.infini-ai.com/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2642,7 +2907,16 @@
         "url": "https://api.infron.ai/v1/models",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2744,7 +3018,15 @@
         "url": "https://jina.ai/reader/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "none"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2810,7 +3092,16 @@
         "url": "https://lightning.ai/pricing",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2903,7 +3194,15 @@
         "captured_at": "2026-10-26T08:49:16.924313+00:00"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-10-26",
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -2969,7 +3268,16 @@
         "url": "https://linkup.so/pricing",
         "checked_at": "2026-09-27"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3036,7 +3344,16 @@
         "url": "https://api.llm7.io/v1/models",
         "checked_at": "2026-09-25"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3124,7 +3441,13 @@
         "captured_at": "2026-10-26T08:49:17.392190+00:00"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-10-26",
+    "verification_parsed": {
+      "auth_methods": [],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3215,7 +3538,15 @@
         "captured_at": "2026-10-26T08:49:17.852101+00:00"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-10-26",
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3304,7 +3635,16 @@
         "url": "https://docs.mistral.ai/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3370,7 +3710,16 @@
         "url": "https://modal.com/pricing",
         "checked_at": "2026-10-01"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3463,7 +3812,15 @@
         "captured_at": "2026-10-26T08:49:18.312686+00:00"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-10-26",
+    "verification_parsed": {
+      "auth_methods": [
+        "vendor_account"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3553,7 +3910,15 @@
         "url": "https://platform.moonshot.cn/docs/intro",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3640,7 +4005,15 @@
         "url": "https://docs.nebius.ai/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": true,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3727,7 +4100,16 @@
         "url": "https://novita.ai/docs",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3815,7 +4197,15 @@
         "url": "https://docs.api.nvidia.com/nim/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3905,7 +4295,17 @@
         "url": "https://openrouter.ai/docs",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github",
+        "google"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -3994,7 +4394,15 @@
         "captured_at": "2026-10-26T08:49:18.773560+00:00"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-10-26",
+    "verification_parsed": {
+      "auth_methods": [
+        "none"
+      ],
+      "requires_phone": false,
+      "requires_card": false,
+      "requires_kyc": false
+    }
   },
   {
     "schema_version": 2,
@@ -4056,7 +4464,16 @@
         "url": "https://ppinfra.com",
         "checked_at": "2026-09-27"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4125,7 +4542,16 @@
         "captured_at": "2026-11-24T04:58:54.678337+00:00"
       }
     ],
-    "last_checked": "2026-12-01"
+    "last_checked": "2026-12-01",
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4213,7 +4639,15 @@
         "url": "https://docs.sambanova.ai/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4280,7 +4714,16 @@
         "url": "https://api.scaleway.com/v1/models",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4370,7 +4813,15 @@
         "url": "https://www.scnet.cn/ui/mall/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": true
+    }
   },
   {
     "schema_version": 2,
@@ -4454,7 +4905,15 @@
         "url": "https://ethereum.org/en/developers/docs/networks/#sepolia",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "wallet"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4516,7 +4975,16 @@
         "url": "https://serper.dev",
         "checked_at": "2026-09-27"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4607,7 +5075,15 @@
         "url": "https://docs.siliconflow.cn/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4669,7 +5145,16 @@
         "url": "https://speechmatics.com",
         "checked_at": "2026-09-27"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4736,7 +5221,16 @@
         "url": "https://api.stability.ai/v1/models",
         "checked_at": "2026-09-25"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4828,7 +5322,15 @@
         "url": "https://platform.stepfun.com/docs/zh/welcome",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -4922,7 +5424,16 @@
         "captured_at": "2026-11-25T03:44:19.951162+00:00"
       }
     ],
-    "last_checked": "2026-12-01"
+    "last_checked": "2026-12-01",
+    "verification_parsed": {
+      "auth_methods": [
+        "github",
+        "google"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -5015,7 +5526,15 @@
         "captured_at": "2026-10-26T08:49:19.238505+00:00"
       }
     ],
-    "last_checked": "2026-10-26"
+    "last_checked": "2026-10-26",
+    "verification_parsed": {
+      "auth_methods": [
+        "vendor_account"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": true
+    }
   },
   {
     "schema_version": 2,
@@ -5082,7 +5601,16 @@
         "url": "https://thesmartoken.com/api/v1/models",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -5171,7 +5699,15 @@
         "url": "https://docs.together.ai/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -5262,7 +5798,15 @@
         "url": "https://docs.tokenpony.cn/README.md",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -5328,7 +5872,16 @@
         "url": "https://vercel.com/pricing",
         "checked_at": "2026-09-25"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -5418,7 +5971,15 @@
         "url": "https://www.volcengine.com/activity/ark",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "vendor_account"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": true
+    }
   },
   {
     "schema_version": 2,
@@ -5510,7 +6071,15 @@
         "url": "https://docs.x.ai/",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": true,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -5600,7 +6169,15 @@
         "url": "https://www.xfyun.cn/doc/spark/Web.html",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "vendor_account"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -5671,7 +6248,16 @@
         "checked_at": "2026-09-23"
       }
     ],
-    "last_checked": "2026-12-02"
+    "last_checked": "2026-12-02",
+    "verification_parsed": {
+      "auth_methods": [
+        "email",
+        "github"
+      ],
+      "requires_phone": null,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   },
   {
     "schema_version": 2,
@@ -5762,6 +6348,14 @@
         "url": "https://bigmodel.cn/dev/api/normal-model/glm-4",
         "checked_at": "2026-10-26"
       }
-    ]
+    ],
+    "verification_parsed": {
+      "auth_methods": [
+        "phone"
+      ],
+      "requires_phone": true,
+      "requires_card": null,
+      "requires_kyc": null
+    }
   }
 ]

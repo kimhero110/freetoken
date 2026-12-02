@@ -24,8 +24,11 @@ from bs4 import BeautifulSoup
 from openai import OpenAI
 
 try:
+    from . import declarative_extract, tier1_autonomy
     from .safe_http import get_public_text
 except ImportError:
+    import declarative_extract
+    import tier1_autonomy
     from safe_http import get_public_text
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -240,7 +243,7 @@ def validate_extracted(value: object) -> dict | None:
     if not intro or len(intro) > 200:
         return None
 
-    return {
+    cleaned = {
         "free_quota": {
             "amount": amount,
             "unit": unit,
@@ -249,6 +252,58 @@ def validate_extracted(value: object) -> dict | None:
         },
         "intro": intro,
     }
+    raw_quotes = value.get("evidence_quotes")
+    if raw_quotes is not None:
+        if (
+            not isinstance(raw_quotes, list)
+            or len(raw_quotes) > 5
+            or any(not isinstance(q, str) or not q.strip() or len(q) > 300 for q in raw_quotes)
+        ):
+            return None
+        cleaned["evidence_quotes"] = [q.strip() for q in raw_quotes]
+    return cleaned
+
+
+def extract_grounding_quotes(source_text: str, extracted: dict, explicit_quotes: list[str] | None = None) -> list[str]:
+    """Extract verifiable substring quotes from `source_text` backing `extracted`."""
+    if explicit_quotes:
+        return [str(q).strip()[:240] for q in explicit_quotes if str(q).strip()]
+    embedded = extracted.get("evidence_quotes") if isinstance(extracted, dict) else None
+    if isinstance(embedded, list) and embedded:
+        return [str(q).strip()[:240] for q in embedded if str(q).strip()]
+    if not source_text or not isinstance(extracted, dict):
+        return []
+
+    quota = extracted.get("free_quota")
+    if not isinstance(quota, dict):
+        return []
+    amount = quota.get("amount")
+    if amount is None or isinstance(amount, bool):
+        return []
+
+    needles: list[str] = []
+    if isinstance(amount, (int, float)) and math.isfinite(amount):
+        if float(amount).is_integer():
+            ival = int(amount)
+            needles.extend([f"{ival:,}", str(ival)])
+            if ival >= 10_000 and ival % 10_000 == 0:
+                needles.append(f"{ival // 10_000}万")
+                needles.append(f"{ival // 10_000} 万")
+        else:
+            needles.append(str(amount))
+    else:
+        s = str(amount).strip()
+        if s:
+            needles.append(s)
+
+    for line in source_text.splitlines():
+        clean_line = line.strip()
+        if len(clean_line) < tier1_autonomy.MIN_QUOTE_CHARS:
+            continue
+        for needle in needles:
+            if needle and re.search(rf"(?<!\d){re.escape(needle)}(?!\d)", clean_line):
+                return [clean_line[:240]]
+    return []
 
 
 def candidate_path(slug: str, source_hash: str) -> Path:
@@ -262,6 +317,7 @@ def candidate_path(slug: str, source_hash: str) -> Path:
 def build_update_candidate(entry: dict, slug: str, source_url: str, source_hash: str,
                            source_text: str, extracted: dict, extractor: dict) -> dict:
     """Shared update contract for scheduled extraction and the intake bot."""
+    proposed = {k: v for k, v in extracted.items() if k != "evidence_quotes"} if isinstance(extracted, dict) else extracted
     return {
         "candidate_type": "platform_update",
         "status": "pending_review",
@@ -276,7 +332,7 @@ def build_update_candidate(entry: dict, slug: str, source_url: str, source_hash:
         "extractor": extractor,
         "evidence_excerpt": source_text[:1000],
         "current": {"free_quota": entry.get("free_quota"), "intro": entry.get("intro")},
-        "proposed": extracted,
+        "proposed": proposed,
     }
 
 
@@ -326,13 +382,36 @@ def write_update_candidate(
     source_hash: str,
     source_text: str,
     extracted: dict,
-    provider: Provider,
+    provider: Provider | None = None,
+    *,
+    extractor: dict | None = None,
+    verify_text: str | None = None,
+    explicit_quotes: list[str] | None = None,
 ) -> Path:
     """Persist an auditable proposal without changing production data."""
     yf = PLATFORMS_DIR / f"{slug}.yaml"
     entry = yaml.safe_load(yf.read_text(encoding="utf-8"))
-    proposal = build_update_candidate(entry, slug, source_url, source_hash, source_text,
-                                      extracted, {"provider": provider.id, "model": provider.model})
+    if isinstance(entry, dict) and "slug" not in entry:
+        entry = {**entry, "slug": slug}
+    extractor_meta = extractor or (
+        {"provider": provider.id, "model": provider.model} if provider is not None else {"type": "unknown"}
+    )
+    # Re-read canonical YAML without mutating platform_hash input.
+    canonical_entry = yaml.safe_load(yf.read_text(encoding="utf-8"))
+    proposal = build_update_candidate(
+        canonical_entry, slug, source_url, source_hash, source_text, extracted, extractor_meta
+    )
+    raw_for_grounding = verify_text if verify_text is not None else source_text
+    quotes = extract_grounding_quotes(raw_for_grounding, extracted, explicit_quotes=explicit_quotes)
+    grounded, grounding_errors = tier1_autonomy.verify_evidence_grounding(raw_for_grounding, quotes)
+    tier, tier_reason = tier1_autonomy.classify_update_tier(entry, proposal["proposed"])
+    if quotes:
+        proposal["evidence_quotes"] = quotes
+    proposal["evidence_grounded"] = bool(grounded)
+    if not grounded:
+        proposal["grounding_errors"] = grounding_errors
+    proposal["autonomy_tier"] = tier
+    proposal["autonomy_reason"] = tier_reason
     CANDIDATES_DIR.mkdir(parents=True, exist_ok=True)
     output = candidate_path(slug, source_hash)
     output.write_text(
@@ -502,6 +581,34 @@ def main() -> int:
                     renewal = write_keep_current_candidate(entry, slug, url, source_hash)
                     observation.update(status="candidate_ready", candidate_id=renewal.stem)
                     continue
+                decl_rules = declarative_extract.load_rules(ROOT / "config" / "extraction-rules.yaml")
+                matched_rule = declarative_extract.find_rule(decl_rules, slug, url)
+                if matched_rule is not None:
+                    decl_proposed, decl_quotes, _ = declarative_extract.build_proposed_from_rule(
+                        matched_rule, text, fallback_intro=str(entry.get("intro") or slug)
+                    )
+                    decl_clean = validate_extracted(decl_proposed) if decl_proposed is not None else None
+                    if decl_clean is not None:
+                        if is_null_wipe_of_real_quota(entry, decl_clean):
+                            observation["status"] = "skipped_null_wipe"
+                            continue
+                        written = write_update_candidate(
+                            slug,
+                            url,
+                            source_hash,
+                            "",
+                            decl_clean,
+                            None,
+                            extractor={"type": "declarative_rule", "rule": slug},
+                            verify_text=text,
+                            explicit_quotes=decl_quotes,
+                        )
+                        observation.update(
+                            status="candidate_ready",
+                            candidate_id=written.stem,
+                            extractor="declarative_rule",
+                        )
+                        continue
                 # paid_result persists the number of claims made by this logical
                 # run.  Once it refuses a claim, every later source would receive
                 # the same answer.  Stop spending and leave the approved hash
@@ -573,7 +680,7 @@ def main() -> int:
                     observation["status"] = "skipped_null_wipe"
                     continue
                 # Public candidates do not need raw source excerpts to verify hashes.
-                write_update_candidate(slug, url, source_hash, "", result, provider)
+                write_update_candidate(slug, url, source_hash, "", result, provider, verify_text=text)
                 observation["status"] = "candidate_ready"
             except Exception as exc:
                 observation.update(status="failed", error=str(exc) if isinstance(exc, StateError) else "SOURCE_PROCESSING_FAILED")

@@ -1,0 +1,83 @@
+name: Tier 1 守卫自动晋升低风险额度变更
+
+on:
+  schedule:
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: freetoken-tier1-writer
+  cancel-in-progress: false
+
+jobs:
+  promote-tier1-updates:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+
+      - name: Install hash-locked Python dependencies
+        run: pip install --require-hashes -r scripts/requirements.lock
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Install site dependencies for approval build gate
+        run: npm --prefix site ci
+
+      - name: Promote eligible Tier 1 guarded update candidates
+        env:
+          GITHUB_ACTOR: freetoken-bot[bot]
+        run: |
+          python scripts/auto_promote_tier1_updates.py
+          python scripts/compile_data.py
+
+      - name: Auto-merge Tier 1 guarded updates via gated PR
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          git config user.name "freetoken-bot[bot]"
+          git config user.email "freetoken-bot[bot]@users.noreply.github.com"
+          git add --all -- data/platforms data/platforms.json site/src/data/platforms.json data/articles.json site/src/data/articles.json data/reviews data/candidates .cache/hashes.json site/public/sitemap.xml site/public/rss.xml site/public/llms.txt site/public/llms-full.txt data/meta.json
+          if git diff --cached --quiet; then
+            echo "No eligible Tier 1 update promotions"
+            exit 0
+          fi
+          BRANCH="auto/tier1-update-$(date -u +%Y%m%d%H%M%S)"
+          git checkout -b "$BRANCH"
+          git commit -m "chore(data): Tier 1 auto-promote guarded platform updates"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "chore(data): Tier 1 守卫自动晋升已核验额度更新" \
+            --body "Tier 1 守卫自动晋升（声明式规则命中或双次共识 + 原文证据子串 100% 对齐 + 批量熔断 <=5）并已通过站点构建门禁。"
+          gh pr merge "$BRANCH" --auto --merge --delete-branch
+
+      - name: 失败或超时发送飞书告警
+        if: failure() || cancelled()
+        uses: ./.github/actions/notify-failure
+        with:
+          feishu-webhook-url: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          feishu-secret: ${{ secrets.FEISHU_SECRET }}
+          job-status: ${{ job.status }}
