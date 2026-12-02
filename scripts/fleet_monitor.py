@@ -66,9 +66,12 @@ def probe_publisher_health(url: str, *, opener=None, max_heartbeat_age: int = PU
     open_fn = opener or urlopen
     status = 0
     raw = b""
+    final_url = ""
     try:
         with open_fn(req, timeout=10) as resp:
             status = getattr(resp, "status", None) or resp.getcode() or 200
+            geturl = getattr(resp, "geturl", None)
+            final_url = str(geturl() or "") if callable(geturl) else ""
             raw = resp.read(_MAX_HEALTH_BYTES + 1)
     except HTTPError as exc:
         status = exc.code
@@ -91,6 +94,15 @@ def probe_publisher_health(url: str, *, opener=None, max_heartbeat_age: int = PU
 
     if status == 401:
         return True, False, "auth_gated_401"
+
+    if status == 200 and payload is None and final_url and final_url != target:
+        from urllib.parse import urlsplit
+        target_host = urlsplit(target).netloc.lower()
+        final_parts = urlsplit(final_url)
+        if final_parts.netloc.lower() != target_host and any(
+            token in final_parts.path.lower() for token in ("/authorize", "/oauth2", "/login")
+        ):
+            return True, False, "auth_gated_redirect"
 
     if status != 200:
         reasons = payload.get("degraded_reasons") if isinstance(payload, dict) else None

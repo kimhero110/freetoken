@@ -51,7 +51,5 @@ capabilities:
 evidence:
 - url: https://scaleway.com
   checked_at: '2026-10-26'
-- url: https://scaleway.com/pricing
-  checked_at: '2026-10-26'
 - url: https://api.scaleway.com/v1/models
   checked_at: '2026-10-26'
