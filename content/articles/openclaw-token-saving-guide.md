@@ -7,6 +7,7 @@ updated: "2026-09-02"
 author: "FreeToken Lab"
 category: "实战指南"
 tags: ["OpenClaw", "降本技巧", "Coding Plan", "5小时窗口", "智能路由"]
+related_platforms: ["deepseek", "aliyun-bailian", "volcengine", "moonshot-kimi"]
 cover: "/images/focus-01.webp"
 summary: "深入剖析 OpenClaw 5 大 Token 吞噬黑洞、5小时滑动窗口机制与 6 大极客降本技巧，让有限算力发挥 10 倍效能。"
 summary_en: "Deep dive into OpenClaw's 5 token sinkholes, 5-hour rolling window mechanics, and 6 developer hacks to cut token burn by 90%."

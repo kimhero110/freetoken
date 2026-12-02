@@ -42,7 +42,7 @@ jobs:
           CHANGED=$(git diff --name-only "$BASE_SHA"...HEAD)
           for file in $CHANGED; do
             case "$file" in
-              content/articles/*.md|data/articles.json|site/src/data/articles.json|site/public/sitemap.xml|data/meta.json)
+              content/articles/*.md|data/articles.json|site/src/data/articles.json|site/public/sitemap.xml|site/public/rss.xml|site/public/llms.txt|site/public/llms-full.txt|data/meta.json)
                 ;;
               *)
                 echo "Disallowed path in auto/article-* PR: $file" >&2
@@ -79,7 +79,7 @@ jobs:
         run: |
           git config user.name "freetoken-bot[bot]"
           git config user.email "freetoken-bot[bot]@users.noreply.github.com"
-          git add data/articles.json site/src/data/articles.json site/public/sitemap.xml data/meta.json
+          git add data/articles.json site/src/data/articles.json site/public/sitemap.xml site/public/rss.xml site/public/llms.txt site/public/llms-full.txt data/meta.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(articles): compile site data for auto article PR"
             git push origin HEAD
