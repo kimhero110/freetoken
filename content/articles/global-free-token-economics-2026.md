@@ -7,6 +7,7 @@ updated: "2026-09-02"
 author: "FreeToken Lab"
 category: "算力算账"
 tags: ["免费算力", "Token经济学", "永动机", "全网横评"]
+related_platforms: ["deepseek", "google-ai-studio", "groq", "openrouter", "siliconflow", "zhipu-ai"]
 cover: "/images/focus-02.webp"
 summary: "拉网式实测全网 40+ 免费大模型平台，测算一次性赠送池与每日循环刷新池的数学模型，打造无限续杯算力架构。"
 summary_en: "Systematic evaluation of 40+ global LLM providers, calculating mathematical models for one-time promotional grants and daily replenishing loops."

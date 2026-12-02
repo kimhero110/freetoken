@@ -14,6 +14,7 @@
       "效率工具",
       "开源"
     ],
+    "related_platforms": [],
     "cover": "/images/hero-mascot.webp",
     "summary": "在 Cursor、Claude Code 与 Windsurf 高频写代码时，最痛苦的莫过于突然撞上 429 限流。本文详解如何利用轻量透明悬浮条 QuotaBar，一眼看清 5小时用量、每周剩余额度与精准重置倒计时。",
     "summary_en": "Stop getting blindsided by HTTP 429 rate limits in Cursor, Claude Code, and Windsurf. Learn how QuotaBar tracks 5-hour sliding windows and multi-model quotas directly on your desktop.",
@@ -38,6 +39,12 @@
       "5小时窗口",
       "智能路由"
     ],
+    "related_platforms": [
+      "deepseek",
+      "aliyun-bailian",
+      "volcengine",
+      "moonshot-kimi"
+    ],
     "cover": "/images/focus-01.webp",
     "summary": "深入剖析 OpenClaw 5 大 Token 吞噬黑洞、5小时滑动窗口机制与 6 大极客降本技巧，让有限算力发挥 10 倍效能。",
     "summary_en": "Deep dive into OpenClaw's 5 token sinkholes, 5-hour rolling window mechanics, and 6 developer hacks to cut token burn by 90%.",
@@ -60,6 +67,14 @@
       "Token经济学",
       "永动机",
       "全网横评"
+    ],
+    "related_platforms": [
+      "deepseek",
+      "google-ai-studio",
+      "groq",
+      "openrouter",
+      "siliconflow",
+      "zhipu-ai"
     ],
     "cover": "/images/focus-02.webp",
     "summary": "拉网式实测全网 40+ 免费大模型平台，测算一次性赠送池与每日循环刷新池的数学模型，打造无限续杯算力架构。",
@@ -85,6 +100,13 @@
       "OneAPI",
       "高可用"
     ],
+    "related_platforms": [
+      "openrouter",
+      "groq",
+      "siliconflow",
+      "github-models",
+      "cerebras"
+    ],
     "cover": "/images/focus-03.webp",
     "summary": "手把手教你搭建轻量级 API 代理网关，将 40 家免费 Key 打包为统一的高可用接口，支持自动跨厂商故障降级与负载均衡。",
     "summary_en": "Step-by-step guide to deploying lightweight API proxy gateways, unifying 40+ free keys into a self-healing pipeline with automated fallback chains.",
@@ -108,6 +130,7 @@
       "避坑指南",
       "Agent研发"
     ],
+    "related_platforms": [],
     "cover": "/images/focus-04.webp",
     "summary": "深入剖析各大 AI 编程平台隐藏的计费机制：滑动窗口算法、请求次数与 Prompt 轮次差异，以及各大云厂商特殊接入规则。",
     "summary_en": "Deep dive into hidden AI agent billing rules: rolling window algorithms, raw request vs conversational turn disparities, and custom endpoint conventions.",

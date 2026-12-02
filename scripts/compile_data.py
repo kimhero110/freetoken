@@ -8,9 +8,11 @@ from xml.sax.saxutils import escape
 import yaml
 
 try:
+    from .check_article_freshness import find_stale_articles
     from .platform_schema import validate_platform
     from .tier1_autonomy import normalize_verification
 except ImportError:
+    from check_article_freshness import find_stale_articles
     from platform_schema import validate_platform
     from tier1_autonomy import normalize_verification
 
@@ -134,6 +136,13 @@ def validate_article_meta(slug: str, meta: dict, source: str) -> list[str]:
         or any(not isinstance(tag, str) or not tag.strip() or len(tag) > 40 for tag in tags)
     ):
         errors.append(f"{source}: tags 必须为字符串列表，最多 12 项，每项不超过 40 字符")
+    related = meta.get("related_platforms")
+    if related is not None and (
+        not isinstance(related, list)
+        or len(related) > 20
+        or any(not isinstance(item, str) or not ARTICLE_SLUG_RE.fullmatch(item) for item in related)
+    ):
+        errors.append(f"{source}: related_platforms 必须为合法平台 slug 列表，最多 20 项")
     return errors
 
 
@@ -174,6 +183,7 @@ def compile_articles():
                 "author": meta.get("author", "FreeToken Lab"),
                 "category": meta.get("category", "实战指南"),
                 "tags": meta.get("tags", ["AI算力"]),
+                "related_platforms": meta.get("related_platforms", []),
                 "cover": meta.get("cover", "/images/hero-mascot.webp"),
                 "summary": meta.get("summary", ""),
                 "summary_en": summary_en,
@@ -451,6 +461,7 @@ def compile_meta(platforms, articles):
             if isinstance(reviewed_at, str) and len(reviewed_at) >= 10:
                 review_dates.append(reviewed_at[:10])
 
+    stale = find_stale_articles(articles, platforms)
     meta = {
         "schema_version": 1,
         "platforms_count": len(platforms),
@@ -459,6 +470,16 @@ def compile_meta(platforms, articles):
         "latest_verified": _max_date(p.get("last_verified") for p in platforms),
         "latest_reviewed": _max_date(review_dates),
         "articles_count": len(articles),
+        "stale_articles_count": len(stale),
+        "stale_articles": [
+            {
+                "slug": s["slug"],
+                "updated": s["updated"],
+                "max_platform_verified": s["max_platform_verified"],
+                "stale_platforms": [sp["slug"] for sp in s["stale_platforms"]],
+            }
+            for s in stale
+        ],
         "review_supports_batch": review_supports_batch,
         "pricebook": pricebook_meta,
         "workflows": workflows,

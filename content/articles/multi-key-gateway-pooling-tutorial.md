@@ -7,6 +7,7 @@ updated: "2026-09-02"
 author: "FreeToken Lab"
 category: "架构设计"
 tags: ["多Key聚合", "网关搭建", "FreeLLMAPI", "OneAPI", "高可用"]
+related_platforms: ["openrouter", "groq", "siliconflow", "github-models", "cerebras"]
 cover: "/images/focus-03.webp"
 summary: "手把手教你搭建轻量级 API 代理网关，将 40 家免费 Key 打包为统一的高可用接口，支持自动跨厂商故障降级与负载均衡。"
 summary_en: "Step-by-step guide to deploying lightweight API proxy gateways, unifying 40+ free keys into a self-healing pipeline with automated fallback chains."
