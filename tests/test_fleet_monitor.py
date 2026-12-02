@@ -131,6 +131,18 @@ class PublisherHealthProbeTests(unittest.TestCase):
         self.assertFalse(immediate)
         self.assertIn("不可达", detail)
 
+    def test_401_auth_gated_healthz_is_treated_as_reachable(self):
+        def _opener(req, timeout=10):
+            raise HTTPError(req.full_url, 401, "Unauthorized", {}, None)
+
+        ok, immediate, detail = probe_publisher_health(
+            "https://publisher.tokens114.com/healthz",
+            opener=_opener,
+        )
+        self.assertTrue(ok)
+        self.assertFalse(immediate)
+        self.assertEqual(detail, "auth_gated_401")
+
 
 class FleetMonitorTests(unittest.TestCase):
     def test_collects_zombie_runs_failed_workflows_orphan_prs_and_publisher(self):

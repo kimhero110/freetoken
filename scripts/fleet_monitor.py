@@ -89,6 +89,9 @@ def probe_publisher_health(url: str, *, opener=None, max_heartbeat_age: int = PU
         except ValueError:
             payload = None
 
+    if status == 401:
+        return True, False, "auth_gated_401"
+
     if status != 200:
         reasons = payload.get("degraded_reasons") if isinstance(payload, dict) else None
         extra = f" ({', '.join(str(r) for r in reasons[:4])})" if isinstance(reasons, list) and reasons else ""
