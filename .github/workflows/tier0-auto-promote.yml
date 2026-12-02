@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name "freetoken-bot[bot]"
           git config user.email "freetoken-bot[bot]@users.noreply.github.com"
-          git add data/platforms/ data/candidates/ data/reviews/ data/platforms.json site/src/data/platforms.json site/public/sitemap.xml data/meta.json
+          git add data/platforms/ data/candidates/ data/reviews/ data/platforms.json site/src/data/platforms.json data/articles.json site/src/data/articles.json site/public/sitemap.xml site/public/rss.xml site/public/llms.txt site/public/llms-full.txt data/meta.json
           if git diff --cached --quiet; then
             echo "No eligible live probe promotions"
             exit 0

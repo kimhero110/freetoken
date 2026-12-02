@@ -101,7 +101,7 @@ jobs:
 
           git config user.name "freetoken-bot[bot]"
           git config user.email "4818224+freetoken-bot[bot]@users.noreply.github.com"
-          git add --all -- data/platforms data/platforms.json site/src/data/platforms.json data/reviews data/candidates .cache/hashes.json site/public/sitemap.xml data/meta.json
+          git add --all -- data/platforms data/platforms.json site/src/data/platforms.json data/articles.json site/src/data/articles.json data/reviews data/candidates .cache/hashes.json site/public/sitemap.xml site/public/rss.xml site/public/llms.txt site/public/llms-full.txt data/meta.json
           if git diff --cached --quiet; then
             echo "Review completed with no repository changes (idempotent no-op)"
             echo "noop=true" >> "$GITHUB_OUTPUT"
