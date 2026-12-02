@@ -11,7 +11,7 @@
     {
       "slug": "openclaw-token-saving-guide",
       "updated": "2026-09-02",
-      "max_platform_verified": "2026-12-01",
+      "max_platform_verified": "2026-12-02",
       "stale_platforms": [
         "deepseek",
         "aliyun-bailian",
