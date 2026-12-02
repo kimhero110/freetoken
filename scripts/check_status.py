@@ -245,10 +245,13 @@ def ledger_problems(ledger, now):
         for item in (fetch.get('sources') or [])
         if isinstance(item, dict) and isinstance(item.get('source'), str)
     }
+    ever_fetched_ids = {
+        source for (stage, source) in observations if stage == 'fetch'
+    }
     for (stage, source), (item, seen) in observations.items():
         status = item.get('status')
         stale = now - seen > STALE_SOURCE
-        if stage == 'fetch' and latest_fetch_ids and source not in latest_fetch_ids:
+        if latest_fetch_ids and source in ever_fetched_ids and source not in latest_fetch_ids:
             continue
         if not stale and status in {'failed', 'fetch_failed'}:
             problems.append(f'{stage}:{source[:24]}')
@@ -309,9 +312,12 @@ def source_failure_streaks(ledger, now):
                 status = item.get('status')
                 streak = streak + 1 if status in {'failed', 'fetch_failed'} else 0
                 history[key] = {'streak': streak, 'seen': seen, 'status': status}
+    ever_fetched_ids = {
+        source for (stage, source) in history if stage == 'fetch'
+    }
     found = {}
     for (stage, source), record in history.items():
-        if stage == 'fetch' and latest_fetch_ids and source not in latest_fetch_ids:
+        if latest_fetch_ids and source in ever_fetched_ids and source not in latest_fetch_ids:
             continue
         if record['status'] in {'failed', 'fetch_failed'} and now - record['seen'] <= STALE_SOURCE:
             found[f'{stage}:{source[:24]}'] = record['streak']
