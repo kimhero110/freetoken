@@ -120,7 +120,7 @@
     },
     "verification": "阿里云实名",
     "status": "active",
-    "last_verified": "2026-12-01",
+    "last_verified": "2026-12-02",
     "tags": [
       "限时",
       "大厂基座",
@@ -180,12 +180,12 @@
     "evidence": [
       {
         "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-        "checked_at": "2026-12-01",
-        "source_hash": "bb21c293041f86d95cf892f159f13269d000426f6f07fd20df980f63495694dc",
-        "captured_at": "2026-11-24T03:26:11.501478+00:00"
+        "checked_at": "2026-12-02",
+        "source_hash": "c046aa3230cda135197a4cac1e1c2af3f3ea5d6833097320412df83503ca33a3",
+        "captured_at": "2026-12-02T14:34:46.278604+00:00"
       }
     ],
-    "last_checked": "2026-12-01",
+    "last_checked": "2026-12-02",
     "verification_parsed": {
       "auth_methods": [
         "vendor_account"
