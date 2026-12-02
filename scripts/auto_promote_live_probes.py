@@ -4,7 +4,7 @@
 
 A capability probe candidate qualifies for Tier 0 auto-promotion ONLY when:
 - candidate_type == "capability_probe"
-- decision == "promote_live"
+- decision == "live"
 - protocol_valid is True
 - observed_status_code == 200
 
@@ -39,7 +39,7 @@ def eligible_live_probe_ids(candidates_dir: Path | None = None) -> list[str]:
         if (
             isinstance(data, dict)
             and data.get("candidate_type") == "capability_probe"
-            and data.get("decision") == "promote_live"
+            and data.get("decision") == "live"
             and data.get("protocol_valid") is True
             and data.get("observed_status_code") == 200
         ):

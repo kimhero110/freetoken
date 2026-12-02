@@ -14,6 +14,8 @@ from pathlib import Path
 
 BRANCH = "automation-state"
 MAX_BYTES = 8_000_000
+MAX_RUNS_PER_WORKFLOW = 40
+MAX_TOTAL_RUNS = 80
 
 
 class StateError(RuntimeError):
@@ -27,6 +29,32 @@ def digest(value):
 
 def empty_state():
     return {"version": 1, "calls": {}, "runs": {}, "history": {}}
+
+
+def prune_runs(state, *, max_per_workflow=MAX_RUNS_PER_WORKFLOW, max_total=MAX_TOTAL_RUNS):
+    """Keep the newest completed runs per workflow so state.json stays bounded."""
+    runs = state.get("runs")
+    if not isinstance(runs, dict) or len(runs) <= max_total:
+        return 0
+    keep_keys = set()
+    by_workflow = {}
+    for key, run in runs.items():
+        if not isinstance(run, dict) or not run.get("completed_at"):
+            keep_keys.add(key)
+            continue
+        wf = str(run.get("workflow_file") or "")
+        by_workflow.setdefault(wf, []).append((str(run["completed_at"]), key))
+    selected = []
+    for entries in by_workflow.values():
+        entries.sort(key=lambda item: (item[0], item[1]), reverse=True)
+        selected.extend(entries[:max_per_workflow])
+    selected.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    for _, key in selected[:max_total]:
+        keep_keys.add(key)
+    removed = [key for key in list(runs) if key not in keep_keys]
+    for key in removed:
+        runs.pop(key, None)
+    return len(removed)
 
 
 def validate_state(state):
@@ -80,6 +108,7 @@ class GitState:
             raise StateError("STATE_INVALID") from exc
 
     def commit(self, head, state):
+        prune_runs(state)
         validate_state(state)
         payload = json.dumps(state, ensure_ascii=False, sort_keys=True, allow_nan=False)
         with tempfile.TemporaryDirectory(prefix="check-index-") as temp:
@@ -107,6 +136,7 @@ class GitState:
             head, state = self.read(allow_missing=initialize)
             updated = copy.deepcopy(state)
             result = mutate(updated)
+            prune_runs(updated)
             if head and updated == state:
                 return result
             if self.commit(head, updated):
