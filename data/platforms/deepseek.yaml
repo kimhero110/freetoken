@@ -4,8 +4,8 @@ name: DeepSeek (深度求索)
 name_en: DeepSeek AI
 category: 国内主流
 intro: 全球大模型性价比天花板，新用户注册即送 500 万 Tokens（或 10 元代金券），支持 V3 与 R1 满血版！
-intro_en: Global efficiency frontier. 5,000,000 free tokens upon registration for DeepSeek V3 and R1 reasoning
-  models.
+intro_en: Global efficiency frontier. 5,000,000 free tokens upon registration for
+  DeepSeek V3 and R1 reasoning models.
 website: https://platform.deepseek.com/
 doc_url: https://api-docs.deepseek.com/
 api_base_url: https://api.deepseek.com
@@ -55,8 +55,8 @@ capabilities:
       env_var: DEEPSEEK_API_KEY
     verification:
       status: live
-      checked_at: '2026-09-22'
-      evidence_url: https://github.com/kimhero110/freetoken/actions/runs/35705935046
+      checked_at: '2026-12-01'
+      evidence_url: https://github.com/kimhero110/freetoken/actions/runs/46749289529
   tools:
     curl: live
     openai_python: live
