@@ -28,3 +28,8 @@ proposed:
     - 无需信用卡
     - 按量付费模式
   intro: Deepgram提供语音AI平台，涵盖语音转文字、文字转语音及语音代理API，新用户可获200美元免费额度，按量计费，无需信用卡。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-02T06:39:20.369194+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
