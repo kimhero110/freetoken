@@ -16,6 +16,7 @@ BRANCH = "automation-state"
 MAX_BYTES = 8_000_000
 MAX_RUNS_PER_WORKFLOW = 40
 MAX_TOTAL_RUNS = 80
+MAX_CALLS = 200
 
 
 class StateError(RuntimeError):
@@ -29,6 +30,23 @@ def digest(value):
 
 def empty_state():
     return {"version": 1, "calls": {}, "runs": {}, "history": {}}
+
+
+def prune_calls(state, *, max_calls=MAX_CALLS):
+    """Keep the newest call records so state.json calls dict stays bounded."""
+    calls = state.get("calls")
+    if not isinstance(calls, dict) or len(calls) <= max_calls:
+        return 0
+    ordered = sorted(
+        calls.items(),
+        key=lambda item: (str((item[1] or {}).get("created_at") or ""), item[0]),
+        reverse=True,
+    )
+    keep = {key for key, _ in ordered[:max_calls]}
+    removed = [key for key in list(calls) if key not in keep]
+    for key in removed:
+        calls.pop(key, None)
+    return len(removed)
 
 
 def prune_runs(state, *, max_per_workflow=MAX_RUNS_PER_WORKFLOW, max_total=MAX_TOTAL_RUNS):
@@ -109,6 +127,7 @@ class GitState:
 
     def commit(self, head, state):
         prune_runs(state)
+        prune_calls(state)
         validate_state(state)
         payload = json.dumps(state, ensure_ascii=False, sort_keys=True, allow_nan=False)
         with tempfile.TemporaryDirectory(prefix="check-index-") as temp:
@@ -137,6 +156,7 @@ class GitState:
             updated = copy.deepcopy(state)
             result = mutate(updated)
             prune_runs(updated)
+            prune_calls(updated)
             if head and updated == state:
                 return result
             if self.commit(head, updated):

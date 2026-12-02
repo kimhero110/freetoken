@@ -117,6 +117,29 @@ class ScheduleAndLedgerTests(unittest.TestCase):
         problems, _summary = ledger_problems(ledger, NOW.timestamp())
         self.assertEqual(problems, ['fetch:' + source[:24]])
 
+    def test_stale_unresolved_calls_expire_after_stale_source_window(self):
+        stale_key = '1' * 64
+        fresh_key = '2' * 64
+        ledger = {
+            'version': 1,
+            'history': {},
+            'runs': {},
+            'calls': {
+                stale_key: {
+                    'owner': 'o', 'run': '1', 'source': 's',
+                    'status': 'rejected_result',
+                    'created_at': (NOW - timedelta(days=5)).isoformat(),
+                },
+                fresh_key: {
+                    'owner': 'o', 'run': '2', 'source': 's',
+                    'status': 'uncertain',
+                    'created_at': (NOW - timedelta(hours=2)).isoformat(),
+                },
+            },
+        }
+        problems, _summary = ledger_problems(ledger, NOW.timestamp())
+        self.assertEqual(problems, ['call:' + fresh_key[:24]])
+
     def test_streak_counts_consecutive_failures_and_resets(self):
         source = 'b' * 64
         other = 'c' * 64

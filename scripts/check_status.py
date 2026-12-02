@@ -217,9 +217,12 @@ def ledger_problems(ledger, now):
         if not re.fullmatch(r'[a-f0-9]{64}', key) or not isinstance(call, dict):
             raise StatusError('CALL_ID_INVALID')
         status = call.get('status')
+        age = now - stamp(call['created_at'])
+        if age > STALE_SOURCE:
+            continue
         unresolved = status in {'uncertain', 'rejected_result'}
         if status == 'intent':
-            unresolved = now - stamp(call['created_at']) > 1800
+            unresolved = age > 1800
         if unresolved:
             problems.append('call:' + key[:24])
     summaries = [run for run in ledger['runs'].values()
