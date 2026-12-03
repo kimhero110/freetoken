@@ -6202,7 +6202,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-12-02",
+    "last_verified": "2026-12-03",
     "tags": [
       "雷达新源",
       "待人工复核",
@@ -6239,16 +6239,16 @@
     "evidence": [
       {
         "url": "https://you.com",
-        "checked_at": "2026-12-02",
-        "source_hash": "0c1251b5b9f4f903ec699d9d0265bfb54e4c140840cb05e9099ed388f2756f46",
-        "captured_at": "2026-12-02T18:23:10.475759+00:00"
+        "checked_at": "2026-12-03",
+        "source_hash": "cc30563d2e715db52925e495c39125de05c143f2badd42906e7daa0cb5cf7d61",
+        "captured_at": "2026-12-03T22:14:21.268065+00:00"
       },
       {
         "url": "https://api.you.com/v1/models",
         "checked_at": "2026-09-23"
       }
     ],
-    "last_checked": "2026-12-02",
+    "last_checked": "2026-12-03",
     "verification_parsed": {
       "auth_methods": [
         "email",
