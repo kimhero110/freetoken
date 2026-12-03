@@ -34,3 +34,8 @@ evidence_quotes:
 evidence_grounded: true
 autonomy_tier: tier1_guarded
 autonomy_reason: eligible_for_guarded_automerge
+review:
+  decision: rejected
+  reviewed_at: '2026-12-03T20:51:20.220087+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
