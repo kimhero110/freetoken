@@ -1,0 +1,36 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: thesmartoken
+name: SmarToken
+source_url: https://thesmartoken.com
+source_hash: a95ecae062cd2aa2dc0014df4d9dee37a7c656a92489f09d4082211854660d25
+platform_hash: 9cc40c4a8345f6b5bd77d7a7d2ae8c423d56c26115ecd0fcf02e9e6c4cca1a97
+captured_at: '2026-12-03T22:13:56.696068+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 一次性额度
+    amount: $5 trial credit
+    unit: USD
+    reset_period: 一次性
+    details: 官网：Google 登录后符合条件的新账户可获约 $5 试用 credit，再预付费充值。以 thesmartoken.com 为准。
+    details_en: 'SmarToken: eligible new accounts get about $5 trial credit after
+      Google login.'
+  intro: SmarToken：面向海外开发者的中国模型 OpenAI 兼容网关，免费额度见 free_quota（雷达入库，细节待复核）。
+proposed:
+  free_quota:
+    amount: 1
+    unit: 美元
+    type: 限时
+    conditions:
+    - 试用信用额度
+    - 需注册账户
+  intro: SmarToken 提供中国AI模型API网关，支持DeepSeek、Kimi、GLM等，兼容OpenAI格式，注册即享1美元试用金。
+evidence_quotes:
+- $1 trial credit
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
