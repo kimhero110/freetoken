@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "platforms_count": 71,
+  "active_count": 48,
+  "unverified_count": 22,
+  "latest_verified": "2026-12-02",
+  "latest_reviewed": "2026-12-02",
+  "articles_count": 5,
+  "stale_articles_count": 3,
+  "stale_articles": [
+    {
+      "slug": "openclaw-token-saving-guide",
+      "updated": "2026-09-02",
+      "max_platform_verified": "2026-12-01",
+      "stale_platforms": [
+        "deepseek",
+        "aliyun-bailian",
+        "volcengine",
+        "moonshot-kimi"
+      ]
+    },
+    {
+      "slug": "global-free-token-economics-2026",
+      "updated": "2026-09-02",
+      "max_platform_verified": "2026-10-26",
+      "stale_platforms": [
+        "deepseek",
+        "google-ai-studio",
+        "groq",
+        "openrouter",
+        "siliconflow",
+        "zhipu-ai"
+      ]
+    },
+    {
+      "slug": "multi-key-gateway-pooling-tutorial",
+      "updated": "2026-09-02",
+      "max_platform_verified": "2026-10-26",
+      "stale_platforms": [
+        "openrouter",
+        "groq",
+        "siliconflow",
+        "github-models",
+        "cerebras"
+      ]
+    }
+  ],
+  "review_supports_batch": true,
+  "pricebook": {
+    "version": "2026-12-01.1",
+    "records_count": 17
+  },
+  "workflows": {
+    "auto-merge-articles.yml": {
+      "crons": []
+    },
+    "check-monitor.yml": {
+      "crons": [
+        "0 */2 * * *"
+      ]
+    },
+    "discover.yml": {
+      "crons": [
+        "30 18 */2 * *"
+      ]
+    },
+    "probe-capabilities.yml": {
+      "crons": [
+        "17 3 * * 2"
+      ]
+    },
+    "publish.yml": {
+      "crons": []
+    },
+    "review-candidate.yml": {
+      "crons": []
+    },
+    "sync-pricebook.yml": {
+      "crons": [
+        "15 2 * * *"
+      ]
+    },
+    "tier0-auto-promote.yml": {
+      "crons": [
+        "45 3 * * 2"
+      ]
+    },
+    "tier1-auto-promote.yml": {
+      "crons": [
+        "15 1 * * *"
+      ]
+    },
+    "update.yml": {
+      "crons": [
+        "30 17 * * *",
+        "30 20 * * *",
+        "30 23 * * *"
+      ]
+    },
+    "verify-unverified.yml": {
+      "crons": [
+        "30 18 * * 1"
+      ]
+    }
+  }
+}
