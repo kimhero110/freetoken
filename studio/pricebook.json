@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.1",
+  "version": "2026-12-03.1",
   "unit": "per_million_tokens",
   "records": [
     {
@@ -8,7 +8,7 @@
       "revision": "Qwen2.5 72B Instruct",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.36",
@@ -27,7 +27,7 @@
       "revision": "Qwen: Qwen3 32B",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.08",
@@ -46,7 +46,7 @@
       "revision": "DeepSeek: DeepSeek V3",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.2574",
@@ -98,50 +98,12 @@
       }
     },
     {
-      "platform": "google-ai-studio",
-      "model": "gemini-2.5-flash",
-      "revision": "Google: Gemini 2.5 Flash",
-      "currency": "USD",
-      "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
-      "evidence": "documented",
-      "peak": {
-        "input": "0.3",
-        "cached": "0.03",
-        "output": "2.5"
-      },
-      "offpeak": {
-        "input": "0.3",
-        "cached": "0.03",
-        "output": "2.5"
-      }
-    },
-    {
-      "platform": "google-ai-studio",
-      "model": "gemini-2.5-pro",
-      "revision": "Google: Gemini 2.5 Pro",
-      "currency": "USD",
-      "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
-      "evidence": "documented",
-      "peak": {
-        "input": "1.25",
-        "cached": "0.125",
-        "output": "10"
-      },
-      "offpeak": {
-        "input": "1.25",
-        "cached": "0.125",
-        "output": "10"
-      }
-    },
-    {
       "platform": "meta-llama",
       "model": "llama-3.3-70b-instruct",
       "revision": "Meta: Llama 3.3 70B Instruct",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.59",
@@ -160,7 +122,7 @@
       "revision": "Meta: Llama 4 Maverick",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.35",
@@ -179,7 +141,7 @@
       "revision": "Mistral: Mistral Small 3.1 24B",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.351",
@@ -198,7 +160,7 @@
       "revision": "OpenAI: GPT-4.1",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "2",
@@ -217,7 +179,7 @@
       "revision": "OpenAI: GPT-4.1 Mini",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.4",
@@ -236,7 +198,7 @@
       "revision": "OpenAI: GPT-4o",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "2.5",
@@ -255,7 +217,7 @@
       "revision": "OpenAI: GPT-4o-mini",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.15",
@@ -274,7 +236,7 @@
       "revision": "OpenAI: GPT-5",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "1.25",
@@ -293,7 +255,7 @@
       "revision": "OpenAI: GPT-5 Mini",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.25",
@@ -312,7 +274,7 @@
       "revision": "Z.ai: GLM 4.5",
       "currency": "USD",
       "source": "https://openrouter.ai/api/v1/models",
-      "checked_at": "2026-12-01",
+      "checked_at": "2026-12-03",
       "evidence": "documented",
       "peak": {
         "input": "0.6",

@@ -47,8 +47,8 @@
   ],
   "review_supports_batch": true,
   "pricebook": {
-    "version": "2026-12-01.1",
-    "records_count": 17
+    "version": "2026-12-03.1",
+    "records_count": 15
   },
   "workflows": {
     "auto-merge-articles.yml": {
