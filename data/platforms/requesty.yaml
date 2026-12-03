@@ -19,7 +19,7 @@ free_quota:
     required.
 verification: 邮箱/GitHub
 status: active
-last_verified: '2026-12-01'
+last_verified: '2026-12-03'
 tags:
 - 雷达新源
 - 待人工复核
@@ -49,7 +49,7 @@ evidence:
 - url: https://requesty.ai
   checked_at: '2026-10-26'
 - url: https://requesty.ai/pricing
-  checked_at: '2026-12-01'
-  source_hash: 21e8d2883bd4f1a076feba5a344dcd9e5c9dcc14385d90a0121894f0e214784d
-  captured_at: '2026-11-24T04:58:54.678337+00:00'
-last_checked: '2026-12-01'
+  checked_at: '2026-12-03'
+  source_hash: 6013186891f76513adbe995ffa948c101d824c2ce99d483658332ea017871ede
+  captured_at: '2026-12-03T20:44:40.796108+00:00'
+last_checked: '2026-12-03'
