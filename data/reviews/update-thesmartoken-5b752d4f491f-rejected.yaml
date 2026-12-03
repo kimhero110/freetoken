@@ -29,3 +29,8 @@ proposed:
     - 仅限符合条件的账户
     - 具体规则见活动条款
   intro: SmarToken 聚合 DeepSeek、Kimi、GLM 等国产模型，提供 OpenAI 兼容 API；符合条件的新账户可获 1 美元试用额度。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-03T22:22:05.141440+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

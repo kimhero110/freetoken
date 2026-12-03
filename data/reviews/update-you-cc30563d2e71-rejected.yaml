@@ -32,3 +32,8 @@ grounding_errors:
 - no_evidence_quotes
 autonomy_tier: tier1_guarded
 autonomy_reason: eligible_for_guarded_automerge
+review:
+  decision: rejected
+  reviewed_at: '2026-12-03T22:22:05.147076+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
