@@ -1,0 +1,39 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: gladia
+name: Gladia | AI Audio Infrastructure for Voice Product
+source_url: https://gladia.io/pricing
+source_hash: 92ee953f8f87b4f7b193f57795da87cb2e22e3a60a38d7bb011fedb9953aa173
+platform_hash: 83c8d23eb7bfb2c4d540c56657c5d5cf88913ab7249f41df1db4b5488386d56f
+captured_at: '2026-12-04T11:38:10.975488+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 限时赠送
+    amount: 50 欧元
+    unit: EUR Credits (1年有效)
+    reset_period: 一次性
+    details: 新用户注册送 50 欧元免费额度，有效期 1 年，可转录约 312 小时异步音频或 73 小时实时流音频。
+    details_en: New accounts receive €50 in free credits valid for one year (approx.
+      312 hours async transcription).
+  intro: Gladia 语音与音频 AI 基础设施平台，新用户注册即送 50 欧元免费额度（有效期 1 年）。
+proposed:
+  free_quota:
+    amount: 50
+    unit: 元
+    type: 限时
+    conditions:
+    - 新账户可获得
+    - 有效期为一年
+    - 以预付费信用额度形式发放
+  intro: Gladia语音转文字API按量付费，新用户赠50欧元免费额度，有效期一年，支持异步与实时转录。
+evidence_quotes:
+- No subscriptions, no unused minutes. Top up credits, pay only for the audio you
+  process, and save more as you grow with automatic volume discounts and bonus credits.
+  Simple, usage-based pricing. Start with 50€ free.
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
