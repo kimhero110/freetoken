@@ -4325,16 +4325,19 @@
       "flux"
     ],
     "free_quota": {
-      "type": "永久免费",
-      "amount": "完全免费",
-      "unit": "免注册 / 免 API Key",
+      "type": "永久",
+      "amount": 1,
+      "unit": "完全免费开放调用",
       "reset_period": "永久",
       "details": "无需注册账号或创建 API Key，直接向接口发起请求即可生成文本或 FLUX 图像。",
-      "details_en": "Completely free and keyless access for text and image generation."
+      "details_en": "Completely free and keyless access for text and image generation.",
+      "conditions": [
+        "免注册或免费 API 调用"
+      ]
     },
     "verification": "无需注册",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-04",
     "tags": [
       "永久",
       "免注册",
@@ -4389,12 +4392,12 @@
     "evidence": [
       {
         "url": "https://gen.pollinations.ai/llms.txt",
-        "checked_at": "2026-10-26",
-        "source_hash": "6af69e5140ba2cb26a1dc4e8c759f5cfea4635e308e2488794fed8eaa191893b",
-        "captured_at": "2026-10-26T08:49:18.773560+00:00"
+        "checked_at": "2026-12-04",
+        "source_hash": "d1f671b1d4bc167c3b3148291d1b27c9e84d645e0069fe1fcac1a00cacd85e97",
+        "captured_at": "2026-12-02T14:36:19.848808+00:00"
       }
     ],
-    "last_checked": "2026-10-26",
+    "last_checked": "2026-12-04",
     "verification_parsed": {
       "auth_methods": [
         "none"
