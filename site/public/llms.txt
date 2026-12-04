@@ -51,7 +51,7 @@
 - [Novita AI](https://freetokens.info/en/platform/novita-ai/): 0.5-2 美元 USD Credits (约数百万Tokens) (card unverified) — Fast and affordable serverless LLM platform. $0.5-$2 free credits on sign-up with low pricing.
 - [NVIDIA NIM](https://freetokens.info/en/platform/nvidia-nim/): 1000 Credits (约 4000 万 Tokens) (card unverified) — Official NVIDIA enterprise inference platform. 1,000 free API credits (~40M tokens) hosted on H100 clusters.
 - [OpenRouter](https://freetokens.info/en/platform/openrouter/): 永久免费 20 RPM (30+款免费模型) (card unverified) — Global LLM unified gateway. Permanent free access to 30+ open-source models with ':free' suffix.
-- [Pollinations AI](https://freetokens.info/en/platform/pollinations/): 完全免费 免注册 / 免 API Key (card unverified) — Completely free, open-source, keyless multimodal generation API for images and text.
+- [Pollinations AI](https://freetokens.info/en/platform/pollinations/): 1 完全免费开放调用 (card unverified) — Completely free, open-source, keyless multimodal generation API for images and text.
 - [Requesty](https://freetokens.info/en/platform/requesty/): 200 Requests / 天 (免费模型) (card unverified) — Requesty: discovered by radar; free tier and models unverified.
 - [SambaNova Cloud](https://freetokens.info/en/platform/sambanova/): 永久免费层 5-10 RPM (card unverified) — SN40L custom silicon cloud. Permanent free tier for full-parameter DeepSeek R1 671B and Llama 3.3.
 - [China National Supercomputer SCNet](https://freetokens.info/en/platform/scnet/): 1000 万 Tokens (算力补贴券) (card unverified) — China's national supercomputing AI grid. 10,000,000 free tokens voucher upon developer registration.

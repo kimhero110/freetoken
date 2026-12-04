@@ -438,8 +438,8 @@ Canonical site: https://freetokens.info/
 ## Pollinations AI (pollinations)
 - URL (EN): https://freetokens.info/en/platform/pollinations/
 - URL (ZH): https://freetokens.info/platform/pollinations/
-- Status: active | Category: 多模态生图 | Last verified: 2026-10-26
-- Free Quota: 完全免费 免注册 / 免 API Key (永久)
+- Status: active | Category: 多模态生图 | Last verified: 2026-12-04
+- Free Quota: 1 完全免费开放调用 (永久)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: rest
 - Summary: Completely free, open-source, keyless multimodal generation API for images and text.
