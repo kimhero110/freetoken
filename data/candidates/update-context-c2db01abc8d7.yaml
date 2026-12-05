@@ -1,0 +1,36 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: context
+name: Context.dev
+source_url: https://context.dev
+source_hash: c2db01abc8d7ab0e2ecbe87e2d6367a6d23cc56641dc9baf6af3be541d95e48b
+platform_hash: 3a973b66f44783658796c634504700afd03a150088e48deef27c648647539e89
+captured_at: '2026-12-05T00:02:41.785288+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 月度额度
+    amount: 1000 credits/月
+    unit: Credits
+    reset_period: 每月
+    details: 官网定价 Free：$0、约 1000 API credits/月、无需绑卡；标准 scrape 约 1 credit。以 context.dev/pricing
+      为准。
+    details_en: 'Context.dev Free: ~1000 API credits/month, no card required.'
+  intro: Context.dev：面向 AI Agent 的网页抓取 / Web Data API，免费额度见 free_quota（雷达入库，细节待复核）。
+proposed:
+  free_quota:
+    amount: 1000
+    unit: credits
+    type: 限时
+    conditions:
+    - 无需信用卡
+    - 注册即送
+  intro: Context.dev提供免费API额度，无需信用卡即可开始使用，支持网页抓取与搜索，助力AI代理高效获取数据。
+evidence_quotes:
+- 1,000 free credits. No card required.
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
