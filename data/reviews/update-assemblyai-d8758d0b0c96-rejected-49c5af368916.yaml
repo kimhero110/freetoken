@@ -36,3 +36,8 @@ verification_conclusion: has_free_tier
 verification_reasons:
 - candidate:update-assemblyai-d8758d0b0c96
 - extracted_positive_quota
+review:
+  decision: rejected
+  reviewed_at: '2026-12-08T06:13:43.483653+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

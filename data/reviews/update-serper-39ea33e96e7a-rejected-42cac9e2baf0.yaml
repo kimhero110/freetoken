@@ -37,3 +37,8 @@ verification_conclusion: unclear
 verification_reasons:
 - candidate:update-serper-39ea33e96e7a
 - extraction_inconclusive
+review:
+  decision: rejected
+  reviewed_at: '2026-12-08T06:13:43.504566+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
