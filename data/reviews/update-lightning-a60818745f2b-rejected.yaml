@@ -28,3 +28,8 @@ proposed:
     type: 限时
     conditions: []
   intro: Lightning AI 为新用户提供50小时免费GPU额度，支持按需获取、弹性扩展，助力开发者高效构建、训练和部署专属AI模型。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-08T05:56:31.101338+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
