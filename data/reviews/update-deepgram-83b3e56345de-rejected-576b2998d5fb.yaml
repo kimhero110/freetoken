@@ -36,3 +36,8 @@ verification_conclusion: has_free_tier
 verification_reasons:
 - candidate:update-deepgram-83b3e56345de
 - extracted_positive_quota
+review:
+  decision: rejected
+  reviewed_at: '2026-12-08T06:13:43.494309+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
