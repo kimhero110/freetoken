@@ -1,0 +1,34 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: assemblyai
+name: AssemblyAI
+source_url: https://assemblyai.com/pricing
+source_hash: 0340ef069346b24cc1e3a582bb0063349dfb958e2b7d013dcb6decf946a96ea4
+platform_hash: 184fad815835d266b623c52410eac10f33625a37ea01ac82a2682366d5e149bb
+captured_at: '2026-12-09T02:51:59.139680+00:00'
+extractor:
+  type: declarative_rule
+  rule: assemblyai
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 一次性额度
+    amount: $50
+    unit: USD
+    reset_period: 一次性
+    details: 官方定价页：注册赠送 $50 免费额度，无需绑卡；用尽后需升级。以 assemblyai.com/pricing 为准。
+    details_en: 'AssemblyAI pricing: $50 free credits on signup, no card required.'
+  intro: AssemblyAI：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
+proposed:
+  free_quota:
+    amount: 50
+    unit: USD Free Credits
+    type: 限时
+    conditions:
+    - 注册 AssemblyAI 开发者账号
+  intro: AssemblyAI：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
+evidence_quotes:
+- $50 in free credits
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
