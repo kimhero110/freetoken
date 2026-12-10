@@ -15,7 +15,7 @@ Canonical site: https://freetokens.info/
 ## Alibaba Cloud Bailian (aliyun-bailian)
 - URL (EN): https://freetokens.info/en/platform/aliyun-bailian/
 - URL (ZH): https://freetokens.info/platform/aliyun-bailian/
-- Status: active | Category: 大厂云服务 | Last verified: 2026-12-09
+- Status: active | Category: 大厂云服务 | Last verified: 2026-12-10
 - Free Quota: 100 万 Tokens (90天有效) (一次性)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: openai
