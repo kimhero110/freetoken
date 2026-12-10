@@ -23,7 +23,7 @@ free_quota:
     valid for 90 days.
 verification: 阿里云实名
 status: active
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 tags:
 - 限时
 - 大厂基座
@@ -69,7 +69,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://help.aliyun.com/zh/model-studio/new-free-quota
-  checked_at: '2026-12-09'
-  source_hash: 53b5d2657d52c42af86c2b35c91c0718041be330863b4a70e291d89245585301
-  captured_at: '2026-12-09T02:51:56.113563+00:00'
-last_checked: '2026-12-09'
+  checked_at: '2026-12-10'
+  source_hash: 9a69e5f59155b36ac254aafc9eecf57028e589dabce08a76399753534d9ffb46
+  captured_at: '2026-12-10T07:04:00.319959+00:00'
+last_checked: '2026-12-10'

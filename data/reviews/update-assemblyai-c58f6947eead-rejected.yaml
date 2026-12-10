@@ -2,13 +2,13 @@ candidate_type: platform_update
 status: pending_review
 platform_slug: assemblyai
 name: AssemblyAI
-source_url: https://assemblyai.com
-source_hash: 8891da31b1a85dda69cf46d079709182d6f980ebc5f3f47a24be55f3f32f4c72
+source_url: https://assemblyai.com/pricing
+source_hash: c58f6947eead08ca66b0b248ae66a1a0bb56f2efb763ef48ce5357fbd90cfe53
 platform_hash: 184fad815835d266b623c52410eac10f33625a37ea01ac82a2682366d5e149bb
-captured_at: '2026-12-10T07:04:13.368808+00:00'
+captured_at: '2026-12-10T07:04:14.052681+00:00'
 extractor:
-  provider: witkit
-  model: deepseek-v4-flash
+  type: declarative_rule
+  rule: assemblyai
 evidence_excerpt: ''
 current:
   free_quota:
@@ -22,13 +22,18 @@ current:
 proposed:
   free_quota:
     amount: 50
-    unit: 美元
+    unit: USD Free Credits
     type: 限时
     conditions:
-    - 面向初创企业（Startups）
-  intro: AssemblyAI语音AI平台为初创企业提供50美元免费额度，可用于语音转文字、文本转语音等API服务，助您快速构建语音应用。
+    - 注册 AssemblyAI 开发者账号
+  intro: AssemblyAI：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
 evidence_quotes:
-- Start building with $50 in free credits
+- $50 in free credits
 evidence_grounded: true
 autonomy_tier: tier1_guarded
 autonomy_reason: eligible_for_guarded_automerge
+review:
+  decision: rejected
+  reviewed_at: '2026-12-10T07:15:05.060391+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
