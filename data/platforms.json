@@ -5464,7 +5464,7 @@
     },
     "verification": "腾讯云实名",
     "status": "active",
-    "last_verified": "2026-10-26",
+    "last_verified": "2026-12-10",
     "tags": [
       "限时",
       "大厂基座",
@@ -5524,12 +5524,12 @@
     "evidence": [
       {
         "url": "https://cloud.tencent.com/product/tclm",
-        "checked_at": "2026-10-26",
-        "source_hash": "f695e5f55e8df224a93a2401ad061ec9fc8669a76575df35fc0b4edeb3bebc48",
-        "captured_at": "2026-10-26T08:49:19.238505+00:00"
+        "checked_at": "2026-12-10",
+        "source_hash": "f526f388e30c6500de11c8e064e6c55d1c5a0676be83fdea15d7a8f7ed1c7eec",
+        "captured_at": "2026-12-10T09:03:22.077750+00:00"
       }
     ],
-    "last_checked": "2026-10-26",
+    "last_checked": "2026-12-10",
     "verification_parsed": {
       "auth_methods": [
         "vendor_account"
