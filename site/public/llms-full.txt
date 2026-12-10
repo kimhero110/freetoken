@@ -555,7 +555,7 @@ Canonical site: https://freetokens.info/
 ## Tencent Hunyuan (tencent-hunyuan)
 - URL (EN): https://freetokens.info/en/platform/tencent-hunyuan/
 - URL (ZH): https://freetokens.info/platform/tencent-hunyuan/
-- Status: active | Category: 大厂云服务 | Last verified: 2026-10-26
+- Status: active | Category: 大厂云服务 | Last verified: 2026-12-10
 - Free Quota: 100 万 Tokens (一次性)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: openai
