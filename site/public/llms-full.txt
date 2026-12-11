@@ -222,7 +222,7 @@ Canonical site: https://freetokens.info/
 ## Gladia (gladia)
 - URL (EN): https://freetokens.info/en/platform/gladia/
 - URL (ZH): https://freetokens.info/platform/gladia/
-- Status: active | Category: 海外探索 | Last verified: 2026-12-01
+- Status: active | Category: 海外探索 | Last verified: 2026-12-11
 - Free Quota: 50 欧元 EUR Credits (1年有效) (一次性)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: see official docs
