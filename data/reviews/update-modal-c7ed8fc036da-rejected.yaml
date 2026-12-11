@@ -27,3 +27,8 @@ proposed:
     type: 每日
     conditions: []
   intro: Modal提供按秒计费的GPU和CPU服务，Starter计划每月赠送30美元免费额度，适合小团队和独立开发者快速上手。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-11T10:39:38.774938+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
