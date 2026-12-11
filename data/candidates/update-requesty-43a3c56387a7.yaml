@@ -1,0 +1,36 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: requesty
+name: 'Requesty: AI Gateway & LLM Router for 600+ Models'
+source_url: https://requesty.ai/pricing
+source_hash: 43a3c56387a78ddbd503c38f29853820b3237ec6a921ff1e51469b6d8761bf9c
+platform_hash: 24e0bba5d395e5a749a848cce8bd9ffd4f3180177f1962c64fc436f584e4ce0e
+captured_at: '2026-12-11T10:35:30.722521+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 每日刷新
+    amount: '200'
+    unit: Requests / 天 (免费模型)
+    reset_period: 每日刷新
+    details: 每日免费提供 200 次请求额度，可免费调用平台支持的所有免费模型，无需绑定信用卡。
+    details_en: Start free with 200 requests a day on all free models, no credit card
+      required.
+  intro: AI 网关与大模型路由平台，每日免费提供 200 次请求额度访问所有免费模型，无需绑定信用卡。
+proposed:
+  free_quota:
+    amount: 200
+    unit: 次/天
+    type: 每日
+    conditions:
+    - 仅限免费模型
+    - 无需信用卡
+  intro: Requesty 免费层提供每日 200 次请求，覆盖全部免费模型，含路由、缓存与欧盟数据驻留，无需信用卡即可开始。
+evidence_quotes:
+- 200 requests per day
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
