@@ -546,7 +546,7 @@ Canonical site: https://freetokens.info/
 ## Tavily AI (tavily)
 - URL (EN): https://freetokens.info/en/platform/tavily/
 - URL (ZH): https://freetokens.info/platform/tavily/
-- Status: active | Category: 搜索与工具 | Last verified: 2026-12-01
+- Status: active | Category: 搜索与工具 | Last verified: 2026-12-12
 - Free Quota: 1000 次 Search API Calls / 月 (每月刷新)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: rest
