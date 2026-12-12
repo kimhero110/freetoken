@@ -1,0 +1,644 @@
+# FreeToken Full Provider Index
+
+Total providers: 71 | Operational: 48
+Canonical site: https://freetokens.info/
+
+## AI21 Labs (Jamba) (ai21-labs)
+- URL (EN): https://freetokens.info/en/platform/ai21-labs/
+- URL (ZH): https://freetokens.info/platform/ai21-labs/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 10 美元 USD Credits (3个月有效) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Innovative SSM-Transformer hybrid models. $10 free developer credits upon sign-up with 256K context.
+
+## Alibaba Cloud Bailian (aliyun-bailian)
+- URL (EN): https://freetokens.info/en/platform/aliyun-bailian/
+- URL (ZH): https://freetokens.info/platform/aliyun-bailian/
+- Status: active | Category: 大厂云服务 | Last verified: 2026-12-10
+- Free Quota: 100 万 Tokens (90天有效) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Alibaba Cloud enterprise platform offering Qwen 2.5, Qwen-Max, and Wanx multimodal models with free credits.
+
+## AnyAPI.ai (anyapi)
+- URL (EN): https://freetokens.info/en/platform/anyapi/
+- URL (ZH): https://freetokens.info/platform/anyapi/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: Free plan 试用额度 Credits (待核实)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: AnyAPI.ai: OpenAI-compatible gateway to 400+ models; see free_quota (radar intake).
+
+## AssemblyAI (assemblyai)
+- URL (EN): https://freetokens.info/en/platform/assemblyai/
+- URL (ZH): https://freetokens.info/platform/assemblyai/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: $50 USD (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: AssemblyAI: developer API platform; see free_quota (radar intake, details to verify).
+
+## Atlascloud (atlascloud)
+- URL (EN): https://freetokens.info/en/platform/atlascloud/
+- URL (ZH): https://freetokens.info/platform/atlascloud/
+- Status: active | Category: 海外探索 | Last verified: 2026-12-01
+- Free Quota: 无免费额度 None (无免费层)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Atlascloud: discovered by radar; free tier and models unverified.
+
+## Baichuan AI (baichuan-ai)
+- URL (EN): https://freetokens.info/en/platform/baichuan-ai/
+- URL (ZH): https://freetokens.info/platform/baichuan-ai/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 1000 万 Tokens (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Leading Chinese LLM founded by Sogou CEO. 10M tokens on sign-up, specialized in Chinese NLP and healthcare.
+
+## Baidu Qianfan Platform (baidu-qianfan)
+- URL (EN): https://freetokens.info/en/platform/baidu-qianfan/
+- URL (ZH): https://freetokens.info/platform/baidu-qianfan/
+- Status: active | Category: 大厂云服务 | Last verified: 2026-12-01
+- Free Quota: 永久免费 ERNIE-Speed/Lite 系列不限量 (永久)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Baidu AI Cloud platform. ERNIE-Speed and ERNIE-Lite models are permanently free for all developers.
+
+## Baseten (baseten)
+- URL (EN): https://freetokens.info/en/platform/baseten/
+- URL (ZH): https://freetokens.info/platform/baseten/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: $30 USD (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Baseten: inference / Model APIs platform; see free_quota (radar intake).
+
+## Cerebras Inference (cerebras)
+- URL (EN): https://freetokens.info/en/platform/cerebras/
+- URL (ZH): https://freetokens.info/platform/cerebras/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 100 万 Tokens / 天 (每日刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: World's fastest wafer-scale inference engine (1800+ tokens/s). 1,000,000 free tokens daily.
+
+## Chutes AI (chutes-ai)
+- URL (EN): https://freetokens.info/en/platform/chutes-ai/
+- URL (ZH): https://freetokens.info/platform/chutes-ai/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 免费试用额度 Requests (注册赠送)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Decentralized serverless AI compute. Provides instant drop-in open LLM APIs and free exploration tier.
+
+## Cloudflare Workers AI (cloudflare-workers-ai)
+- URL (EN): https://freetokens.info/en/platform/cloudflare-workers-ai/
+- URL (ZH): https://freetokens.info/platform/cloudflare-workers-ai/
+- Status: active | Category: 大厂云服务 | Last verified: 2026-10-26
+- Free Quota: 10,000 Neurons / 天 (约数十万Tokens) (每日刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Serverless GPU inference at the edge. 10,000 free Neurons daily (~100K-300K tokens).
+
+## Cohere (cohere)
+- URL (EN): https://freetokens.info/en/platform/cohere/
+- URL (ZH): https://freetokens.info/platform/cohere/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: Trial Key 1000次/月 (10-20 RPM) (每月刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Top enterprise NLP provider. Trial Key is permanently free for Command R+ and world-class Rerank models.
+
+## Context.dev (context)
+- URL (EN): https://freetokens.info/en/platform/context/
+- URL (ZH): https://freetokens.info/platform/context/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 1000 credits/月 Credits (每月)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Context.dev: web data / scrape API for AI agents; see free_quota (radar intake).
+
+## Deepgram (deepgram)
+- URL (EN): https://freetokens.info/en/platform/deepgram/
+- URL (ZH): https://freetokens.info/platform/deepgram/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: $200 USD (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Deepgram: developer API platform; see free_quota (radar intake, details to verify).
+
+## DeepInfra (deepinfra)
+- URL (EN): https://freetokens.info/en/platform/deepinfra/
+- URL (ZH): https://freetokens.info/platform/deepinfra/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 5 美元体验金 (注册赠送)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Ultra-fast serverless AI inference platform. Free trial credits for new accounts with full OpenAI SDK compatibility.
+
+## DeepSeek AI (deepseek)
+- URL (EN): https://freetokens.info/en/platform/deepseek/
+- URL (ZH): https://freetokens.info/platform/deepseek/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 500 万 Tokens (或 10 元代金券) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Global efficiency frontier. 5,000,000 free tokens upon registration for DeepSeek V3 and R1 reasoning models.
+
+## ElevenLabs (elevenlabs)
+- URL (EN): https://freetokens.info/en/platform/elevenlabs/
+- URL (ZH): https://freetokens.info/platform/elevenlabs/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 10000 credits/月 Credits (每月)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: ElevenLabs: developer API platform; see free_quota (radar intake, details to verify).
+
+## Exa (exa)
+- URL (EN): https://freetokens.info/en/platform/exa/
+- URL (ZH): https://freetokens.info/platform/exa/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: $10/月 + $10 入门 USD (每月)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Exa: developer API platform; see free_quota (radar intake, details to verify).
+
+## fal.ai (fal)
+- URL (EN): https://freetokens.info/en/platform/fal/
+- URL (ZH): https://freetokens.info/platform/fal/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 有限免费日生成 Requests (每日)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: fal.ai: developer API platform; see free_quota (radar intake, details to verify).
+
+## Featherless AI (featherless-ai)
+- URL (EN): https://freetokens.info/en/platform/featherless-ai/
+- URL (ZH): https://freetokens.info/platform/featherless-ai/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 免费试用配额 Tokens (注册赠送)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Serverless inference cloud with 1,000+ open-source LLMs. Free trial credits included with drop-in OpenAI protocol compatibility.
+
+## Firecrawl (firecrawl)
+- URL (EN): https://freetokens.info/en/platform/firecrawl/
+- URL (ZH): https://freetokens.info/platform/firecrawl/
+- Status: active | Category: 海外探索 | Last verified: 2026-12-02
+- Free Quota: 1000 Credits / 月 (约1000页) (每月刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Firecrawl: discovered by radar; free tier and models unverified.
+
+## Fireworks AI (fireworks-ai)
+- URL (EN): https://freetokens.info/en/platform/fireworks-ai/
+- URL (ZH): https://freetokens.info/platform/fireworks-ai/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 1 美元 USD Credit (约500万Tokens) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: High-performance inference platform. $1 free credit (~5,000,000 tokens) on sign-up with ultra-low latency.
+
+## getimg.ai (getimg)
+- URL (EN): https://freetokens.info/en/platform/getimg/
+- URL (ZH): https://freetokens.info/platform/getimg/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 待核实 Credits (待核实)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: getimg.ai: developer API platform; see free_quota (radar intake, details to verify).
+
+## GitHub Models (github-models)
+- URL (EN): https://freetokens.info/en/platform/github-models/
+- URL (ZH): https://freetokens.info/platform/github-models/
+- Status: expired | Category: 大厂云服务 | Last verified: 2026-10-26
+- Free Quota: 0 已下线 (无)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Official GitHub & Azure playground. Free daily rate limits across GPT-4o, Claude 3.5, and DeepSeek R1.
+
+## Gladia (gladia)
+- URL (EN): https://freetokens.info/en/platform/gladia/
+- URL (ZH): https://freetokens.info/platform/gladia/
+- Status: active | Category: 海外探索 | Last verified: 2026-12-11
+- Free Quota: 50 欧元 EUR Credits (1年有效) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Gladia: discovered by radar; free tier and models unverified.
+
+## GMI Cloud x MiniMax (gmi-cloud-minimax)
+- URL (EN): https://freetokens.info/en/platform/gmi-cloud-minimax/
+- URL (ZH): https://freetokens.info/platform/gmi-cloud-minimax/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 20 亿 Tokens (限时巨量补贴) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Massive compute grant: 2,000,000,000 free tokens for MiniMax-Text-01 with 245K context window.
+
+## Google AI Studio (Gemini) (google-ai-studio)
+- URL (EN): https://freetokens.info/en/platform/google-ai-studio/
+- URL (ZH): https://freetokens.info/platform/google-ai-studio/
+- Status: active | Category: 大厂基座 | Last verified: 2026-10-26
+- Free Quota: 1500 次 / 天 Requests (约 1000 万 Tokens/天) (每日刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Official Google API. 1,500 free requests per day (~10M tokens) for Gemini 2.5 Flash with 1M context.
+
+## Groq LPU Acceleration (groq)
+- URL (EN): https://freetokens.info/en/platform/groq/
+- URL (ZH): https://freetokens.info/platform/groq/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 永久免费层 30 RPM / 14,400 RPD (每日刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: World-record LPU inference (500-800 t/s). Generous permanent free tier with 30 RPM.
+
+## Hugging Face Serverless Inference (huggingface-inference)
+- URL (EN): https://freetokens.info/en/platform/huggingface-inference/
+- URL (ZH): https://freetokens.info/platform/huggingface-inference/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 300 次 / 小时 Requests (永久免费) (每小时重置)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Official Serverless Inference API by Hugging Face. Free access to 300+ open-source models with 300 req/hr tier.
+
+## Hyperbolic (hyperbolic)
+- URL (EN): https://freetokens.info/en/platform/hyperbolic/
+- URL (ZH): https://freetokens.info/platform/hyperbolic/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 10 美元 USD Credits (约数千万Tokens) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Decentralized GPU cloud. $10 free developer credits for DeepSeek R1 671B full-parameter inference.
+
+## Inception Labs (inceptionlabs)
+- URL (EN): https://freetokens.info/en/platform/inceptionlabs/
+- URL (ZH): https://freetokens.info/platform/inceptionlabs/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 1亿 tokens Tokens (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Inception Labs: Mercury diffusion LLM API; see free_quota (radar intake).
+
+## Infini-AI (Infinence) (infini-ai)
+- URL (EN): https://freetokens.info/en/platform/infini-ai/
+- URL (ZH): https://freetokens.info/platform/infini-ai/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 数十元代金券 约数百万Tokens (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Tsinghua spin-off multi-chip AI platform. Tens of RMB in free credits with domestic GPU acceleration.
+
+## Infron (infron)
+- URL (EN): https://freetokens.info/en/platform/infron/
+- URL (ZH): https://freetokens.info/platform/infron/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: :free 模型约 1000 req/日 Requests (每日)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Infron: multi-model inference gateway with :free models; see free_quota (radar intake).
+
+## Jina AI (jina-ai)
+- URL (EN): https://freetokens.info/en/platform/jina-ai/
+- URL (ZH): https://freetokens.info/platform/jina-ai/
+- Status: active | Category: 搜索与工具 | Last verified: 2026-10-26
+- Free Quota: 1000 万 Tokens (免鉴权可直接用) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: rest
+- Summary: Developer toolkit for RAG & LLM web reading. 10,000,000 free tokens for r.jina.ai and s.jina.ai.
+
+## Lightning AI (lightning)
+- URL (EN): https://freetokens.info/en/platform/lightning/
+- URL (ZH): https://freetokens.info/platform/lightning/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 5 credits 起 + 免费 Studio USD (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Lightning AI: Studios, compute, and Model APIs; see free_quota (radar intake).
+
+## 01.AI (Yi Models) (lingyiwanwu-01)
+- URL (EN): https://freetokens.info/en/platform/lingyiwanwu-01/
+- URL (ZH): https://freetokens.info/platform/lingyiwanwu-01/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 1000 万 Tokens (或 20 元代金券) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Founded by Kai-Fu Lee. 20 RMB (~10M tokens) on registration for Yi-Lightning & Yi-Large.
+
+## Linkup (linkup)
+- URL (EN): https://freetokens.info/en/platform/linkup/
+- URL (ZH): https://freetokens.info/platform/linkup/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 4000 queries Requests (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Linkup: developer API platform; see free_quota (radar intake, details to verify).
+
+## LLM7.io (llm7)
+- URL (EN): https://freetokens.info/en/platform/llm7/
+- URL (ZH): https://freetokens.info/platform/llm7/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 100000 tokens/日 Tokens (每日)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: LLM7.io: developer API platform; see free_quota (radar intake, details to verify).
+
+## Manus AI (manus)
+- URL (EN): https://freetokens.info/en/platform/manus/
+- URL (ZH): https://freetokens.info/platform/manus/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 1000000000000 tokens (活动期间)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: custom
+- Summary: Leading autonomous AI Agent platform. Official 1 Trillion free AI tokens campaign for developers to build and host full-stack intelligent web apps.
+
+## MiniMax AI (minimax)
+- URL (EN): https://freetokens.info/en/platform/minimax/
+- URL (ZH): https://freetokens.info/platform/minimax/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 1500 万 Tokens (或 15 元代金券) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Trillion-parameter MoE foundation model. 15,000,000 free tokens for MiniMax-Text-01 and TTS.
+
+## Mistral AI (mistral-ai)
+- URL (EN): https://freetokens.info/en/platform/mistral-ai/
+- URL (ZH): https://freetokens.info/platform/mistral-ai/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 永久免费层 1 RPS / 500k TPM (永久)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Europe's leading AI lab. Permanent free experimentation tier with 1 RPS for Mistral Large and Codestral.
+
+## Modal (modal)
+- URL (EN): https://freetokens.info/en/platform/modal/
+- URL (ZH): https://freetokens.info/platform/modal/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: $30/月 USD (每月)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Modal: developer API platform; see free_quota (radar intake, details to verify).
+
+## ModelScope (Alibaba) (modelscope)
+- URL (EN): https://freetokens.info/en/platform/modelscope/
+- URL (ZH): https://freetokens.info/platform/modelscope/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 永久免费 共享算力池 (永久)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Alibaba's open-source model hub. Free Serverless Inference API for Qwen 2.5, DeepSeek, and Llama 3.
+
+## Moonshot AI (Kimi) (moonshot-kimi)
+- URL (EN): https://freetokens.info/en/platform/moonshot-kimi/
+- URL (ZH): https://freetokens.info/platform/moonshot-kimi/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 15 元 代金券 (约 125 万 Tokens) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Pioneered 2M-token long context in China. 15 RMB voucher (~1.25M tokens) on registration.
+
+## Nebius AI Studio (nebius-ai)
+- URL (EN): https://freetokens.info/en/platform/nebius-ai/
+- URL (ZH): https://freetokens.info/platform/nebius-ai/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 5-10 美元 USD Credits (约数千万Tokens) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: European AI cloud infrastructure. $5-$10 free credits upon sign-up for DeepSeek R1 and Llama 3.3.
+
+## Novita AI (novita-ai)
+- URL (EN): https://freetokens.info/en/platform/novita-ai/
+- URL (ZH): https://freetokens.info/platform/novita-ai/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 0.5-2 美元 USD Credits (约数百万Tokens) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Fast and affordable serverless LLM platform. $0.5-$2 free credits on sign-up with low pricing.
+
+## NVIDIA NIM (nvidia-nim)
+- URL (EN): https://freetokens.info/en/platform/nvidia-nim/
+- URL (ZH): https://freetokens.info/platform/nvidia-nim/
+- Status: active | Category: 大厂基座 | Last verified: 2026-10-26
+- Free Quota: 1000 Credits (约 4000 万 Tokens) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Official NVIDIA enterprise inference platform. 1,000 free API credits (~40M tokens) hosted on H100 clusters.
+
+## OpenRouter (openrouter)
+- URL (EN): https://freetokens.info/en/platform/openrouter/
+- URL (ZH): https://freetokens.info/platform/openrouter/
+- Status: active | Category: 聚合路由 | Last verified: 2026-10-26
+- Free Quota: 永久免费 20 RPM (30+款免费模型) (永久)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Global LLM unified gateway. Permanent free access to 30+ open-source models with ':free' suffix.
+
+## Pollinations AI (pollinations)
+- URL (EN): https://freetokens.info/en/platform/pollinations/
+- URL (ZH): https://freetokens.info/platform/pollinations/
+- Status: active | Category: 多模态生图 | Last verified: 2026-12-04
+- Free Quota: 1 完全免费开放调用 (永久)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: rest
+- Summary: Completely free, open-source, keyless multimodal generation API for images and text.
+
+## PPIO / ppinfra (ppinfra)
+- URL (EN): https://freetokens.info/en/platform/ppinfra/
+- URL (ZH): https://freetokens.info/platform/ppinfra/
+- Status: unverified | Category: 国内主流 | Last verified: unverified
+- Free Quota: 约 ¥5 注册代金券 CNY (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: PPIO (ppinfra): China distributed compute and model APIs; see free_quota (radar intake).
+
+## Requesty (requesty)
+- URL (EN): https://freetokens.info/en/platform/requesty/
+- URL (ZH): https://freetokens.info/platform/requesty/
+- Status: active | Category: 海外探索 | Last verified: 2026-12-11
+- Free Quota: 200 Requests / 天 (免费模型) (每日刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Requesty: discovered by radar; free tier and models unverified.
+
+## SambaNova Cloud (sambanova)
+- URL (EN): https://freetokens.info/en/platform/sambanova/
+- URL (ZH): https://freetokens.info/platform/sambanova/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 永久免费层 5-10 RPM (每日刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: SN40L custom silicon cloud. Permanent free tier for full-parameter DeepSeek R1 671B and Llama 3.3.
+
+## Scaleway Generative APIs (scaleway)
+- URL (EN): https://freetokens.info/en/platform/scaleway/
+- URL (ZH): https://freetokens.info/platform/scaleway/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 100万 tokens + 60 分钟转写 Tokens (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Scaleway Generative APIs: EU-hosted LLM/audio APIs; see free_quota (radar intake).
+
+## China National Supercomputer SCNet (scnet)
+- URL (EN): https://freetokens.info/en/platform/scnet/
+- URL (ZH): https://freetokens.info/platform/scnet/
+- Status: active | Category: 大厂基座 | Last verified: 2026-10-26
+- Free Quota: 1000 万 Tokens (算力补贴券) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: China's national supercomputing AI grid. 10,000,000 free tokens voucher upon developer registration.
+
+## Sepolia ETH Faucets (sepolia-faucet)
+- URL (EN): https://freetokens.info/en/platform/sepolia-faucet/
+- URL (ZH): https://freetokens.info/platform/sepolia-faucet/
+- Status: active | Category: 区块链水龙头 | Last verified: 2026-10-26
+- Free Quota: 0.05-0.5 Sepolia ETH / 天 (每日刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: rpc
+- Summary: Curated Sepolia testnet ETH faucets. Free 0.05-0.5 testnet ETH daily for Web3 developers.
+
+## Serper (serper)
+- URL (EN): https://freetokens.info/en/platform/serper/
+- URL (ZH): https://freetokens.info/platform/serper/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 2500 queries Requests (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Serper: developer API platform; see free_quota (radar intake, details to verify).
+
+## SiliconFlow (siliconflow)
+- URL (EN): https://freetokens.info/en/platform/siliconflow/
+- URL (ZH): https://freetokens.info/platform/siliconflow/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 2000 万 + 永久免费 Tokens (7B-9B 模型完全永久免费) (永久)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Leading Chinese inference accelerator. 20,000,000 tokens on sign-up plus permanent free models.
+
+## Speechmatics (speechmatics)
+- URL (EN): https://freetokens.info/en/platform/speechmatics/
+- URL (ZH): https://freetokens.info/platform/speechmatics/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: $100 USD (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Speechmatics: developer API platform; see free_quota (radar intake, details to verify).
+
+## Stability AI (stability)
+- URL (EN): https://freetokens.info/en/platform/stability/
+- URL (ZH): https://freetokens.info/platform/stability/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: 25 credits Credits (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Stability AI: developer API platform; see free_quota (radar intake, details to verify).
+
+## StepFun AI (stepfun)
+- URL (EN): https://freetokens.info/en/platform/stepfun/
+- URL (ZH): https://freetokens.info/platform/stepfun/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 15 元 代金券 (约数百万Tokens) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Leading Chinese Foundation Model provider. 15 RMB free voucher on registration for Step-2 series models.
+
+## Tavily AI (tavily)
+- URL (EN): https://freetokens.info/en/platform/tavily/
+- URL (ZH): https://freetokens.info/platform/tavily/
+- Status: active | Category: 搜索与工具 | Last verified: 2026-12-12
+- Free Quota: 1000 次 Search API Calls / 月 (每月刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: rest
+- Summary: Search engine optimized for AI agents & LLMs. 1,000 free search API calls every month.
+
+## Tencent Hunyuan (tencent-hunyuan)
+- URL (EN): https://freetokens.info/en/platform/tencent-hunyuan/
+- URL (ZH): https://freetokens.info/platform/tencent-hunyuan/
+- Status: active | Category: 大厂云服务 | Last verified: 2026-12-10
+- Free Quota: 100 万 Tokens (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Tencent's foundation model service. Free credits for new accounts with strong multi-turn WeChat reasoning.
+
+## SmarToken (thesmartoken)
+- URL (EN): https://freetokens.info/en/platform/thesmartoken/
+- URL (ZH): https://freetokens.info/platform/thesmartoken/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: $5 trial credit USD (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: SmarToken: OpenAI-compatible gateway for Chinese frontier models; see free_quota (radar intake).
+
+## Together AI (together-ai)
+- URL (EN): https://freetokens.info/en/platform/together-ai/
+- URL (ZH): https://freetokens.info/platform/together-ai/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 5 美元 USD Credits (约 2500 万 Tokens) (一次性)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Leading open-source cloud. $5 free trial credits (~25M tokens) for LLaMA, DeepSeek, and FLUX.
+
+## TokenPony Cloud (tokenpony)
+- URL (EN): https://freetokens.info/en/platform/tokenpony/
+- URL (ZH): https://freetokens.info/platform/tokenpony/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 200万-500万 Tokens (注册赠送 + 每日签到) (每日签到赠送)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: High-throughput cloud powered by H200 and Ascend clusters. 2M-5M tokens on sign-up with 1024K context.
+
+## Vercel AI Gateway (vercel)
+- URL (EN): https://freetokens.info/en/platform/vercel/
+- URL (ZH): https://freetokens.info/platform/vercel/
+- Status: unverified | Category: 海外探索 | Last verified: unverified
+- Free Quota: $5 / 30 天 USD (每月)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: Vercel AI Gateway: multi-model gateway; see free_quota (radar intake).
+
+## ByteDance Volcengine Ark (volcengine)
+- URL (EN): https://freetokens.info/en/platform/volcengine/
+- URL (ZH): https://freetokens.info/platform/volcengine/
+- Status: active | Category: 大厂云服务 | Last verified: 2026-10-26
+- Free Quota: 200 万 Tokens / 天 (每月 6000 万) (每日刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: ByteDance cloud platform. 2,000,000 free tokens daily (60M/month) for Doubao and DeepSeek via Ark program.
+
+## xAI (Grok API) (xai-grok)
+- URL (EN): https://freetokens.info/en/platform/xai-grok/
+- URL (ZH): https://freetokens.info/platform/xai-grok/
+- Status: active | Category: 海外主流 | Last verified: 2026-10-26
+- Free Quota: 25 美元 + 150 美元/月 USD Credits (约数亿Tokens) (每月刷新)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Elon Musk's xAI platform. $25 sign-up credit plus up to $150/month free credits via Data Sharing program.
+
+## iFLYTEK Spark (xfyun-spark)
+- URL (EN): https://freetokens.info/en/platform/xfyun-spark/
+- URL (ZH): https://freetokens.info/platform/xfyun-spark/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 永久免费 Spark Lite 永久完全免费 (永久)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: iFLYTEK AI platform. Spark Lite model is permanently free for all developers with full OpenAI compatibility.
+
+## You (you)
+- URL (EN): https://freetokens.info/en/platform/you/
+- URL (ZH): https://freetokens.info/platform/you/
+- Status: active | Category: 海外探索 | Last verified: 2026-12-05
+- Free Quota: 无免费额度 None (无免费层)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: see official docs
+- Summary: You: discovered by radar; free tier and models unverified.
+
+## Zhipu AI BigModel (zhipu-ai)
+- URL (EN): https://freetokens.info/en/platform/zhipu-ai/
+- URL (ZH): https://freetokens.info/platform/zhipu-ai/
+- Status: active | Category: 国内主流 | Last verified: 2026-10-26
+- Free Quota: 2500 万 + 永久免费 Tokens (GLM-4-Flash 永久免费) (永久)
+- Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
+- Protocols: openai
+- Summary: Leading Chinese AI laboratory. GLM-4-Flash is permanently free; new users get 25,000,000 free tokens.
+
