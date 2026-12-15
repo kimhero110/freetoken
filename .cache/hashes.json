@@ -24,7 +24,7 @@
   "https://gladia.io/pricing": "92ee953f8f87b4f7b193f57795da87cb2e22e3a60a38d7bb011fedb9953aa173",
   "https://lightning.ai/pricing": "486d1060816d16f1d6fb3651d460ef8a9ba031711c0d1962b5fd9481b20dee66",
   "https://assemblyai.com": "8891da31b1a85dda69cf46d079709182d6f980ebc5f3f47a24be55f3f32f4c72",
-  "https://context.dev": "c2db01abc8d7ab0e2ecbe87e2d6367a6d23cc56641dc9baf6af3be541d95e48b",
+  "https://context.dev": "5cf88cb3d29f051d49799c35cfc71bfa7cfb05ef8346397e2242ae43c4e7e0f5",
   "https://deepgram.com": "200d72d4df995d07927a728c960f838e55a27b400074f2d77702fbb95f4addec",
   "https://exa.ai/pricing": "66491739f4c7706a903f3c616dacd88df8ce1d0c0ebeccb60adaf7527e5186ee",
   "https://gladia.io": "c85280eb284023cb6b2a873b7fe326abf18b1283db4953683607f88478acf65d",
@@ -35,6 +35,6 @@
   "https://serper.dev": "39ea33e96e7a31aef94f424463f3f9777abafd00b21d855bcfa6a077e3526d92",
   "https://speechmatics.com": "20edcd6bf5b0ea086c15e628305e0c46668c340829a78292d5fe0672a117514b",
   "https://docs.tavily.com/": "ebfedba1bcb7744be20d44a25c981522784812b1daa68b6e0e9c285bff650a18",
-  "https://docs.firecrawl.dev/rate-limits": "e693da2a0aab7ca7f8617daf25c937b2e0fa43078f7b3938a2153ff7ff077514",
+  "https://docs.firecrawl.dev/rate-limits": "229764b69c13fc043d30f0da76ef69af8ef0192f93dae39b9b303327922fe3a1",
   "https://thesmartoken.com": "a95ecae062cd2aa2dc0014df4d9dee37a7c656a92489f09d4082211854660d25"
 }
