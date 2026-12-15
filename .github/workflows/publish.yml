@@ -9,6 +9,7 @@ on:
       - "content/**"
       - "site/**"
       - "studio/**"
+      - "packages/**"
       - "scripts/**"
       - "tests/**"
       - "package.json"
@@ -45,7 +46,7 @@ jobs:
           python -m unittest discover -s studio/tests -v
           cmp data/pricing/pricebook.json studio/pricebook.json
           python scripts/compile_data.py
-          git diff --exit-code -- data/platforms.json site/src/data/platforms.json site/public/sitemap.xml
+          git diff --exit-code -- data/platforms.json site/src/data/platforms.json site/public/sitemap.xml site/public/api/v1/platforms.json
 
       - name: 安装 Node.js 22
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
@@ -54,12 +55,12 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
 
-      - name: 测试并构建站点
-        working-directory: site
+      - name: 测试并构建站点与 MCP Server
         run: |
-          npm ci
-          npm test
-          npm run build
+          node --test packages/mcp-server/tests/*.test.mjs
+          npm --prefix site ci
+          npm --prefix site test
+          npm --prefix site run build
 
       - name: 写入不可变发布标识
         run: |
@@ -98,6 +99,8 @@ jobs:
           check_route /category/china-mainstream/ "国内主流"
           curl -fsS --max-time 15 http://127.0.0.1:8765/sitemap.xml | grep -q '<urlset'
           curl -fsS --max-time 15 http://127.0.0.1:8765/rss.xml | grep -q '<rss'
+          curl -fsS --max-time 15 http://127.0.0.1:8765/api/v1/platforms.json | grep -q '"deepseek"'
+          curl -fsS --max-time 15 http://127.0.0.1:8765/api/v1/pricebook.json | grep -q '"records"'
           curl -fsS --max-time 15 http://127.0.0.1:8765/llms.txt | grep -q 'FreeToken'
           status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "http://127.0.0.1:8765/definitely-missing-page")
           if [ "$status" != "404" ]; then
