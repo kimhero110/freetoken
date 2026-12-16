@@ -19,7 +19,7 @@ free_quota:
     required.
 verification: 邮箱/GitHub
 status: active
-last_verified: '2026-12-15'
+last_verified: '2026-12-16'
 tags:
 - 雷达新源
 - 待人工复核
@@ -47,7 +47,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://docs.firecrawl.dev/rate-limits
-  checked_at: '2026-12-15'
-  source_hash: 229764b69c13fc043d30f0da76ef69af8ef0192f93dae39b9b303327922fe3a1
-  captured_at: '2026-12-15T13:27:25.039764+00:00'
-last_checked: '2026-12-15'
+  checked_at: '2026-12-16'
+  source_hash: 68a36daa4793df684a1a388211fcce9b4d2fa2f3a05d2b29cdf043f07461b41f
+  captured_at: '2026-12-16T08:10:31.044027+00:00'
+last_checked: '2026-12-16'

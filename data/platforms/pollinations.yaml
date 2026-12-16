@@ -25,7 +25,7 @@ free_quota:
   - 免注册或免费 API 调用
 verification: 无需注册
 status: active
-last_verified: '2026-12-04'
+last_verified: '2026-12-16'
 tags:
 - 永久
 - 免注册
@@ -67,7 +67,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://gen.pollinations.ai/llms.txt
-  checked_at: '2026-12-04'
-  source_hash: d1f671b1d4bc167c3b3148291d1b27c9e84d645e0069fe1fcac1a00cacd85e97
-  captured_at: '2026-12-02T14:36:19.848808+00:00'
-last_checked: '2026-12-04'
+  checked_at: '2026-12-16'
+  source_hash: daa677c97f3629f8068231ddf41261926b151805a3cf39c2aacec4542573e7fc
+  captured_at: '2026-12-16T08:12:18.001659+00:00'
+last_checked: '2026-12-16'
