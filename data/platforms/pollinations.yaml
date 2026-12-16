@@ -68,6 +68,6 @@ capabilities:
 evidence:
 - url: https://gen.pollinations.ai/llms.txt
   checked_at: '2026-12-16'
-  source_hash: daa677c97f3629f8068231ddf41261926b151805a3cf39c2aacec4542573e7fc
-  captured_at: '2026-12-16T08:12:18.001659+00:00'
+  source_hash: 817c33cfa3455b2b98077e1c0e1be9e2a6e7eea3f686a21b6569144557e0eebc
+  captured_at: '2026-12-16T23:33:35.216459+00:00'
 last_checked: '2026-12-16'
