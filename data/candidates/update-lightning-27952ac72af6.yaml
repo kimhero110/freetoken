@@ -1,0 +1,42 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: lightning
+name: Lightning AI
+source_url: https://lightning.ai/pricing
+source_hash: 27952ac72af62c974d248e817ebdb397e9a99d7acd55257868ec4dbe221a161d
+platform_hash: fcbb525dc77c1e7846ef5be05d9393d92da653c5377e1c8cc5c89eab5e950e20
+captured_at: '2026-12-16T08:11:38.413866+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 一次性额度
+    amount: 5 credits 起 + 免费 Studio
+    unit: USD
+    reset_period: 一次性
+    details: 官网定价：注册约 5 Lightning credits（1 credit≈$1），绑卡可再得 25；另有免费 CPU Studio 与有限
+      GPU 起步小时。credits 可用于 compute/storage/tokens。以 lightning.ai/pricing 为准。
+    details_en: 'Lightning: ~5 free credits on signup (+25 with card), free CPU Studio;
+      credits cover compute/tokens.'
+  intro: Lightning AI：Studio / 算力与 Model APIs，免费额度见 free_quota（雷达入库，细节待复核）。
+proposed:
+  free_quota:
+    amount: 1
+    unit: 个免费 CPU Studio
+    type: 永久
+    conditions:
+    - 免费 Studio 需每 4 小时重启一次
+    - 无需信用卡
+    - 无承诺
+    - 最多 2 个并发 GPU
+    - 50GB 持久存储
+    - 10GB 免费存储
+    - Model APIs 每分钟 15 次请求、120,000 tokens
+  intro: Lightning AI 提供免费 CPU Studio 与按需 GPU 计费，按秒付费，无合约无最低消费。
+evidence_quotes:
+- Run 1 Studio free 24/7*. No credit card. No commitments.
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge

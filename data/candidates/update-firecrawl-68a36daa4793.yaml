@@ -1,0 +1,35 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: firecrawl
+name: Firecrawl - The web data API to search, scrape, an
+source_url: https://docs.firecrawl.dev/rate-limits
+source_hash: 68a36daa4793df684a1a388211fcce9b4d2fa2f3a05d2b29cdf043f07461b41f
+platform_hash: 65a1ca99084ab608bf89ad9f643d6144d7f87089c187e6fe754aec2cf6ea0239
+captured_at: '2026-12-16T08:10:31.044027+00:00'
+extractor:
+  type: declarative_rule
+  rule: firecrawl
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 每月刷新
+    amount: '1000'
+    unit: Credits / 月 (约1000页)
+    reset_period: 每月刷新
+    details: 每月免费提供 1,000 点额度，可抓取约 1,000 个网页，无需绑定信用卡。
+    details_en: 1,000 free credits every month (covers ~1,000 pages), no credit card
+      required.
+  intro: 专为 AI 与大模型打造的网页检索与爬取 API，每月免费提供 1,000 Credits 额度，无需信用卡。
+proposed:
+  free_quota:
+    amount: 1000
+    unit: Credits
+    type: 永久
+    conditions:
+    - 注册免费版账号
+  intro: 专为 AI 与大模型打造的网页检索与爬取 API，每月免费提供 1,000 Credits 额度，无需信用卡。
+evidence_quotes:
+- 1,000 credits
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
