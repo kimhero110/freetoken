@@ -1,0 +1,37 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: pollinations
+name: Pollinations AI (免Key生图与对话)
+source_url: https://gen.pollinations.ai/llms.txt
+source_hash: 817c33cfa3455b2b98077e1c0e1be9e2a6e7eea3f686a21b6569144557e0eebc
+platform_hash: d6f066e9ef06f8c8e75801aa3a3872f57d031c39c6cf71874fef44cee3a94ba5
+captured_at: '2026-12-16T23:33:35.216459+00:00'
+extractor:
+  type: declarative_rule
+  rule: pollinations
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 永久
+    amount: 1
+    unit: 完全免费开放调用
+    reset_period: 永久
+    details: 无需注册账号或创建 API Key，直接向接口发起请求即可生成文本或 FLUX 图像。
+    details_en: Completely free and keyless access for text and image generation.
+    conditions:
+    - 免注册或免费 API 调用
+  intro: 完全开源、零门槛、免注册、免 API Key 的多模态生图与大模型对话服务，直接 GET/POST 即可调用！
+proposed:
+  free_quota:
+    amount: 1
+    unit: 完全免费开放调用
+    type: 永久
+    conditions:
+    - 免注册或免费 API 调用
+  intro: 完全开源、零门槛、免注册、免 API Key 的多模态生图与大模型对话服务，直接 GET/POST 即可调用！
+evidence_quotes:
+- 'pollinations.ai/prompt/a%20cat%20in%20space?width=768&height=768): The Free API
+  Classic route.'
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
