@@ -48,6 +48,6 @@ capabilities:
 evidence:
 - url: https://docs.firecrawl.dev/rate-limits
   checked_at: '2026-12-16'
-  source_hash: 68a36daa4793df684a1a388211fcce9b4d2fa2f3a05d2b29cdf043f07461b41f
-  captured_at: '2026-12-16T08:10:31.044027+00:00'
+  source_hash: b7a80d7cd0cfcc898df84d6fdebda75a4b8eef27016ebd65780da4fc0fe6e481
+  captured_at: '2026-12-16T23:32:16.974945+00:00'
 last_checked: '2026-12-16'
