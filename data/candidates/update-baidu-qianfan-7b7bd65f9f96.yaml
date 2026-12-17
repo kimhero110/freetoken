@@ -1,0 +1,38 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: baidu-qianfan
+name: 百度千帆大模型平台
+source_url: https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html
+source_hash: 7b7bd65f9f96066b957467b802538f77264a6914094d5fef88aec41e302a5459
+platform_hash: a124e7ad803740743b298da45798da36766d637eb62bf564ae65fe233be44235
+captured_at: '2026-12-17T21:26:44.732926+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 永久免费
+    amount: 永久免费
+    unit: ERNIE-Speed/Lite 系列不限量
+    reset_period: 永久
+    details: ERNIE-Speed 与 ERNIE-Lite 模型全面永久免费调用，新认证用户还送 2000 万旗舰模型额度券。
+    details_en: ERNIE Speed and ERNIE Lite are permanently free; new accounts receive
+      20M tokens.
+  intro: 百度智能云大模型服务平台，ERNIE-Speed 与 ERNIE-Lite 两款主力轻量模型全面永久免费！
+proposed:
+  free_quota:
+    amount: 20
+    unit: 元
+    type: 限时
+    conditions:
+    - 新用户注册
+    - 实名认证
+    - 全平台无门槛使用
+    - 有效期一个月
+  intro: 百度千帆大模型与Agent开发平台，新用户实名注册即送20元代金券，全平台无门槛使用。
+evidence_quotes:
+- 当前新用户注册百度千帆·大模型服务及Agent开发平台 ，实名认证后即送20元代金券！全平台无门槛使用，有效期一个月。
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
