@@ -1,0 +1,37 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: vercel
+name: Vercel AI Gateway
+source_url: https://vercel.com/pricing
+source_hash: 5b3184a780e334bbf046075764967c90e5e9345b33b460e45d8e1a0c9672bb47
+platform_hash: 19cff5ffc3d623af671680ff23e0bc3bc210075bf892085a0ec2ec0a007d0c42
+captured_at: '2026-12-17T01:37:44.962053+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 月度额度
+    amount: $5 / 30 天
+    unit: USD
+    reset_period: 每月
+    details: 官方 AI Gateway：团队账户约每 30 天 $5 free credits（首次请求后起算）；购买 credits 后通常不再享免费档。以
+      vercel.com/docs/ai-gateway/pricing 为准。
+    details_en: 'Vercel AI Gateway: about $5 free credits every 30 days until you
+      purchase credits.'
+  intro: Vercel AI Gateway：统一多模型网关，免费额度见 free_quota（雷达入库，细节待复核）。
+proposed:
+  free_quota:
+    amount: 1000000
+    unit: 次/月
+    type: 限时
+    conditions:
+    - Hobby 免费方案包含
+    - 每月 1M API 操作，超出按 $0.60/1M 计费
+  intro: Vercel 免费方案每月含 100 万次 API 操作，个人项目够用，超出按量计费，支持全球边缘部署。
+evidence_quotes:
+- $0.60 per 1,000,000 creations
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
