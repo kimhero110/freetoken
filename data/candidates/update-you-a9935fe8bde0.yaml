@@ -1,0 +1,34 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: you
+name: The Leading Web Search APIs for AI | You.com
+source_url: https://you.com
+source_hash: a9935fe8bde0af40b7cf0964dd98a1cd7e1b60fcbcb09d014089312dd9121f0b
+platform_hash: 081d25528b0a164666ea28d35c689692039eb5ff4b7656b063a148157a97fb68
+captured_at: '2026-12-17T01:37:52.637084+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 无免费层
+    amount: 无免费额度
+    unit: null
+    reset_period: null
+    details: 官方页面当前未提供免费额度，按量计费。
+    details_en: No free quota currently offered (pay-as-you-go).
+    conditions: []
+  intro: You.com 提供面向 AI 的搜索与推理 API，支持多模型路由、实时网页搜索，并免费获取 API Key。
+proposed:
+  free_quota:
+    amount: null
+    unit: null
+    type: null
+    conditions: []
+  intro: You.com提供面向AI的搜索与推理API，支持实时网页数据和多种开源模型，可免费获取API密钥。
+evidence_grounded: false
+grounding_errors:
+- no_evidence_quotes
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
