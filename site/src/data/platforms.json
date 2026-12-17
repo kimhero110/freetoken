@@ -5464,7 +5464,7 @@
     },
     "verification": "腾讯云实名",
     "status": "active",
-    "last_verified": "2026-12-15",
+    "last_verified": "2026-12-17",
     "tags": [
       "限时",
       "大厂基座",
@@ -5524,12 +5524,12 @@
     "evidence": [
       {
         "url": "https://cloud.tencent.com/product/tclm",
-        "checked_at": "2026-12-15",
-        "source_hash": "27efbb48c21f456b40b00270da5b3237348aa1902b1bfd9644055d07952752a0",
-        "captured_at": "2026-12-15T15:07:41.700517+00:00"
+        "checked_at": "2026-12-17",
+        "source_hash": "058bbb09f3dcd99119c6941f5d64605e4fb4b25242265c14deb5baa08042c52a",
+        "captured_at": "2026-12-17T01:37:02.269477+00:00"
       }
     ],
-    "last_checked": "2026-12-15",
+    "last_checked": "2026-12-17",
     "verification_parsed": {
       "auth_methods": [
         "vendor_account"
@@ -6205,7 +6205,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-17",
     "tags": [
       "雷达新源",
       "待人工复核",
@@ -6242,16 +6242,16 @@
     "evidence": [
       {
         "url": "https://you.com",
-        "checked_at": "2026-12-16",
-        "source_hash": "ef268e3749acecf1e26264abdc18e2625f1c16cad51b8105b67901711d0e539a",
-        "captured_at": "2026-12-16T09:21:38.518321+00:00"
+        "checked_at": "2026-12-17",
+        "source_hash": "a9935fe8bde0af40b7cf0964dd98a1cd7e1b60fcbcb09d014089312dd9121f0b",
+        "captured_at": "2026-12-17T01:37:52.637084+00:00"
       },
       {
         "url": "https://api.you.com/v1/models",
         "checked_at": "2026-09-23"
       }
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-17",
     "verification_parsed": {
       "auth_methods": [
         "email",
