@@ -4,7 +4,7 @@ platform_slug: baidu-qianfan
 name: 百度千帆大模型平台
 source_url: https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html
 source_hash: 7b7bd65f9f96066b957467b802538f77264a6914094d5fef88aec41e302a5459
-platform_hash: a124e7ad803740743b298da45798da36766d637eb62bf564ae65fe233be44235
+platform_hash: bcbf4c8d5de63a97504ece497c5da685864dec0aeda1b4ae14483a912a073fe7
 captured_at: '2026-12-17T21:26:44.732926+00:00'
 extractor:
   provider: witkit
