@@ -23,7 +23,7 @@ free_quota:
     20M tokens.
 verification: 百度账号
 status: active
-last_verified: '2026-12-01'
+last_verified: '2026-12-17'
 tags:
 - 永久
 - 大厂基座
@@ -69,7 +69,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://cloud.baidu.com/doc/WENXINWORKSHOP/index.html
-  checked_at: '2026-12-01'
-  source_hash: 0f80b3320e40aa6f5f321397dc409705fa091aab81109ebfca9fa81d65fa6ab5
-  captured_at: '2026-11-24T03:26:36.710521+00:00'
-last_checked: '2026-12-01'
+  checked_at: '2026-12-17'
+  source_hash: 97d095212f97bf51e021617a24489b21d0191721c137c3b21ff7c3db0dcb8eb7
+  captured_at: '2026-12-01T08:16:56.283789+00:00'
+last_checked: '2026-12-17'

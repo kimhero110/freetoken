@@ -60,7 +60,7 @@ Canonical site: https://freetokens.info/
 ## Baidu Qianfan Platform (baidu-qianfan)
 - URL (EN): https://freetokens.info/en/platform/baidu-qianfan/
 - URL (ZH): https://freetokens.info/platform/baidu-qianfan/
-- Status: active | Category: 大厂云服务 | Last verified: 2026-12-01
+- Status: active | Category: 大厂云服务 | Last verified: 2026-12-17
 - Free Quota: 永久免费 ERNIE-Speed/Lite 系列不限量 (永久)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: openai

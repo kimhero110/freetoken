@@ -30,3 +30,8 @@ proposed:
     - 实名认证
     - 有效期一个月
   intro: 百度千帆大模型平台为新用户提供20元代金券，实名认证即可领取，全平台无门槛使用，助您体验模型服务与Agent开发。
+review:
+  decision: rejected
+  reviewed_at: '2026-12-17T21:40:22.171961+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
