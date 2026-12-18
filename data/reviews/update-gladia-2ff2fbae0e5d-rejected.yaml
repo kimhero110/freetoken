@@ -3,9 +3,9 @@ status: pending_review
 platform_slug: gladia
 name: Gladia | AI Audio Infrastructure for Voice Product
 source_url: https://gladia.io/pricing
-source_hash: aab503eb7d681c5e44d9c5af3ee9b83858190d1b225342aff0821e53131cfd91
+source_hash: 2ff2fbae0e5d064607ebf0583435630082e3e477d6402fbc315ef40186e0e21a
 platform_hash: 05838ce383f8b3007dfba32357277e817139decf5bbd7c1cba9cb33de347ac22
-captured_at: '2026-12-18T21:18:21.993507+00:00'
+captured_at: '2026-12-11T12:11:35.995425+00:00'
 extractor:
   provider: witkit
   model: deepseek-v4-flash
@@ -23,12 +23,12 @@ current:
 proposed:
   free_quota:
     amount: 50
-    unit: €
-    type: 永久
+    unit: 元
+    type: 限时
     conditions:
-    - 注册后获得免费额度
-    - 可用于抵扣语音转文字API用量
-  intro: Gladia语音转文字API按量付费，注册即享50欧元免费额度，支持异步与实时转写。
+    - 以免费额度形式提供，用于抵扣 Self-serve 套餐的按量付费费用
+    - 适用于异步和实时语音转文字 API
+  intro: Gladia 语音转文字 API 按量付费，新用户可获 50 欧元免费额度，支持异步与实时转写，按音频时长计费。
 evidence_quotes:
 - No subscriptions, no unused minutes. Top up credits, pay only for the audio you
   process, and save more as you grow with automatic volume discounts and bonus credits.
@@ -36,3 +36,8 @@ evidence_quotes:
 evidence_grounded: true
 autonomy_tier: tier1_guarded
 autonomy_reason: eligible_for_guarded_automerge
+review:
+  decision: rejected
+  reviewed_at: '2026-12-18T21:33:14.701120+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu

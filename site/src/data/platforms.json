@@ -2116,7 +2116,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-12-11",
+    "last_verified": "2026-12-18",
     "tags": [
       "雷达新源",
       "待人工复核",
@@ -2159,16 +2159,16 @@
       },
       {
         "url": "https://gladia.io/pricing",
-        "checked_at": "2026-12-11",
-        "source_hash": "92ee953f8f87b4f7b193f57795da87cb2e22e3a60a38d7bb011fedb9953aa173",
-        "captured_at": "2026-12-04T11:38:10.975488+00:00"
+        "checked_at": "2026-12-18",
+        "source_hash": "aab503eb7d681c5e44d9c5af3ee9b83858190d1b225342aff0821e53131cfd91",
+        "captured_at": "2026-12-18T21:18:21.993507+00:00"
       },
       {
         "url": "https://api.gladia.io/v1/models",
         "checked_at": "2026-10-26"
       }
     ],
-    "last_checked": "2026-12-11",
+    "last_checked": "2026-12-18",
     "verification_parsed": {
       "auth_methods": [
         "email",
