@@ -3,7 +3,7 @@ slug: modal
 name: Modal
 name_en: Modal
 category: 海外探索
-intro: Modal：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
+intro: Modal 按秒计费，Starter 计划每月赠送 30 美元免费计算额度，适合开发者低成本试用。
 intro_en: 'Modal: developer API platform; see free_quota (radar intake, details to
   verify).'
 website: https://modal.com
@@ -11,16 +11,20 @@ doc_url: https://modal.com/docs
 api_base_url: https://modal.com/v1
 free_models: []
 free_quota:
-  type: 月度额度
-  amount: $30/月
-  unit: USD
+  type: 每日
+  amount: 30
+  unit: 美元/月
   reset_period: 每月
   details: 官方称 Starter 工作区每月有免费算力配额（约 $30/月量级）；以 Modal Pricing / docs 为准，待人工复核精确条款。
   details_en: Modal documents a free monthly compute allotment for workspaces (~$30/mo
     class); confirm exact terms on Modal pricing.
+  conditions:
+  - Starter 计划免费额度为每月 30 美元计算抵扣
+  - 需注册 Starter 计划
+  - 另有 1 TiB/月免费网络出口流量
 verification: 邮箱/GitHub
 status: unverified
-last_verified: null
+last_verified: '2026-12-19'
 tags:
 - 雷达新源
 - 待人工复核
@@ -50,4 +54,7 @@ evidence:
 - url: https://modal.com
   checked_at: '2026-10-01'
 - url: https://modal.com/pricing
-  checked_at: '2026-10-01'
+  checked_at: '2026-12-19'
+  source_hash: d4947744abd9426ce56602835694a8ee685d273f8f18e8cc8cfc02052d9e04e2
+  captured_at: '2026-12-18T23:53:53.262339+00:00'
+last_checked: '2026-12-19'
