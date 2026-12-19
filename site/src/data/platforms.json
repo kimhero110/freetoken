@@ -5369,7 +5369,7 @@
     },
     "verification": "GitHub / Google",
     "status": "active",
-    "last_verified": "2026-12-12",
+    "last_verified": "2026-12-19",
     "tags": [
       "每日",
       "每月",
@@ -5430,12 +5430,12 @@
     "evidence": [
       {
         "url": "https://docs.tavily.com/",
-        "checked_at": "2026-12-12",
-        "source_hash": "ebfedba1bcb7744be20d44a25c981522784812b1daa68b6e0e9c285bff650a18",
-        "captured_at": "2026-12-05T02:40:05.628561+00:00"
+        "checked_at": "2026-12-19",
+        "source_hash": "de810e4ae8e73c997342f7412eaea45ab90931286b60fae006beb68c71382c12",
+        "captured_at": "2026-12-12T10:44:55.469412+00:00"
       }
     ],
-    "last_checked": "2026-12-12",
+    "last_checked": "2026-12-19",
     "verification_parsed": {
       "auth_methods": [
         "github",
