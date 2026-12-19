@@ -375,8 +375,8 @@ Canonical site: https://freetokens.info/
 ## Modal (modal)
 - URL (EN): https://freetokens.info/en/platform/modal/
 - URL (ZH): https://freetokens.info/platform/modal/
-- Status: unverified | Category: 海外探索 | Last verified: unverified
-- Free Quota: $30/月 USD (每月)
+- Status: unverified | Category: 海外探索 | Last verified: 2026-12-19
+- Free Quota: 30 美元/月 (每月)
 - Requirements: card=unknown, phone=unknown, rpm=None, tpm=None
 - Protocols: see official docs
 - Summary: Modal: developer API platform; see free_quota (radar intake, details to verify).
