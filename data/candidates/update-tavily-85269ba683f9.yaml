@@ -1,0 +1,35 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: tavily
+name: Tavily AI (AI 搜索专用引擎)
+source_url: https://docs.tavily.com/
+source_hash: 85269ba683f9e7276624754ca8b53ec5d6f8c3e41faafd66a631828930b09124
+platform_hash: 2c6ab662f8b9126248db68e3e44539f44c62f92885018bf06772af1bc84614dd
+captured_at: '2026-12-19T20:29:10.491325+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 每月刷新
+    amount: 1000 次
+    unit: Search API Calls / 月
+    reset_period: 每月刷新
+    details: 每月免费发放 1000 次搜索配额，专为 LangChain、AutoGPT、OpenClaw 等智能体优化。
+    details_en: 1,000 free monthly search credits with real-time web context.
+  intro: 专为 AI Agent 与 RAG 设计的实时搜索引擎，每月免费提供 1000 次高质量结构化搜索调用！
+proposed:
+  free_quota:
+    amount: 1000
+    unit: API credits/月
+    type: 每日
+    conditions:
+    - 无需信用卡
+    - 需注册获取免费 API key
+  intro: Tavily 为 AI 智能体提供实时搜索、网页提取、爬取与研究 API，每月免费 1000 额度。
+evidence_quotes:
+- (1,000 API credits every month, no credit card required), install an SDK, and replace
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
