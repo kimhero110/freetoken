@@ -120,7 +120,7 @@
     },
     "verification": "阿里云实名",
     "status": "active",
-    "last_verified": "2026-12-10",
+    "last_verified": "2026-12-21",
     "tags": [
       "限时",
       "大厂基座",
@@ -180,12 +180,12 @@
     "evidence": [
       {
         "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-        "checked_at": "2026-12-10",
-        "source_hash": "9a69e5f59155b36ac254aafc9eecf57028e589dabce08a76399753534d9ffb46",
-        "captured_at": "2026-12-10T07:04:00.319959+00:00"
+        "checked_at": "2026-12-21",
+        "source_hash": "cd54d147645b42bdffaaf21ab560c46402b02a6587259558e8d33451451c30a2",
+        "captured_at": "2026-12-21T23:45:57.369529+00:00"
       }
     ],
-    "last_checked": "2026-12-10",
+    "last_checked": "2026-12-21",
     "verification_parsed": {
       "auth_methods": [
         "vendor_account"
@@ -1766,7 +1766,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-12-16",
+    "last_verified": "2026-12-21",
     "tags": [
       "雷达新源",
       "待人工复核"
@@ -1802,12 +1802,12 @@
     "evidence": [
       {
         "url": "https://docs.firecrawl.dev/rate-limits",
-        "checked_at": "2026-12-16",
-        "source_hash": "b7a80d7cd0cfcc898df84d6fdebda75a4b8eef27016ebd65780da4fc0fe6e481",
-        "captured_at": "2026-12-16T23:32:16.974945+00:00"
+        "checked_at": "2026-12-21",
+        "source_hash": "218d081c979436b57511088c30402aaca4d7dfc950113956cdffe7b4b48ad3eb",
+        "captured_at": "2026-12-21T23:47:15.536615+00:00"
       }
     ],
-    "last_checked": "2026-12-16",
+    "last_checked": "2026-12-21",
     "verification_parsed": {
       "auth_methods": [
         "email",
