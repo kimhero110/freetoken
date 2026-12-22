@@ -1766,7 +1766,7 @@
     },
     "verification": "邮箱/GitHub",
     "status": "active",
-    "last_verified": "2026-12-21",
+    "last_verified": "2026-12-22",
     "tags": [
       "雷达新源",
       "待人工复核"
@@ -1802,12 +1802,12 @@
     "evidence": [
       {
         "url": "https://docs.firecrawl.dev/rate-limits",
-        "checked_at": "2026-12-21",
-        "source_hash": "218d081c979436b57511088c30402aaca4d7dfc950113956cdffe7b4b48ad3eb",
-        "captured_at": "2026-12-21T23:47:15.536615+00:00"
+        "checked_at": "2026-12-22",
+        "source_hash": "038d1d66d03e6a750f035c8a7f03005e4e31cacb5c4b2a22d71ba885e9d5ed0c",
+        "captured_at": "2026-12-22T02:21:47.290524+00:00"
       }
     ],
-    "last_checked": "2026-12-21",
+    "last_checked": "2026-12-22",
     "verification_parsed": {
       "auth_methods": [
         "email",
