@@ -38,3 +38,8 @@ verification_conclusion: has_free_tier
 verification_reasons:
 - candidate:update-context-07f41054ea41
 - extracted_positive_quota
+review:
+  decision: rejected
+  reviewed_at: '2026-12-22T00:55:38.762829+00:00'
+  reviewer: kimhero110
+  annotation_via: feishu
