@@ -19,7 +19,7 @@ free_quota:
   conditions: []
 verification: 邮箱/GitHub
 status: active
-last_verified: '2026-12-17'
+last_verified: '2026-12-23'
 tags:
 - 雷达新源
 - 待人工复核
@@ -48,9 +48,9 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://you.com
-  checked_at: '2026-12-17'
-  source_hash: a9935fe8bde0af40b7cf0964dd98a1cd7e1b60fcbcb09d014089312dd9121f0b
-  captured_at: '2026-12-17T01:37:52.637084+00:00'
+  checked_at: '2026-12-23'
+  source_hash: bb3f3c4741442f91a6274d8342b9aaacbcd10540ab61758b2b918f5ba1b5c291
+  captured_at: '2026-12-23T00:43:29.416270+00:00'
 - url: https://api.you.com/v1/models
   checked_at: '2026-09-23'
-last_checked: '2026-12-17'
+last_checked: '2026-12-23'
