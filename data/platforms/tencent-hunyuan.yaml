@@ -69,6 +69,6 @@ capabilities:
 evidence:
 - url: https://cloud.tencent.com/product/tclm
   checked_at: '2026-12-24'
-  source_hash: 40619cf6b3902aa86ba6acdb9b45f66568890bff4c0ac3271579bdcb3d00a975
-  captured_at: '2026-12-24T03:35:19.602130+00:00'
+  source_hash: cd837855747afbf5a9b4da5c341717249bd7e43abeccba916798129163b906b8
+  captured_at: '2026-12-24T22:09:47.507207+00:00'
 last_checked: '2026-12-24'
