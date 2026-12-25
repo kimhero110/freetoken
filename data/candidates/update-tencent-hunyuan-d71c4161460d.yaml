@@ -1,0 +1,36 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: tencent-hunyuan
+name: 腾讯混元大模型
+source_url: https://cloud.tencent.com/product/tclm
+source_hash: d71c4161460d13e9079fc557f383db9a80545f23ec27bfb2c49321928c952176
+platform_hash: b4165bc69128d180aa5824955c1ac81774cb3276a42e77cd9145cbede6c14294
+captured_at: '2026-12-25T22:04:41.388966+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 限时赠送
+    amount: 100 万
+    unit: Tokens
+    reset_period: 一次性
+    details: 新用户实名开通即可领取混元模型免费体验资源包。
+    details_en: 1,000,000 free tokens for new verified Tencent Cloud accounts.
+  intro: 腾讯官方大模型开放平台，新注册用户赠送 10 万-100 万 Tokens 免费体验金，多模态与企微生态深度整合。
+proposed:
+  free_quota:
+    amount: 1000000
+    unit: tokens
+    type: 限时
+    conditions:
+    - 新用户注册即送
+    - 零门槛领取
+    - 部分模型提供100万tokens免费体验包
+  intro: 腾讯云TokenHub大模型服务平台聚合混元及多家主流模型，新用户可免费领取100万tokens体验额度。
+evidence_quotes:
+- 免费领取 100万 tokens
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
