@@ -22,7 +22,7 @@ free_quota:
   details_en: 1,000,000 free tokens for new verified Tencent Cloud accounts.
 verification: 腾讯云实名
 status: active
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 tags:
 - 限时
 - 大厂基座
@@ -68,7 +68,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://cloud.tencent.com/product/tclm
-  checked_at: '2026-12-24'
-  source_hash: cd837855747afbf5a9b4da5c341717249bd7e43abeccba916798129163b906b8
-  captured_at: '2026-12-24T22:09:47.507207+00:00'
-last_checked: '2026-12-24'
+  checked_at: '2026-12-25'
+  source_hash: d71c4161460d13e9079fc557f383db9a80545f23ec27bfb2c49321928c952176
+  captured_at: '2026-12-25T22:04:41.388966+00:00'
+last_checked: '2026-12-25'
