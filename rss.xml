@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>FreeToken · 免费 Token 情报局</title>
+    <link>https://freetokens.info/</link>
+    <description>全球主流大模型与云平台免费 API 配额、风控避坑与 Agent 降本实战专栏。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 02 Sep 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://freetokens.info/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>告别 429 限流：用 QuotaBar 实时监控 Claude 5小时滚动窗口与多模型配额</title>
+      <link>https://freetokens.info/article/quotabar-desktop-hud-guide/</link>
+      <guid isPermaLink="true">https://freetokens.info/article/quotabar-desktop-hud-guide/</guid>
+      <pubDate>Wed, 02 Sep 2026 00:00:00 GMT</pubDate>
+      <description>在 Cursor、Claude Code 与 Windsurf 高频写代码时，最痛苦的莫过于突然撞上 429 限流。本文详解如何利用轻量透明悬浮条 QuotaBar，一眼看清 5小时用量、每周剩余额度与精准重置倒计时。</description>
+    </item>
+    <item>
+      <title>OpenClaw 这样买 Token 最划算：一文看懂各大平台 Coding Plan 与降本 90% 技巧</title>
+      <link>https://freetokens.info/article/openclaw-token-saving-guide/</link>
+      <guid isPermaLink="true">https://freetokens.info/article/openclaw-token-saving-guide/</guid>
+      <pubDate>Mon, 13 Apr 2026 00:00:00 GMT</pubDate>
+      <description>深入剖析 OpenClaw 5 大 Token 吞噬黑洞、5小时滑动窗口机制与 6 大极客降本技巧，让有限算力发挥 10 倍效能。</description>
+    </item>
+    <item>
+      <title>2026 全球免费算力硬核算账：4.5 亿 Tokens 如何实现「0 成本永动机」？</title>
+      <link>https://freetokens.info/article/global-free-token-economics-2026/</link>
+      <guid isPermaLink="true">https://freetokens.info/article/global-free-token-economics-2026/</guid>
+      <pubDate>Sat, 28 Mar 2026 00:00:00 GMT</pubDate>
+      <description>拉网式实测全网 40+ 免费大模型平台，测算一次性赠送池与每日循环刷新池的数学模型，打造无限续杯算力架构。</description>
+    </item>
+    <item>
+      <title>多 Key 聚合池与高可用网关实操指南：用 FreeLLMAPI 与 One API 打造私有 API</title>
+      <link>https://freetokens.info/article/multi-key-gateway-pooling-tutorial/</link>
+      <guid isPermaLink="true">https://freetokens.info/article/multi-key-gateway-pooling-tutorial/</guid>
+      <pubDate>Sun, 15 Mar 2026 00:00:00 GMT</pubDate>
+      <description>手把手教你搭建轻量级 API 代理网关，将 40 家免费 Key 打包为统一的高可用接口，支持自动跨厂商故障降级与负载均衡。</description>
+    </item>
+    <item>
+      <title>Agent 计费避坑手册：5 小时滑动窗口机制与计费陷阱深度解密</title>
+      <link>https://freetokens.info/article/agent-5-hour-sliding-window-gotchas/</link>
+      <guid isPermaLink="true">https://freetokens.info/article/agent-5-hour-sliding-window-gotchas/</guid>
+      <pubDate>Sun, 01 Mar 2026 00:00:00 GMT</pubDate>
+      <description>深入剖析各大 AI 编程平台隐藏的计费机制：滑动窗口算法、请求次数与 Prompt 轮次差异，以及各大云厂商特殊接入规则。</description>
+    </item>
+  </channel>
+</rss>
