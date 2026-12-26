@@ -4,7 +4,7 @@ platform_slug: tavily
 name: Tavily AI (AI 搜索专用引擎)
 source_url: https://docs.tavily.com/
 source_hash: 4fa6ff510c4a43006faae7e786ba7e14142b6bd4f19dfd8e460c90db0eabf688
-platform_hash: fb83f3891af79f349be90df7168c5893af6bf1b99b718c05b0378ff48195978f
+platform_hash: c39e49684e40a9293d0be13c117a641d7b380e363d9033fa3f64e5b578b09ba0
 captured_at: '2026-12-26T21:04:43.520494+00:00'
 extractor:
   provider: witkit
