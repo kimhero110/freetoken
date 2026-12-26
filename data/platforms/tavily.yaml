@@ -22,7 +22,7 @@ free_quota:
   details_en: 1,000 free monthly search credits with real-time web context.
 verification: GitHub / Google
 status: active
-last_verified: '2026-12-19'
+last_verified: '2026-12-26'
 tags:
 - 每日
 - 每月
@@ -69,7 +69,7 @@ capabilities:
     cherry_studio: unknown
 evidence:
 - url: https://docs.tavily.com/
-  checked_at: '2026-12-19'
-  source_hash: de810e4ae8e73c997342f7412eaea45ab90931286b60fae006beb68c71382c12
-  captured_at: '2026-12-12T10:44:55.469412+00:00'
-last_checked: '2026-12-19'
+  checked_at: '2026-12-26'
+  source_hash: 85269ba683f9e7276624754ca8b53ec5d6f8c3e41faafd66a631828930b09124
+  captured_at: '2026-12-19T20:29:10.491325+00:00'
+last_checked: '2026-12-26'
