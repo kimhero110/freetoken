@@ -491,13 +491,36 @@ def compile_meta(platforms, articles):
     return meta
 
 
+def compile_public_api(platforms, meta):
+    """Export versioned read-only JSON endpoints under `site/public/api/v1/`."""
+    api_dir = PUBLIC_DIR / "api" / "v1"
+    api_dir.mkdir(parents=True, exist_ok=True)
+    platforms_payload = {
+        "schema_version": 1,
+        "count": len(platforms),
+        "latest_verified": meta.get("latest_verified"),
+        "platforms": platforms,
+    }
+    (api_dir / "platforms.json").write_text(
+        json.dumps(platforms_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (api_dir / "meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    pb_src = DATA_DIR / "pricing" / "pricebook.json"
+    if pb_src.is_file():
+        (api_dir / "pricebook.json").write_text(pb_src.read_text(encoding="utf-8"), encoding="utf-8")
+    print(f"[DATA] Public API v1 exported -> site/public/api/v1/ ({len(platforms)} platforms)")
+
+
 def main():
     platforms = compile_platforms()
     articles = compile_articles()
     generate_sitemap(platforms, articles)
     generate_rss(articles)
     generate_llms_txt(platforms, articles)
-    compile_meta(platforms, articles)
+    meta = compile_meta(platforms, articles)
+    compile_public_api(platforms, meta)
     print("[SUCCESS] All pure data compilation complete!")
 
 
