@@ -1,0 +1,35 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: jina-ai
+name: Jina AI (Reader & Search)
+source_url: https://jina.ai/reader/
+source_hash: 1352662811986f20ba825ddf0cf583965227d156b2f80fa05b26920e277ff2d6
+platform_hash: ac87cfa59a45b730fc59f158b72cd84e64b8b3b65cb2e257ff1af52da5eaab97
+captured_at: '2026-12-27T21:33:35.011218+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 限时赠送
+    amount: 1000 万
+    unit: Tokens (免鉴权可直接用)
+    reset_period: 一次性
+    details: 注册即送 1000 万 Tokens，免 Key 亦可在 URL 前加 r.jina.ai 免费提取网页 Markdown。
+    details_en: 10M free tokens upon registration; works keyless with 20 RPM.
+  intro: 全球领先的大模型搜索与网页 Markdown 提取服务，免费提供 1000 万 Tokens 提取额度！
+proposed:
+  free_quota:
+    amount: 20
+    unit: 次/分钟
+    type: 永久
+    conditions:
+    - 无需 API key 或账号即可使用
+    - 使用免费 key 可提升至 500 次/分钟并获得图片描述功能
+  intro: Jina AI Reader API 可将任意 URL 转为 LLM 友好的 Markdown 文本，无需密钥即可免费使用，支持网页、PDF 与图片。
+evidence_quotes:
+- 500 requests a minute instead of 20, and descriptions of the pictures on a page.
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
