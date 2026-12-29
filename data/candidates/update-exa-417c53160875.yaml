@@ -1,0 +1,39 @@
+candidate_type: platform_update
+status: pending_review
+platform_slug: exa
+name: Exa
+source_url: https://exa.ai/pricing
+source_hash: 417c53160875429de1cadc93334fc0dfe0425826715c85850c51f39a8ae45c7b
+platform_hash: 076fa063bf5f851a4c9cb002076996d161288816f4d4293d144ab149f4e13a9b
+captured_at: '2026-12-29T01:13:06.306190+00:00'
+extractor:
+  provider: witkit
+  model: deepseek-v4-flash
+evidence_excerpt: ''
+current:
+  free_quota:
+    type: 月度额度
+    amount: $10/月 + $10 入门
+    unit: USD
+    reset_period: 每月
+    details: 官方 Starter：每月 $10 credits 另加 onboarding bonus；无需支付方式。以 exa.ai/pricing
+      为准。
+    details_en: 'Exa Starter: $10 credits every month plus onboarding bonus; no payment
+      method required.'
+  intro: Exa：开发者 API 平台，免费额度见 free_quota（雷达入库，细节待复核）。
+proposed:
+  free_quota:
+    amount: 10
+    unit: 美元/月
+    type: 每日
+    conditions:
+    - 无需绑定支付方式
+    - 每月约2,500次Lite搜索
+    - 注册即赠10美元额外奖励
+    - 每年累计超过120美元额度
+  intro: Exa提供免费API额度，每月10美元免费额度，无需绑卡即可使用全部接口，适合开发者快速构建AI搜索应用。
+evidence_quotes:
+- $10 credits a month plus a $10 bonus, no payment method required
+evidence_grounded: true
+autonomy_tier: tier1_guarded
+autonomy_reason: eligible_for_guarded_automerge
