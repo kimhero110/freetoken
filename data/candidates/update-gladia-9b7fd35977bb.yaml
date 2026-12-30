@@ -4,7 +4,7 @@ platform_slug: gladia
 name: Gladia | AI Audio Infrastructure for Voice Product
 source_url: https://gladia.io/pricing
 source_hash: 9b7fd35977bb895a87e0c95765405457443d3b1ba972ee4127baf0cd45104e2a
-platform_hash: f6c850d10c206ce78c855d0d8f2b83d5789fac6dc86aee122a7b593bb4cb7c60
+platform_hash: 8ca2349deeb3828d9a85c68afdb4265ac6782031b62decbe63ee5c0080e0231c
 captured_at: '2026-12-30T22:54:40.497335+00:00'
 extractor:
   provider: witkit
