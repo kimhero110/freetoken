@@ -13,7 +13,7 @@
   "https://modelscope.cn/docs/InferenceAPI": "250dcd2d07a55c6d473f1d5e55639b237c5685d00b6f4355d60d079c6edf5d40",
   "https://gen.pollinations.ai/llms.txt": "817c33cfa3455b2b98077e1c0e1be9e2a6e7eea3f686a21b6569144557e0eebc",
   "https://atlascloud.ai/docs": "937643f4c30587e393d163b7733263899ea3a24fc4412d32853cc2f648f13f87",
-  "https://cloud.tencent.com/product/tclm": "d71c4161460d13e9079fc557f383db9a80545f23ec27bfb2c49321928c952176",
+  "https://cloud.tencent.com/product/tclm": "f4e5efc7a7e59e99bf242f6cd22301cca72249699fc978019f816a67d74d1e9a",
   "https://you.com": "bb3f3c4741442f91a6274d8342b9aaacbcd10540ab61758b2b918f5ba1b5c291",
   "https://www.atlascloud.ai/docs": "97a3f3d948a138c6fae0e8189bb263af131e4890166c9537cc1e309c8a6e49d2",
   "https://help.aliyun.com/zh/model-studio/new-free-quota": "cd54d147645b42bdffaaf21ab560c46402b02a6587259558e8d33451451c30a2",
@@ -24,7 +24,7 @@
   "https://gladia.io/pricing": "814835188abba1d19f1b2a0326086fbc37aae541084711d732f688ee3608590a",
   "https://lightning.ai/pricing": "7e20bff6b1d21fb4c3e53e0887d140f30462ed939475d4a9f860da510120838b",
   "https://assemblyai.com": "4fe28d8d5be6a99081c17d9d8f4b81b584f9e6285cc48b02ae50c684ccf73469",
-  "https://context.dev": "b61c07085c5bc1ad352328070f1417fb3ad4ebbe8616afa78913ae2f9aed210e",
+  "https://context.dev": "6258b13308339a55c29156676b47caff24ea83ffa74a7222653cc65b8ed06fc6",
   "https://deepgram.com": "c9c46d8f448c20f3efbcecf161f68114bfd9eba59cf42b3f7c742e083dbcdb38",
   "https://exa.ai/pricing": "99e9c9d1b4630cd51b9ec719626b8641ed08cc5a8f3d51999bd792dcd770839f",
   "https://gladia.io": "c85280eb284023cb6b2a873b7fe326abf18b1283db4953683607f88478acf65d",
@@ -36,6 +36,6 @@
   "https://speechmatics.com": "2e135d159aac1c67b31d7914968933762c89ed805cf1117dc21fdc98adba44d9",
   "https://docs.tavily.com/": "85269ba683f9e7276624754ca8b53ec5d6f8c3e41faafd66a631828930b09124",
   "https://docs.firecrawl.dev/rate-limits": "87f8848b93645176c1e121bc99417564dcd3ec12de2f74dcfd1e6b7f707158f1",
-  "https://thesmartoken.com": "bb4f7b27726792afd42a1a5310e0973609da9f68dfdc732be5a28bf3f015eb7e",
+  "https://thesmartoken.com": "b722ed6c8af4fd2c005260b8a4c42f61fcae2386e428e8b099d367ead3519025",
   "https://vercel.com/pricing": "5b3184a780e334bbf046075764967c90e5e9345b33b460e45d8e1a0c9672bb47"
 }
