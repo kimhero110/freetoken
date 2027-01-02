@@ -1,0 +1,69 @@
+# FreeToken (freetokens.info)
+
+> Verified directory of free LLM & AI API tiers across 71 global providers (48 operational, 0 no credit card required), with transparent rate limits and safe 10-second integration snippets.
+
+## Key Pages
+- [Main Directory (ZH)](https://freetokens.info/): Full interactive directory of free LLM API quotas.
+- [Main Directory (EN)](https://freetokens.info/en/): English directory of global free LLM API tiers.
+- [No Credit Card Free LLM APIs](https://freetokens.info/en/free-llm-no-credit-card/): Free tiers requiring no credit card.
+- [China-Accessible Free LLM APIs](https://freetokens.info/en/china-free-llm-api/): Free LLM APIs directly accessible in Mainland China.
+- [OpenAI-Compatible Free APIs](https://freetokens.info/en/free-openai-compatible-api/): Drop-in OpenAI Chat Completions compatible free tiers.
+- [10s Integration Code Generator](https://freetokens.info/en/guide/): Evidence-checked cURL, Python, and Node.js snippets.
+- [Full Machine-Readable Catalog](https://freetokens.info/llms-full.txt): Complete structured breakdown of all 71 providers.
+
+## In-Depth Technical Playbooks
+- [Zero Rate-Limit Anxiety: Monitoring Claude 5-Hour Windows and Multi-Model Quotas with QuotaBar](https://freetokens.info/en/article/quotabar-desktop-hud-guide/): Stop getting blindsided by HTTP 429 rate limits in Cursor, Claude Code, and Windsurf. Learn how QuotaBar tracks 5-hour sliding windows and multi-model quotas directly on your desktop.
+- [OpenClaw Token Economics: Coding Plans Benchmark & 90% Saving Hacks](https://freetokens.info/en/article/openclaw-token-saving-guide/): Deep dive into OpenClaw's 5 token sinkholes, 5-hour rolling window mechanics, and 6 developer hacks to cut token burn by 90%.
+- [2026 Free Token Economics: How 450M Tokens Power a Perpetual Zero-Cost Engine](https://freetokens.info/en/article/global-free-token-economics-2026/): Systematic evaluation of 40+ global LLM providers, calculating mathematical models for one-time promotional grants and daily replenishing loops.
+- [Multi-Key Gateway Pooling & High-Availability API Pipeline with FreeLLMAPI & One API](https://freetokens.info/en/article/multi-key-gateway-pooling-tutorial/): Step-by-step guide to deploying lightweight API proxy gateways, unifying 40+ free keys into a self-healing pipeline with automated fallback chains.
+- [Agent Billing Trap Decoded: 5-Hour Sliding Windows & Pricing Traps](https://freetokens.info/en/article/agent-5-hour-sliding-window-gotchas/): Deep dive into hidden AI agent billing rules: rolling window algorithms, raw request vs conversational turn disparities, and custom endpoint conventions.
+
+## Operational Free LLM API Providers
+- [AI21 Labs (Jamba)](https://freetokens.info/en/platform/ai21-labs/): 10 美元 USD Credits (3个月有效) (card unverified) — Innovative SSM-Transformer hybrid models. $10 free developer credits upon sign-up with 256K context.
+- [Alibaba Cloud Bailian](https://freetokens.info/en/platform/aliyun-bailian/): 100 万 Tokens (90天有效) (card unverified) — Alibaba Cloud enterprise platform offering Qwen 2.5, Qwen-Max, and Wanx multimodal models with free credits.
+- [Atlascloud](https://freetokens.info/en/platform/atlascloud/): 无免费额度 None (card unverified) — Atlascloud: discovered by radar; free tier and models unverified.
+- [Baichuan AI](https://freetokens.info/en/platform/baichuan-ai/): 1000 万 Tokens (card unverified) — Leading Chinese LLM founded by Sogou CEO. 10M tokens on sign-up, specialized in Chinese NLP and healthcare.
+- [Baidu Qianfan Platform](https://freetokens.info/en/platform/baidu-qianfan/): 永久免费 ERNIE-Speed/Lite 系列不限量 (card unverified) — Baidu AI Cloud platform. ERNIE-Speed and ERNIE-Lite models are permanently free for all developers.
+- [Cerebras Inference](https://freetokens.info/en/platform/cerebras/): 100 万 Tokens / 天 (card unverified) — World's fastest wafer-scale inference engine (1800+ tokens/s). 1,000,000 free tokens daily.
+- [Chutes AI](https://freetokens.info/en/platform/chutes-ai/): 免费试用额度 Requests (card unverified) — Decentralized serverless AI compute. Provides instant drop-in open LLM APIs and free exploration tier.
+- [Cloudflare Workers AI](https://freetokens.info/en/platform/cloudflare-workers-ai/): 10,000 Neurons / 天 (约数十万Tokens) (card unverified) — Serverless GPU inference at the edge. 10,000 free Neurons daily (~100K-300K tokens).
+- [Cohere](https://freetokens.info/en/platform/cohere/): Trial Key 1000次/月 (10-20 RPM) (card unverified) — Top enterprise NLP provider. Trial Key is permanently free for Command R+ and world-class Rerank models.
+- [DeepInfra](https://freetokens.info/en/platform/deepinfra/): 5 美元体验金 (card unverified) — Ultra-fast serverless AI inference platform. Free trial credits for new accounts with full OpenAI SDK compatibility.
+- [DeepSeek AI](https://freetokens.info/en/platform/deepseek/): 500 万 Tokens (或 10 元代金券) (card unverified) — Global efficiency frontier. 5,000,000 free tokens upon registration for DeepSeek V3 and R1 reasoning models.
+- [Featherless AI](https://freetokens.info/en/platform/featherless-ai/): 免费试用配额 Tokens (card unverified) — Serverless inference cloud with 1,000+ open-source LLMs. Free trial credits included with drop-in OpenAI protocol compatibility.
+- [Firecrawl](https://freetokens.info/en/platform/firecrawl/): 1000 Credits / 月 (约1000页) (card unverified) — Firecrawl: discovered by radar; free tier and models unverified.
+- [Fireworks AI](https://freetokens.info/en/platform/fireworks-ai/): 1 美元 USD Credit (约500万Tokens) (card unverified) — High-performance inference platform. $1 free credit (~5,000,000 tokens) on sign-up with ultra-low latency.
+- [Gladia](https://freetokens.info/en/platform/gladia/): 50 欧元 EUR Credits (1年有效) (card unverified) — Gladia: discovered by radar; free tier and models unverified.
+- [GMI Cloud x MiniMax](https://freetokens.info/en/platform/gmi-cloud-minimax/): 20 亿 Tokens (限时巨量补贴) (card unverified) — Massive compute grant: 2,000,000,000 free tokens for MiniMax-Text-01 with 245K context window.
+- [Google AI Studio (Gemini)](https://freetokens.info/en/platform/google-ai-studio/): 1500 次 / 天 Requests (约 1000 万 Tokens/天) (card unverified) — Official Google API. 1,500 free requests per day (~10M tokens) for Gemini 2.5 Flash with 1M context.
+- [Groq LPU Acceleration](https://freetokens.info/en/platform/groq/): 永久免费层 30 RPM / 14,400 RPD (card unverified) — World-record LPU inference (500-800 t/s). Generous permanent free tier with 30 RPM.
+- [Hugging Face Serverless Inference](https://freetokens.info/en/platform/huggingface-inference/): 300 次 / 小时 Requests (永久免费) (card unverified) — Official Serverless Inference API by Hugging Face. Free access to 300+ open-source models with 300 req/hr tier.
+- [Hyperbolic](https://freetokens.info/en/platform/hyperbolic/): 10 美元 USD Credits (约数千万Tokens) (card unverified) — Decentralized GPU cloud. $10 free developer credits for DeepSeek R1 671B full-parameter inference.
+- [Infini-AI (Infinence)](https://freetokens.info/en/platform/infini-ai/): 数十元代金券 约数百万Tokens (card unverified) — Tsinghua spin-off multi-chip AI platform. Tens of RMB in free credits with domestic GPU acceleration.
+- [Jina AI](https://freetokens.info/en/platform/jina-ai/): 1000 万 Tokens (免鉴权可直接用) (card unverified) — Developer toolkit for RAG & LLM web reading. 10,000,000 free tokens for r.jina.ai and s.jina.ai.
+- [01.AI (Yi Models)](https://freetokens.info/en/platform/lingyiwanwu-01/): 1000 万 Tokens (或 20 元代金券) (card unverified) — Founded by Kai-Fu Lee. 20 RMB (~10M tokens) on registration for Yi-Lightning & Yi-Large.
+- [Manus AI](https://freetokens.info/en/platform/manus/): 1000000000000 tokens (card unverified) — Leading autonomous AI Agent platform. Official 1 Trillion free AI tokens campaign for developers to build and host full-stack intelligent web apps.
+- [MiniMax AI](https://freetokens.info/en/platform/minimax/): 1500 万 Tokens (或 15 元代金券) (card unverified) — Trillion-parameter MoE foundation model. 15,000,000 free tokens for MiniMax-Text-01 and TTS.
+- [Mistral AI](https://freetokens.info/en/platform/mistral-ai/): 永久免费层 1 RPS / 500k TPM (card unverified) — Europe's leading AI lab. Permanent free experimentation tier with 1 RPS for Mistral Large and Codestral.
+- [ModelScope (Alibaba)](https://freetokens.info/en/platform/modelscope/): 永久免费 共享算力池 (card unverified) — Alibaba's open-source model hub. Free Serverless Inference API for Qwen 2.5, DeepSeek, and Llama 3.
+- [Moonshot AI (Kimi)](https://freetokens.info/en/platform/moonshot-kimi/): 15 元 代金券 (约 125 万 Tokens) (card unverified) — Pioneered 2M-token long context in China. 15 RMB voucher (~1.25M tokens) on registration.
+- [Nebius AI Studio](https://freetokens.info/en/platform/nebius-ai/): 5-10 美元 USD Credits (约数千万Tokens) (card unverified) — European AI cloud infrastructure. $5-$10 free credits upon sign-up for DeepSeek R1 and Llama 3.3.
+- [Novita AI](https://freetokens.info/en/platform/novita-ai/): 0.5-2 美元 USD Credits (约数百万Tokens) (card unverified) — Fast and affordable serverless LLM platform. $0.5-$2 free credits on sign-up with low pricing.
+- [NVIDIA NIM](https://freetokens.info/en/platform/nvidia-nim/): 1000 Credits (约 4000 万 Tokens) (card unverified) — Official NVIDIA enterprise inference platform. 1,000 free API credits (~40M tokens) hosted on H100 clusters.
+- [OpenRouter](https://freetokens.info/en/platform/openrouter/): 永久免费 20 RPM (30+款免费模型) (card unverified) — Global LLM unified gateway. Permanent free access to 30+ open-source models with ':free' suffix.
+- [Pollinations AI](https://freetokens.info/en/platform/pollinations/): 1 完全免费开放调用 (card unverified) — Completely free, open-source, keyless multimodal generation API for images and text.
+- [Requesty](https://freetokens.info/en/platform/requesty/): 200 Requests / 天 (免费模型) (card unverified) — Requesty: discovered by radar; free tier and models unverified.
+- [SambaNova Cloud](https://freetokens.info/en/platform/sambanova/): 永久免费层 5-10 RPM (card unverified) — SN40L custom silicon cloud. Permanent free tier for full-parameter DeepSeek R1 671B and Llama 3.3.
+- [China National Supercomputer SCNet](https://freetokens.info/en/platform/scnet/): 1000 万 Tokens (算力补贴券) (card unverified) — China's national supercomputing AI grid. 10,000,000 free tokens voucher upon developer registration.
+- [Sepolia ETH Faucets](https://freetokens.info/en/platform/sepolia-faucet/): 0.05-0.5 Sepolia ETH / 天 (card unverified) — Curated Sepolia testnet ETH faucets. Free 0.05-0.5 testnet ETH daily for Web3 developers.
+- [SiliconFlow](https://freetokens.info/en/platform/siliconflow/): 2000 万 + 永久免费 Tokens (7B-9B 模型完全永久免费) (card unverified) — Leading Chinese inference accelerator. 20,000,000 tokens on sign-up plus permanent free models.
+- [StepFun AI](https://freetokens.info/en/platform/stepfun/): 15 元 代金券 (约数百万Tokens) (card unverified) — Leading Chinese Foundation Model provider. 15 RMB free voucher on registration for Step-2 series models.
+- [Tavily AI](https://freetokens.info/en/platform/tavily/): 1000 次 Search API Calls / 月 (card unverified) — Search engine optimized for AI agents & LLMs. 1,000 free search API calls every month.
+- [Tencent Hunyuan](https://freetokens.info/en/platform/tencent-hunyuan/): 100 万 Tokens (card unverified) — Tencent's foundation model service. Free credits for new accounts with strong multi-turn WeChat reasoning.
+- [Together AI](https://freetokens.info/en/platform/together-ai/): 5 美元 USD Credits (约 2500 万 Tokens) (card unverified) — Leading open-source cloud. $5 free trial credits (~25M tokens) for LLaMA, DeepSeek, and FLUX.
+- [TokenPony Cloud](https://freetokens.info/en/platform/tokenpony/): 200万-500万 Tokens (注册赠送 + 每日签到) (card unverified) — High-throughput cloud powered by H200 and Ascend clusters. 2M-5M tokens on sign-up with 1024K context.
+- [ByteDance Volcengine Ark](https://freetokens.info/en/platform/volcengine/): 200 万 Tokens / 天 (每月 6000 万) (card unverified) — ByteDance cloud platform. 2,000,000 free tokens daily (60M/month) for Doubao and DeepSeek via Ark program.
+- [xAI (Grok API)](https://freetokens.info/en/platform/xai-grok/): 25 美元 + 150 美元/月 USD Credits (约数亿Tokens) (card unverified) — Elon Musk's xAI platform. $25 sign-up credit plus up to $150/month free credits via Data Sharing program.
+- [iFLYTEK Spark](https://freetokens.info/en/platform/xfyun-spark/): 永久免费 Spark Lite 永久完全免费 (card unverified) — iFLYTEK AI platform. Spark Lite model is permanently free for all developers with full OpenAI compatibility.
+- [You](https://freetokens.info/en/platform/you/): 无免费额度 None (card unverified) — You: discovered by radar; free tier and models unverified.
+- [Zhipu AI BigModel](https://freetokens.info/en/platform/zhipu-ai/): 2500 万 + 永久免费 Tokens (GLM-4-Flash 永久免费) (card unverified) — Leading Chinese AI laboratory. GLM-4-Flash is permanently free; new users get 25,000,000 free tokens.
